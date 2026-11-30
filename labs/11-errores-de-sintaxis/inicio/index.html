@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libros para leer</title>
+  <!-- Sin ícono de pestaña: así el navegador no pide un archivo que no existe. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Conecta el JavaScript. defer: se ejecuta cuando la página ya cargó. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ======================================================
+       LAB 11 · ERRORES DE SINTAXIS
+       Esta página es una muestra con errores puestos a propósito
+       en app.js. Este archivo y estilos.css están bien.
+       ====================================================== -->
+
+  <header>
+    <h1>Libros para leer</h1>
+    <p>Una lista corta de libros clásicos.</p>
+  </header>
+
+  <main>
+    <h2>La lista</h2>
+    <!-- app.js pone aquí un elemento por cada libro -->
+    <ul id="lista-libros" class="lista-libros"></ul>
+    <!-- app.js escribe aquí cuántos libros hay -->
+    <p id="mensaje-libros" class="mensaje"></p>
+  </main>
+
+  <footer>
+    <p>Página de práctica para el laboratorio 11.</p>
+  </footer>
+
+</body>
+</html>

@@ -81,6 +81,30 @@
       "duracion": "75 minutos",
       "nivel": "Básico",
       "carpeta": "10-validacion"
+    },
+    {
+      "id": "11-errores-de-sintaxis",
+      "titulo": "Errores de sintaxis en Console",
+      "descripcion": "Lee los mensajes de Console en una página de muestra: tipo de error, archivo y línea. Corrige un error a la vez.",
+      "duracion": "60 minutos",
+      "nivel": "Básico",
+      "carpeta": "11-errores-de-sintaxis"
+    },
+    {
+      "id": "12-recursos-y-presentacion",
+      "titulo": "Recursos y presentación",
+      "descripcion": "Encuentra con Network un archivo que no carga y con Elements una regla de CSS que no se aplica.",
+      "duracion": "60 minutos",
+      "nivel": "Básico",
+      "carpeta": "12-recursos-y-presentacion"
+    },
+    {
+      "id": "13-depurar-el-proyecto",
+      "titulo": "Depurar el proyecto",
+      "descripcion": "Tu proyecto trae tres errores. Corrígelos con Network, Console y un breakpoint en Sources, y anota todo en la bitácora.",
+      "duracion": "90 minutos",
+      "nivel": "Básico",
+      "carpeta": "13-depurar-el-proyecto"
     }
   ]
 }

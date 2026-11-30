@@ -1,0 +1,49 @@
+/* ==========================================================
+   LAB 11 · ESTILOS DE LA MUESTRA
+   Esta hoja está bien: no la tienes que cambiar.
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f4f7f2;
+  color: #222222;
+  font-family: Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+header,
+main,
+footer {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  border-bottom: 3px solid #2e6b3a;
+}
+
+h1 {
+  color: #2e6b3a;
+}
+
+.lista-libros {
+  padding-left: 1.5rem;
+}
+
+.lista-libros li {
+  margin-bottom: 0.5rem;
+}
+
+.mensaje {
+  font-weight: bold;
+}
+
+footer {
+  font-size: 0.9rem;
+  color: #555555;
+}

@@ -1,0 +1,99 @@
+{
+  "id": "13-depurar-el-proyecto",
+  "titulo": "Depurar el proyecto",
+  "objetivo": "Encontrar y corregir tres errores en tu proyecto, uno de recurso, uno de sintaxis y uno de lógica, con Network (Red), Console (Consola) y Sources (Fuentes), y comprobar que nada más se rompió.",
+  "duracion": "90 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    { "nombre": "index.html", "etiqueta": "HTML", "principal": true },
+    { "nombre": "estilos.css", "etiqueta": "CSS" },
+    { "nombre": "app.js", "etiqueta": "JS" }
+  ],
+  "pagina": {
+    "instrucciones": "Esta página es tu proyecto con el resultado del lab 10, pero con tres errores puestos a propósito entre <code>index.html</code>, <code>estilos.css</code> y <code>app.js</code>. Ábrela en Chrome para ver los síntomas. Para corregirla, descarga la carpeta y trabaja en tu computador. En los formularios usa datos inventados, por ejemplo «Ana Prueba» y «ana@ejemplo.com»: mientras el JavaScript no funcione, al enviar un formulario los datos quedan escritos en la dirección de la página."
+  },
+  "proyectos": {
+    "grupo": "encuentro-2",
+    "opciones": [
+      {
+        "id": "eventos",
+        "titulo": "Inscripción a eventos culturales",
+        "descripcion": "Seis eventos del barrio y un formulario para inscribirse."
+      },
+      {
+        "id": "tienda",
+        "titulo": "Catálogo de una tienda de barrio",
+        "descripcion": "Seis productos y un formulario para hacer un pedido."
+      },
+      {
+        "id": "servicios",
+        "titulo": "Directorio de servicios del barrio",
+        "descripcion": "Seis servicios y un formulario para pedir uno."
+      }
+    ]
+  },
+  "tareas": [
+    {
+      "id": "sintomas",
+      "texto": "Reproduce los síntomas y anota en la bitácora qué esperabas y qué observaste.",
+      "pista": "Hay tres errores, con estos síntomas: 1) la página se ve sin colores y sin cuadrícula; 2) no aparece ninguna tarjeta, y el buscador y los botones no hacen nada; 3) el buscador no encuentra una tarjeta si escribes en minúsculas una palabra de su nombre que empieza con mayúscula. Los dos primeros se ven al abrir la página. El tercero solo se puede ver cuando corrijas el segundo: lo reproduces en la tarea 4.",
+      "reto": false
+    },
+    {
+      "id": "recurso",
+      "texto": "Corrige el error de recurso con Network (Red).",
+      "pista": "Pulsa F12, elige Network y recarga con F5. Busca la fila con estado 404 y copia su URL en la bitácora. Hazlo en la página publicada: con los archivos descargados abiertos con doble clic, Network dice <code>(failed)</code> en vez de 404. Compara la URL con el nombre real del archivo y corrige el <code>href</code> en index.html.",
+      "reto": false
+    },
+    {
+      "id": "sintaxis",
+      "texto": "Corrige el error de sintaxis con Console (Consola).",
+      "pista": "Console muestra un <code>SyntaxError</code> con el archivo y la línea. «missing ) after argument list» quiere decir que falta un paréntesis de cierre. Esta vez la línea del mensaje es la del error: cuenta en esa línea los paréntesis que se abren y los que se cierran. Corrige solo eso, guarda y recarga. Deben aparecer las 6 tarjetas.",
+      "reto": false
+    },
+    {
+      "id": "reproducir",
+      "texto": "Reproduce el fallo del buscador con una entrada concreta y anótala en la bitácora.",
+      "pista": "Escribe en el buscador, en minúsculas, la primera palabra del nombre de una tarjeta. Eventos: <code>concierto</code>. Tienda: <code>huevos</code>. Servicios: <code>plomería</code>. Esperas ver 1 tarjeta, pero ves un mensaje como «Ningún evento coincide». Prueba también una parte del nombre que ya está en minúsculas: <code>música</code> en eventos, <code>molido</code> en la tienda o <code>ería</code> en servicios. ¿Qué cambia?",
+      "reto": false
+    },
+    {
+      "id": "breakpoint",
+      "texto": "Detén el código dentro de la función que filtra: pon un breakpoint en Sources (Fuentes) o escribe <code>debugger</code>.",
+      "pista": "Primero deja el buscador vacío. En Sources, abre app.js en la lista de la izquierda y busca <code>filtrarTarjetas</code> (Ctrl + F busca dentro del archivo). Haz clic en el número de la línea que dice <code>return tarjeta.titulo</code>: queda marcado. La otra forma es escribir <code>debugger;</code> en esa función en tu editor, guardar y recargar. <code>debugger</code> solo detiene el código si DevTools está abierto. Después copia la palabra de la tarea 4 y pégala en el buscador con Ctrl + V: así la función recibe la palabra completa. Si la escribes letra por letra, el código se detiene con cada letra.",
+      "reto": false
+    },
+    {
+      "id": "scope",
+      "texto": "Avanza con Step over y mira en Scope el valor de lo escrito y del nombre de la tarjeta en cada vuelta. Agrega en Watch la comparación que hace el filtro.",
+      "pista": "Con el código detenido, a la derecha está Scope (Ámbito). En Local está <code>tarjeta</code>: ábrela con la flecha para ver su <code>titulo</code>. En Closure está <code>buscado</code>: lo que escribiste, ya en minúsculas. Step over (F10, la flecha curva) avanza un paso. Púlsalo una o dos veces: cuando la función termina, el código vuelve a detenerse en la misma línea con la tarjeta siguiente. Es la vuelta siguiente del filtro. En Watch (Inspección), pulsa + y escribe <code>tarjeta.titulo.includes(buscado)</code>. Muestra <code>true</code> o <code>false</code> en cada vuelta. Copia en la bitácora los valores de la vuelta que debería dar <code>true</code>.",
+      "reto": false
+    },
+    {
+      "id": "corregir",
+      "texto": "Propón la causa, cambia una sola condición, quita el <code>debugger</code> si lo usaste y repite la entrada que fallaba.",
+      "pista": "Compara en Scope <code>buscado</code> y <code>tarjeta.titulo</code>: uno está en minúsculas y el otro no. ¿A cuál de los dos lados le falta algo? Prueba tu idea primero en Watch, con otra expresión. Si da <code>true</code> en la vuelta correcta, cambia la condición en app.js. Para quitar el breakpoint, haz clic otra vez en el número de la línea. Si escribiste <code>debugger;</code>, bórralo. Pulsa Resume (F8), guarda y recarga.",
+      "reto": false
+    },
+    {
+      "id": "regresion",
+      "texto": "Vuelve a probar los tres casos del lab 10 en los dos formularios para confirmar que nada más se rompió.",
+      "pista": "Los casos son vacío (un nombre con solo espacios), válido (datos completos e inventados) y repetido (el nombre de una tarjeta que ya existe, o el mismo correo o teléfono con la misma opción). Cada formulario debe responder con el mismo mensaje que en el lab 10. Revisa también que Console no muestre errores y que el botón de cada tarjeta lleve al formulario.",
+      "reto": false
+    },
+    {
+      "id": "bitacora",
+      "texto": "Llena la bitácora de los tres errores.",
+      "pista": "La bitácora está debajo de las tareas. En «Caso que confirma la corrección» escribe la entrada que probaste y qué pasó. Para entregarla, pulsa «Descargar mi bitácora».",
+      "reto": false
+    }
+  ],
+  "bitacora": {
+    "instrucciones": "Llena una entrada por cada error. Copia los mensajes, las URL y los valores tal como aparecen en DevTools.",
+    "entradas": [
+      { "id": "recurso", "titulo": "Error de recurso · La página se ve sin estilos" },
+      { "id": "sintaxis", "titulo": "Error de sintaxis · No aparecen las tarjetas y nada responde" },
+      { "id": "logica", "titulo": "Error de lógica · El buscador no encuentra la tarjeta" }
+    ]
+  }
+}

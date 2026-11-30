@@ -328,6 +328,186 @@ function armarArchivoCasos() {
 }
 
 
+// ---------- Bitácora de depuración ----------
+// Solo para laboratorios con "bitacora" en lab.json. Tiene una entrada por
+// cada error (vienen de lab.json) y, en cada una, los mismos campos de
+// texto que escribe la persona. Si lab.json trae "reto", se agrega al
+// final un cuadro para responderlo.
+// Se guarda en este navegador, como las tareas: una vez por laboratorio.
+
+const CAMPOS_BITACORA = [
+  { id: "esperado", etiqueta: "Síntoma: qué esperabas", ayuda: "Lo que debería pasar." },
+  { id: "observado", etiqueta: "Síntoma: qué observaste", ayuda: "Lo que pasa de verdad." },
+  { id: "pasos", etiqueta: "Pasos para reproducir", ayuda: "Qué hacer, en orden, para ver el error." },
+  { id: "antes", etiqueta: "Mensaje o evidencia antes", ayuda: "Texto copiado de Console, la URL de Network o el valor de una variable." },
+  { id: "hipotesis", etiqueta: "Hipótesis", ayuda: "Qué crees que causa el error y por qué." },
+  { id: "cambio", etiqueta: "Cambio realizado", ayuda: "Archivo, línea y qué cambiaste." },
+  { id: "despues", etiqueta: "Evidencia después", ayuda: "Qué muestran ahora Console, Network o la página." },
+  { id: "confirmacion", etiqueta: "Caso que confirma la corrección", ayuda: "Qué probaste para saber que quedó bien." }
+];
+
+function tieneBitacora() {
+  return Boolean(laboratorio.bitacora && laboratorio.bitacora.entradas && laboratorio.bitacora.entradas.length);
+}
+
+// Lo guardado tiene esta forma:
+// { entradas: { "<id de la entrada>": { "<id del campo>": "texto" } }, reto: "texto" }
+function leerBitacora() {
+  const vacia = { entradas: {}, reto: "" };
+  const texto = leerGuardado("bitacora");
+  if (!texto) {
+    return vacia;
+  }
+  try {
+    const datos = JSON.parse(texto);
+    return { entradas: datos.entradas || {}, reto: datos.reto || "" };
+  } catch (error) {
+    return vacia;
+  }
+}
+
+function guardarBitacora() {
+  const bitacora = { entradas: {}, reto: "" };
+  for (const cuadro of document.querySelectorAll("#entradas-bitacora textarea")) {
+    const entrada = cuadro.dataset.entrada;
+    if (!entrada) {
+      bitacora.reto = cuadro.value;
+      continue;
+    }
+    if (!bitacora.entradas[entrada]) {
+      bitacora.entradas[entrada] = {};
+    }
+    bitacora.entradas[entrada][cuadro.dataset.campo] = cuadro.value;
+  }
+  const estado = document.getElementById("estado-bitacora");
+  if (guardar("bitacora", JSON.stringify(bitacora))) {
+    estado.textContent = "La bitácora se guarda en este navegador. Descárgala para entregarla o guardarla.";
+  } else {
+    estado.textContent = "No se pudo guardar la bitácora en este navegador. Descárgala para no perderla.";
+  }
+}
+
+// Crea un campo: su etiqueta, una ayuda corta y el cuadro de texto.
+function crearCampoBitacora(idCuadro, etiqueta, ayuda, valor) {
+  const campo = document.createElement("div");
+  campo.className = "campo-bitacora";
+  const rotulo = document.createElement("label");
+  rotulo.htmlFor = idCuadro;
+  rotulo.innerHTML = etiqueta;
+  campo.appendChild(rotulo);
+  const cuadro = document.createElement("textarea");
+  cuadro.id = idCuadro;
+  cuadro.rows = 3;
+  if (ayuda) {
+    const nota = document.createElement("p");
+    nota.className = "nota";
+    nota.id = idCuadro + "-ayuda";
+    nota.textContent = ayuda;
+    campo.appendChild(nota);
+    cuadro.setAttribute("aria-describedby", nota.id);
+  }
+  cuadro.value = valor || "";
+  cuadro.addEventListener("input", guardarBitacora);
+  campo.appendChild(cuadro);
+  return campo;
+}
+
+// Los títulos, las instrucciones y el reto se escriben en lab.json y
+// pueden llevar etiquetas sencillas como <code>. Por eso usan innerHTML.
+function mostrarBitacora() {
+  const seccion = document.getElementById("seccion-bitacora");
+  if (!tieneBitacora()) {
+    seccion.hidden = true;
+    return;
+  }
+  document.getElementById("instrucciones-bitacora").innerHTML = laboratorio.bitacora.instrucciones || "";
+  const contenedor = document.getElementById("entradas-bitacora");
+  contenedor.innerHTML = "";
+  const guardada = leerBitacora();
+  for (const entrada of laboratorio.bitacora.entradas) {
+    const ficha = document.createElement("section");
+    ficha.className = "entrada-bitacora";
+    ficha.setAttribute("aria-labelledby", "bitacora-" + entrada.id);
+    const titulo = document.createElement("h3");
+    titulo.id = "bitacora-" + entrada.id;
+    titulo.innerHTML = entrada.titulo;
+    ficha.appendChild(titulo);
+    const campos = document.createElement("div");
+    campos.className = "campos-bitacora";
+    const datos = guardada.entradas[entrada.id] || {};
+    for (const campo of CAMPOS_BITACORA) {
+      const elemento = crearCampoBitacora("bitacora-" + entrada.id + "-" + campo.id,
+        campo.etiqueta, campo.ayuda, datos[campo.id]);
+      const cuadro = elemento.querySelector("textarea");
+      cuadro.dataset.entrada = entrada.id;
+      cuadro.dataset.campo = campo.id;
+      campos.appendChild(elemento);
+    }
+    ficha.appendChild(campos);
+    contenedor.appendChild(ficha);
+  }
+  if (laboratorio.bitacora.reto) {
+    const ficha = document.createElement("section");
+    ficha.className = "entrada-bitacora";
+    ficha.setAttribute("aria-labelledby", "bitacora-titulo-reto");
+    const titulo = document.createElement("h3");
+    titulo.id = "bitacora-titulo-reto";
+    titulo.textContent = "Reto";
+    ficha.appendChild(titulo);
+    ficha.appendChild(crearCampoBitacora("bitacora-reto", laboratorio.bitacora.reto, "", guardada.reto));
+    contenedor.appendChild(ficha);
+  }
+  seccion.hidden = false;
+}
+
+function nombreBitacora() {
+  return laboratorio.id + (proyecto ? "-" + proyecto.id : "") + "-bitacora.html";
+}
+
+// Arma el archivo de la bitácora para la descarga. Lo que escribió la
+// persona se escapa con escaparHTML (de resaltado.js): se muestra como
+// texto, aunque tenga etiquetas.
+function armarArchivoBitacora() {
+  const guardada = leerBitacora();
+  const parrafo = function (texto) {
+    return texto ? escaparHTML(texto).replaceAll("\n", "<br>") : "<em>(sin escribir)</em>";
+  };
+  let cuerpo = "";
+  for (const entrada of laboratorio.bitacora.entradas) {
+    const datos = guardada.entradas[entrada.id] || {};
+    cuerpo += "  <section>\n    <h2>" + entrada.titulo + "</h2>\n    <dl>\n";
+    for (const campo of CAMPOS_BITACORA) {
+      cuerpo += "      <dt>" + campo.etiqueta + "</dt>\n      <dd>" + parrafo(datos[campo.id]) + "</dd>\n";
+    }
+    cuerpo += "    </dl>\n  </section>\n";
+  }
+  if (laboratorio.bitacora.reto) {
+    cuerpo += "  <section>\n    <h2>Reto</h2>\n    <p><strong>" + laboratorio.bitacora.reto + "</strong></p>\n" +
+      "    <p>" + parrafo(guardada.reto) + "</p>\n  </section>\n";
+  }
+  const subtitulo = escaparHTML(laboratorio.titulo) +
+    (proyecto ? " · Proyecto: " + escaparHTML(proyecto.titulo) : "");
+  return "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n" +
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+    "  <title>Bitácora de depuración · " + escaparHTML(laboratorio.titulo) + "</title>\n" +
+    "  <style>\n" +
+    "    body { font-family: Arial, sans-serif; margin: 16px; color: #222222; line-height: 1.5; }\n" +
+    "    section { margin-bottom: 24px; padding: 12px; border: 1px solid #767676; }\n" +
+    "    h2 { margin-top: 0; }\n" +
+    "    dt { font-weight: bold; margin-top: 8px; }\n" +
+    "    dd { margin: 0 0 0 16px; }\n" +
+    "  </style>\n</head>\n<body>\n" +
+    "  <h1>Bitácora de depuración</h1>\n  <p>" + subtitulo + "</p>\n" +
+    cuerpo + "</body>\n</html>\n";
+}
+
+function descargarBitacora() {
+  bajarArchivo(armarArchivoBitacora(), "text/html;charset=utf-8", nombreBitacora());
+  document.getElementById("estado-bitacora").textContent =
+    "Se descargó " + nombreBitacora() + ". Ábrelo con doble clic para verlo o imprimirlo.";
+}
+
+
 // ---------- Editor ----------
 
 // ---------- Colores, números de línea y sangría ----------
@@ -817,7 +997,7 @@ function tipoDeArchivo(nombre) {
 // Los archivos salen uno tras otro; el navegador puede pedir permiso
 // una vez para descargar varios archivos.
 // Si el laboratorio tiene tabla de casos, se descarga además
-// casos-de-prueba.html.
+// casos-de-prueba.html. Si tiene bitácora, también su archivo.
 function descargarTrabajo() {
   const descargas = [];
   if (!tieneJS()) {
@@ -829,6 +1009,9 @@ function descargarTrabajo() {
   }
   if (tieneCasos()) {
     descargas.push({ texto: armarArchivoCasos(), tipo: "text/html;charset=utf-8", nombre: "casos-de-prueba.html" });
+  }
+  if (tieneBitacora()) {
+    descargas.push({ texto: armarArchivoBitacora(), tipo: "text/html;charset=utf-8", nombre: nombreBitacora() });
   }
   descargas.forEach(function (descarga, posicion) {
     setTimeout(function () {
@@ -894,7 +1077,8 @@ function reiniciarCodigo() {
   const seguro = confirm(
     "¿Volver al código inicial?\n\n" +
     "Se borrarán todos tus cambios en el código de este laboratorio. " +
-    (tieneCasos() ? "Las tareas marcadas y la tabla de casos no cambian." : "Las tareas marcadas no cambian."));
+    (tieneCasos() ? "Las tareas marcadas y la tabla de casos no cambian." :
+      tieneBitacora() ? "Las tareas marcadas y la bitácora no cambian." : "Las tareas marcadas no cambian."));
   if (!seguro) {
     return;
   }
@@ -919,6 +1103,138 @@ function mostrarDescargas() {
     elemento.appendChild(enlace);
     lista.appendChild(elemento);
   }
+}
+
+
+// ---------- Página para depurar ----------
+// Solo para laboratorios con "pagina" en lab.json (labs 11 a 13).
+// Esos laboratorios no usan el editor: la página con errores se abre
+// como un sitio de verdad (inicio/index.html, sin cambios) y la carpeta
+// se descarga como .zip para corregirla en el computador.
+// Así Network ve un archivo que no existe, y Console y Sources muestran
+// los nombres reales de los archivos (app.js, no una dirección blob:).
+
+function tienePagina() {
+  return Boolean(laboratorio.pagina);
+}
+
+// Nombre del .zip y de la carpeta que tiene adentro.
+// Por ejemplo "11-errores-de-sintaxis" o "13-depurar-el-proyecto-eventos".
+function nombreZip() {
+  return laboratorio.id + (proyecto ? "-" + proyecto.id : "");
+}
+
+// Oculta lo que no se usa sin editor y muestra la sección de la página.
+// Se hace una sola vez, al cargar el laboratorio.
+function activarModoPagina() {
+  document.querySelector(".lab-cuerpo").classList.add("modo-pagina");
+  document.querySelector(".lab-cuerpo > .editor").hidden = true;
+  document.querySelector(".lab-cuerpo > .vista").hidden = true;
+  document.getElementById("seccion-descargas").hidden = true;
+  document.getElementById("nota-editor").hidden = true;
+  document.getElementById("seccion-pagina").hidden = false;
+}
+
+// Pone el enlace y el nombre del .zip del proyecto elegido.
+function mostrarPagina() {
+  document.getElementById("instrucciones-pagina").innerHTML = laboratorio.pagina.instrucciones || "";
+  document.getElementById("enlace-pagina").href = carpetaInicio + archivoPrincipal().nombre;
+  document.getElementById("nombre-zip").textContent = nombreZip() + ".zip";
+  document.getElementById("estado-zip").textContent = "";
+}
+
+// CRC-32: un número que resume el contenido de un archivo. El formato
+// .zip lo pide para comprobar que el archivo llegó completo.
+function crc32(bytes) {
+  let crc = -1;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let vuelta = 0; vuelta < 8; vuelta++) {
+      crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+    }
+  }
+  return (crc ^ -1) >>> 0;
+}
+
+// Arma un .zip sin comprimir (método «stored»), con una carpeta y los
+// archivos adentro. No hace falta ninguna librería: el formato .zip es
+// una cabecera antes de cada archivo, un índice al final y un cierre.
+// Todos los números van en orden «little endian» (true en DataView).
+function crearZip(carpetaZip, archivos) {
+  const codificador = new TextEncoder();
+  const ahora = new Date();
+  const hora = (ahora.getHours() << 11) | (ahora.getMinutes() << 5) | Math.floor(ahora.getSeconds() / 2);
+  const fecha = ((ahora.getFullYear() - 1980) << 9) | ((ahora.getMonth() + 1) << 5) | ahora.getDate();
+  const partes = [];
+  const indice = [];
+  let posicion = 0;
+  let tamanoIndice = 0;
+
+  for (const archivo of archivos) {
+    const nombre = codificador.encode(carpetaZip + "/" + archivo.nombre);
+    const datos = codificador.encode(archivo.texto);
+    const crc = crc32(datos);
+
+    const cabecera = new DataView(new ArrayBuffer(30));
+    cabecera.setUint32(0, 0x04034b50, true);   // firma de la cabecera
+    cabecera.setUint16(4, 20, true);           // versión necesaria: 2.0
+    cabecera.setUint16(6, 0x0800, true);       // nombres en UTF-8
+    cabecera.setUint16(8, 0, true);            // sin comprimir
+    cabecera.setUint16(10, hora, true);
+    cabecera.setUint16(12, fecha, true);
+    cabecera.setUint32(14, crc, true);
+    cabecera.setUint32(18, datos.length, true);
+    cabecera.setUint32(22, datos.length, true);
+    cabecera.setUint16(26, nombre.length, true);
+    cabecera.setUint16(28, 0, true);
+    partes.push(cabecera, nombre, datos);
+
+    const entrada = new DataView(new ArrayBuffer(46));
+    entrada.setUint32(0, 0x02014b50, true);    // firma del índice
+    entrada.setUint16(4, 20, true);
+    entrada.setUint16(6, 20, true);
+    entrada.setUint16(8, 0x0800, true);
+    entrada.setUint16(10, 0, true);
+    entrada.setUint16(12, hora, true);
+    entrada.setUint16(14, fecha, true);
+    entrada.setUint32(16, crc, true);
+    entrada.setUint32(20, datos.length, true);
+    entrada.setUint32(24, datos.length, true);
+    entrada.setUint16(28, nombre.length, true);
+    entrada.setUint32(42, posicion, true);     // dónde empieza su cabecera
+    indice.push(entrada, nombre);
+    tamanoIndice += 46 + nombre.length;
+
+    posicion += 30 + nombre.length + datos.length;
+  }
+
+  const cierre = new DataView(new ArrayBuffer(22));
+  cierre.setUint32(0, 0x06054b50, true);       // firma del cierre
+  cierre.setUint16(8, archivos.length, true);
+  cierre.setUint16(10, archivos.length, true);
+  cierre.setUint32(12, tamanoIndice, true);
+  cierre.setUint32(16, posicion, true);        // dónde empieza el índice
+  return new Blob(partes.concat(indice, [cierre]), { type: "application/zip" });
+}
+
+// Descarga la carpeta con los archivos de inicio, tal como están
+// publicados (codigoInicial), sin cambios.
+function descargarZip() {
+  const archivos = laboratorio.archivos.map(function (archivo) {
+    return { nombre: archivo.nombre, texto: codigoInicial[archivo.nombre] };
+  });
+  const zip = crearZip(nombreZip(), archivos);
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(zip);
+  enlace.download = nombreZip() + ".zip";
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(function () {
+    URL.revokeObjectURL(enlace.href);
+  }, 10000);
+  document.getElementById("estado-zip").textContent =
+    "Se descargó " + nombreZip() + ".zip. Extrae la carpeta antes de abrir index.html.";
 }
 
 
@@ -1065,6 +1381,11 @@ async function cargarArchivos(ruta) {
 
 // Arma el editor, las descargas y la vista previa.
 function prepararTrabajo() {
+  // Sin editor: solo el enlace a la página y el .zip.
+  if (tienePagina()) {
+    mostrarPagina();
+    return;
+  }
   // El cuadro «Resultado» no ejecuta JavaScript: lo avisamos en los labs que lo usan.
   document.getElementById("aviso-js").hidden = !tieneJS();
   mostrarEditor();
@@ -1099,7 +1420,13 @@ async function cargarLaboratorio() {
   mostrarDatos();
   mostrarTareas();
   mostrarCasos();
+  mostrarBitacora();
+  if (tienePagina()) {
+    activarModoPagina();
+  }
 
+  document.getElementById("boton-zip").addEventListener("click", descargarZip);
+  document.getElementById("boton-bitacora").addEventListener("click", descargarBitacora);
   document.getElementById("boton-descargar").addEventListener("click", descargarTrabajo);
   document.getElementById("boton-reiniciar").addEventListener("click", reiniciarCodigo);
   document.getElementById("boton-pestana").addEventListener("click", abrirEnPestana);

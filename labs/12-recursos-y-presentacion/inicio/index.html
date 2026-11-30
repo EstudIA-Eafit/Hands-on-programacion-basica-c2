@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recetas fáciles</title>
+  <!-- Sin ícono de pestaña: así el navegador no pide un archivo que no existe. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <!-- Conecta el JavaScript. defer: se ejecuta cuando la página ya cargó. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ======================================================
+       LAB 12 · RECURSOS Y PRESENTACIÓN
+       Esta página es una muestra con errores puestos a propósito.
+       app.js está bien.
+       ====================================================== -->
+
+  <header>
+    <h1>Recetas fáciles</h1>
+    <p>Cuatro recetas para cocinar en casa.</p>
+  </header>
+
+  <main>
+    <h2>Las recetas</h2>
+    <section id="lista-recetas" class="lista-recetas">
+      <article class="tarjeta-receta">
+        <h3>Arepas con queso</h3>
+        <p>Tiempo: 30 minutos</p>
+        <p>Dificultad: Fácil</p>
+      </article>
+      <article class="tarjeta-receta">
+        <h3>Sopa de verduras</h3>
+        <p>Tiempo: 45 minutos</p>
+        <p>Dificultad: Fácil</p>
+      </article>
+      <article class="tarjeta-receta">
+        <h3>Arroz con pollo</h3>
+        <p>Tiempo: 1 hora</p>
+        <p>Dificultad: Media</p>
+      </article>
+      <article class="tarjeta-receta">
+        <h3>Ensalada de frutas</h3>
+        <p>Tiempo: 15 minutos</p>
+        <p>Dificultad: Fácil</p>
+      </article>
+    </section>
+    <!-- app.js escribe aquí cuántas recetas hay -->
+    <p id="mensaje-recetas" class="mensaje"></p>
+  </main>
+
+  <footer>
+    <p>Página de práctica para el laboratorio 12.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "id": "11-errores-de-sintaxis",
+  "titulo": "Errores de sintaxis en Console",
+  "objetivo": "Leer los mensajes de error de Console (Consola): reconocer el tipo de error, el archivo y la línea, proponer una causa y corregir un error a la vez.",
+  "duracion": "60 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    { "nombre": "index.html", "etiqueta": "HTML", "principal": true },
+    { "nombre": "estilos.css", "etiqueta": "CSS" },
+    { "nombre": "app.js", "etiqueta": "JS" }
+  ],
+  "pagina": {
+    "instrucciones": "Esta página es una muestra: una lista de libros con dos errores puestos a propósito en <code>app.js</code>. Ábrela en Chrome para ver el síntoma. Para corregirla, descarga la carpeta y trabaja en tu computador: los archivos descargados tienen los mismos errores, en las mismas líneas."
+  },
+  "tareas": [
+    {
+      "id": "sintoma",
+      "texto": "Abre la página con errores y describe el síntoma: qué esperabas y qué ves.",
+      "pista": "La página debería mostrar una lista de 5 libros y, debajo, una frase con el total. Escribe el síntoma en la bitácora, en la entrada del error 1: en «qué esperabas», lo que debería pasar; en «qué observaste», lo que ves de verdad. Todavía no busques la causa.",
+      "reto": false
+    },
+    {
+      "id": "consola",
+      "texto": "Abre Console (Consola) y copia el primer mensaje de error en la bitácora.",
+      "pista": "Pulsa F12, o haz clic derecho en la página y elige Inspeccionar. Arriba, elige la pestaña Console. Si no ves ningún mensaje, recarga con F5. Los errores se ven en rojo. Copia el mensaje completo en «Mensaje o evidencia antes».",
+      "reto": false
+    },
+    {
+      "id": "leer",
+      "texto": "Identifica en el mensaje el tipo de error, el archivo y la línea.",
+      "pista": "El mensaje dice <code>Uncaught SyntaxError: Unexpected end of input</code>. El tipo es la palabra que va antes de los dos puntos: <code>SyntaxError</code> significa que el código está mal escrito y el navegador no lo puede leer. A la derecha del mensaje aparece <code>app.js:42</code>: el archivo y la línea. Si haces clic ahí, Chrome abre Sources (Fuentes) en esa línea.",
+      "reto": false
+    },
+    {
+      "id": "corregir",
+      "texto": "Ve a esa línea en tu editor, propón una causa y corrige solo eso.",
+      "pista": "«Unexpected end of input» quiere decir que el navegador llegó al final del archivo y todavía le faltaba algo. Por eso la línea 42 es la última del archivo: la causa está más arriba. Busca una llave <code>{</code> que se abre y nunca se cierra. Revisa cada función de abajo hacia arriba. La sangría ayuda: la llave que cierra una función va al mismo nivel que la palabra <code>function</code>. Escribe tu hipótesis en la bitácora antes de cambiar nada.",
+      "reto": false
+    },
+    {
+      "id": "recargar",
+      "texto": "Guarda, recarga con F5 y comprueba: el primer error desaparece y aparece otro.",
+      "pista": "La lista de libros ya debe aparecer, pero Console muestra un mensaje nuevo. En la entrada del error 1, escribe la evidencia después (qué muestran ahora la página y Console) y el caso que confirma la corrección.",
+      "reto": false
+    },
+    {
+      "id": "referencia",
+      "texto": "Repite los pasos con el <code>ReferenceError</code>: síntoma, mensaje, archivo y línea, hipótesis y una sola corrección.",
+      "pista": "<code>ReferenceError: mensajeLibro is not defined</code> quiere decir que el código usa un nombre que no existe. Esta vez la línea del mensaje sí es la del error. Busca más arriba dónde se crea la variable con <code>const</code> y compara los dos nombres letra por letra. Corrige el nombre mal escrito, no el que está bien. Al final, Console no debe mostrar errores y debajo de la lista debe decir «Hay 5 libros en la lista.».",
+      "reto": false
+    },
+    {
+      "id": "bitacora",
+      "texto": "Completa la bitácora de los dos errores.",
+      "pista": "La bitácora está debajo de las tareas. Escribe para que otra persona pueda leerla y repetir lo que hiciste. Se guarda en este navegador. Para entregarla o guardarla en tu computador, pulsa «Descargar mi bitácora».",
+      "reto": false
+    },
+    {
+      "id": "reto-orden",
+      "texto": "Escribe en la bitácora por qué el segundo error no se veía hasta corregir el primero.",
+      "pista": "Piensa en cuándo encuentra el navegador cada error. Antes de ejecutar la primera línea, el navegador lee todo el archivo. Un <code>ReferenceError</code>, en cambio, aparece solo cuando se ejecuta la línea que tiene el nombre mal escrito.",
+      "reto": true
+    }
+  ],
+  "bitacora": {
+    "instrucciones": "Llena una entrada por cada error. Escribe con tus palabras y copia los mensajes tal como aparecen en Console.",
+    "entradas": [
+      { "id": "sintaxis", "titulo": "Error 1 · La lista de libros no aparece" },
+      { "id": "referencia", "titulo": "Error 2 · Falta la frase con el total" }
+    ],
+    "reto": "¿Por qué el segundo error no se veía hasta corregir el primero?"
+  }
+}

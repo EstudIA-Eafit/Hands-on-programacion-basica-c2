@@ -1,0 +1,73 @@
+{
+  "id": "12-recursos-y-presentacion",
+  "titulo": "Recursos y presentación",
+  "objetivo": "Encontrar un archivo que no carga con Network (Red) y una regla de CSS que no se aplica con Elements (Elementos), probar el cambio en vivo y corregirlo en el archivo.",
+  "duracion": "60 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    { "nombre": "index.html", "etiqueta": "HTML", "principal": true },
+    { "nombre": "estilos.css", "etiqueta": "CSS" },
+    { "nombre": "app.js", "etiqueta": "JS" }
+  ],
+  "pagina": {
+    "instrucciones": "Esta página es una muestra: cuatro recetas con dos errores puestos a propósito. Ábrela en Chrome para ver el síntoma y buscar el 404 en Network. Para corregirla, descarga la carpeta y trabaja en tu computador."
+  },
+  "tareas": [
+    {
+      "id": "sintoma",
+      "texto": "Abre la página con errores y describe el síntoma.",
+      "pista": "La página debería tener colores: fondo crema, títulos de color ladrillo y las recetas en tarjetas con borde, una al lado de la otra. Anota en la bitácora, en la entrada del error 1, qué esperabas y qué ves.",
+      "reto": false
+    },
+    {
+      "id": "network",
+      "texto": "Abre Network (Red), recarga la página y encuentra la solicitud con estado 404. Copia su URL en la bitácora.",
+      "pista": "Pulsa F12 y elige la pestaña Network. Está vacía hasta que recargas: con Network abierto, pulsa F5. Cada fila es un archivo que pidió la página. La columna Status dice 200 si el archivo llegó y 404 si no existe. Haz clic en la fila en rojo: en Headers aparece la Request URL completa. Hazlo en la página publicada. Si abres los archivos descargados con doble clic, Network no dice 404 sino <code>(failed)</code> y <code>net::ERR_FILE_NOT_FOUND</code>, porque no hay un servidor que responda.",
+      "reto": false
+    },
+    {
+      "id": "href",
+      "texto": "Compara esa URL con el nombre real del archivo y corrige el <code>href</code>.",
+      "pista": "Mira los nombres de los archivos en la carpeta descargada. El final de la URL debe ser igual al nombre del archivo, letra por letra. Corrige el <code>href</code> del <code>&lt;link&gt;</code> en index.html, guarda y recarga con F5.",
+      "reto": false
+    },
+    {
+      "id": "nuevo-sintoma",
+      "texto": "Recarga y describe el nuevo síntoma.",
+      "pista": "Ahora la página tiene colores, pero una parte no se ve como debería. Las recetas deberían verse en tarjetas con borde y fondo blanco. Anota qué esperabas y qué ves en la entrada del error 2.",
+      "reto": false
+    },
+    {
+      "id": "elements",
+      "texto": "En Elements (Elementos), selecciona una receta y revisa en el panel Styles (Estilos) qué reglas se le aplican.",
+      "pista": "Haz clic derecho sobre una receta y elige Inspeccionar. En Elements queda marcado su <code>&lt;article&gt;</code>. A la derecha, Styles muestra solo las reglas de CSS que coinciden con ese elemento. Busca la regla que pone el borde y el fondo: ¿aparece? Después búscala en estilos.css.",
+      "reto": false
+    },
+    {
+      "id": "clase",
+      "texto": "Encuentra la diferencia entre la clase del HTML y la del CSS, pruébala en vivo en el inspector y luego corrígela en el archivo.",
+      "pista": "Compara letra por letra el <code>class</code> del <code>&lt;article&gt;</code> con el selector de estilos.css. Para probar en vivo: en Elements, haz doble clic sobre el valor del <code>class</code>, cámbialo y pulsa Enter. El cambio se ve al instante, pero se pierde al recargar. Por eso, después, corrígelo en tu archivo. Basta con cambiar un lado: el selector en estilos.css (una línea) o el <code>class</code> de las cuatro recetas en index.html.",
+      "reto": false
+    },
+    {
+      "id": "bitacora",
+      "texto": "Completa la bitácora de los dos errores.",
+      "pista": "La bitácora está debajo de las tareas. En «Mensaje o evidencia antes» del error 1 va la URL del 404. En el error 2, qué reglas mostraba Styles. Para entregarla, pulsa «Descargar mi bitácora».",
+      "reto": false
+    },
+    {
+      "id": "reto-consola",
+      "texto": "Explica en la bitácora por qué Console (Consola) no muestra ningún error de JavaScript en este laboratorio.",
+      "pista": "Vuelve a abrir la página con errores y mira Console. El <code>href</code> roto solo deja un aviso de carga: <code>Failed to load resource</code>. La clase que no coincide no deja ningún mensaje. ¿Cuál de los tres archivos tenía los errores? ¿Un selector de CSS que no coincide con ningún elemento está mal escrito?",
+      "reto": true
+    }
+  ],
+  "bitacora": {
+    "instrucciones": "Llena una entrada por cada error. Copia la URL y los valores tal como aparecen en DevTools.",
+    "entradas": [
+      { "id": "recurso", "titulo": "Error 1 · La página se ve sin estilos" },
+      { "id": "clase", "titulo": "Error 2 · Las recetas no se ven en tarjetas" }
+    ],
+    "reto": "¿Por qué Console no muestra ningún error de JavaScript en este laboratorio? El href roto solo deja un aviso de carga y la clase que no coincide no deja ningún mensaje."
+  }
+}

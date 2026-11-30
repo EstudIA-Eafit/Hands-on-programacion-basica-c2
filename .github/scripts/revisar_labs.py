@@ -13,7 +13,10 @@
 # - datos que faltan o ids repetidos;
 # - un archivo .js que el HTML principal no conecta con
 #   <script src="app.js" defer>;
-# - una tabla de casos de prueba sin filas o con ids repetidos.
+# - una tabla de casos de prueba sin filas o con ids repetidos;
+# - una bitácora de depuración sin entradas o con ids repetidos.
+# No revisa los <link href="..."> a propósito: los labs 12 y 13
+# tienen un href roto como parte de la práctica.
 # ============================================================
 
 import json
@@ -95,6 +98,25 @@ def revisar_casos(ruta, casos):
         errores.append(f"{ruta}: hay casos con el mismo id: {', '.join(sorted(repetidos))}.")
 
 
+def revisar_bitacora(ruta, bitacora):
+    """La bitácora de depuración: una lista "entradas" con id y titulo."""
+    entradas = bitacora.get("entradas", []) if isinstance(bitacora, dict) else []
+    if not entradas:
+        errores.append(f'{ruta}: "bitacora" debe tener una lista "entradas" con al menos una entrada.')
+        return
+    for entrada in entradas:
+        revisar_campos(ruta, entrada, ["id", "titulo"])
+        ident = str(entrada.get("id", ""))
+        # El id forma parte del id de cada cuadro de texto: sin espacios.
+        if not re.fullmatch(r"[a-z0-9_-]+", ident):
+            errores.append(f'{ruta}: el id de entrada de bitácora "{ident}" solo puede tener '
+                           "letras minúsculas sin tildes, números, - y _.")
+    ids = [str(entrada.get("id")) for entrada in entradas]
+    repetidos = {i for i in ids if ids.count(i) > 1}
+    if repetidos:
+        errores.append(f"{ruta}: hay entradas de bitácora con el mismo id: {', '.join(sorted(repetidos))}.")
+
+
 def revisar_laboratorio(carpeta):
     # as_posix() escribe la ruta con / también en Windows.
     ruta = (carpeta / "lab.json").as_posix()
@@ -126,6 +148,10 @@ def revisar_laboratorio(carpeta):
 
     if "casos" in lab:
         revisar_casos(ruta, lab["casos"])
+    if "bitacora" in lab:
+        revisar_bitacora(ruta, lab["bitacora"])
+    if "pagina" in lab and not isinstance(lab["pagina"], dict):
+        errores.append(f'{ruta}: "pagina" debe ser un bloque {{ "instrucciones": "..." }}.')
 
     ids = [tarea.get("id") for tarea in lab.get("tareas", [])]
     for tarea in lab.get("tareas", []):
