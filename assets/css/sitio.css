@@ -698,6 +698,88 @@ button {
   margin-top: 2rem;
 }
 
+/* Texto que no se ve en la pantalla, pero que los lectores de pantalla leen. */
+.texto-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ---------- Página para depurar (labs con "pagina") ----------
+   Ocupa el lugar del editor y del resultado. */
+
+.pagina-errores {
+  max-width: 46rem;
+}
+
+/* Un enlace con forma de botón, como los de .acciones */
+.acciones .boton-enlace {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--principal);
+  border-radius: 6px;
+  background-color: var(--principal);
+  color: var(--sobre-principal);
+  text-decoration: none;
+}
+
+.acciones .boton-enlace:hover {
+  border-color: var(--principal-hover);
+  background-color: var(--principal-hover);
+}
+
+.pasos li {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Bitácora de depuración (labs con "bitacora") ----------
+   Una ficha por error, con un cuadro de texto por cada campo. */
+
+.bitacora {
+  margin-top: 2rem;
+}
+
+.entrada-bitacora {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background-color: var(--fondo-suave);
+}
+
+.entrada-bitacora h3 {
+  margin-top: 0;
+}
+
+.campos-bitacora {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.campo-bitacora label {
+  display: block;
+  font-weight: bold;
+}
+
+.campo-bitacora .nota {
+  margin: 0 0 0.25rem;
+}
+
+.campo-bitacora textarea {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--texto);
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  resize: vertical;
+}
+
 /* Elegir proyecto (solo en laboratorios con varios proyectos) */
 
 .proyecto-actual {
@@ -831,6 +913,16 @@ h2:focus-visible {
   .tabla-casos td {
     width: 26%;
   }
+
+  /* La bitácora: dos campos por fila */
+  .campos-bitacora {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Sin editor, la página para depurar ocupa todo el ancho */
+  .lab-cuerpo.modo-pagina .pagina-errores {
+    grid-column: 1 / -1;
+  }
 }
 
 
@@ -849,6 +941,12 @@ h2:focus-visible {
      y el editor y el resultado se reparten el resto. */
   .lab-cuerpo.sin-tareas {
     grid-template-columns: auto 1fr 1fr;
+  }
+
+  /* Sin editor: las tareas a la izquierda y la página para depurar
+     en el lugar del editor y del resultado. */
+  .lab-cuerpo.modo-pagina .pagina-errores {
+    grid-column: 2 / -1;
   }
 
   /* Las tareas van a la izquierda: abierto la flecha apunta

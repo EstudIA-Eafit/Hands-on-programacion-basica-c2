@@ -21,9 +21,12 @@ previa que se actualiza mientras la persona escribe.
 7. [Contrato para JavaScript (labs 03 a 10)](#contrato-para-javascript-labs-03-a-10)
 8. [Laboratorios con JavaScript (labs 05 a 10)](#laboratorios-con-javascript-labs-05-a-10)
 9. [Tabla de casos de prueba](#tabla-de-casos-de-prueba)
-10. [Formato de labs/labs.json](#formato-de-labslabsjson)
-11. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
-12. [Límites conocidos](#límites-conocidos)
+10. [Laboratorios de depuración (labs 11 a 13)](#laboratorios-de-depuración-labs-11-a-13)
+11. [Bitácora de depuración](#bitácora-de-depuración)
+12. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
+13. [Formato de labs/labs.json](#formato-de-labslabsjson)
+14. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
+15. [Límites conocidos](#límites-conocidos)
 
 ---
 
@@ -72,7 +75,10 @@ previa que se actualiza mientras la persona escribe.
 │   ├── 07-dom/
 │   ├── 08-eventos/         Encuentro 4: eventos, formularios y validación.
 │   ├── 09-formularios/     Los mismos tres proyectos y los mismos archivos
-│   └── 10-validacion/      Su lab.json trae una tabla de casos de prueba
+│   ├── 10-validacion/      Su lab.json trae una tabla de casos de prueba
+│   ├── 11-errores-de-sintaxis/      Encuentro 5: depuración con DevTools.
+│   ├── 12-recursos-y-presentacion/  Sin editor: inicio/ es una página con
+│   └── 13-depurar-el-proyecto/      errores que se abre y se descarga como .zip
 └── material/               Plantillas originales de clase
 ```
 
@@ -158,6 +164,11 @@ un programa pequeño que sirve las páginas como lo haría internet.
 - En el lab 10: la tabla de casos de prueba aparece debajo del editor, lo que
   escribes sigue ahí al recargar y **Descargar mi trabajo** baja también
   `casos-de-prueba.html`.
+- En los labs 11 a 13: no hay editor. **Abrir la página con errores** abre
+  `inicio/index.html` (en el 13, la del proyecto elegido) y sus errores se
+  ven en Chrome (F12). **Descargar la carpeta (.zip)** baja un .zip que se
+  extrae con clic derecho > Extraer todo. La bitácora aparece debajo de las
+  tareas, sigue ahí al recargar y **Descargar mi bitácora** baja su archivo.
 - Prueba la página a lo ancho de un celular (375 px) con el modo de
   dispositivo del inspector (`Ctrl + Mayús + M` en Chrome, Edge o Firefox).
 
@@ -410,6 +421,23 @@ JSON no admite comentarios. Por eso el ejemplo de abajo está comentado con
       { "id": "agregar-vacio", "caso": "Agregar tarjeta: nombre vacío",
         "entrada": "En el nombre, escribe solo espacios." }
     ]
+  },
+
+  // OPCIONAL. El laboratorio no usa el editor: inicio/ se abre como una
+  // página de verdad y se descarga como .zip.
+  // Ver "Laboratorios de depuración".
+  "pagina": {
+    "instrucciones": "Abre la página para ver el síntoma. Después descarga la carpeta."
+  },
+
+  // OPCIONAL. Una bitácora de depuración, con una entrada por error.
+  // Ver "Bitácora de depuración".
+  "bitacora": {
+    "instrucciones": "Llena una entrada por cada error.",
+    "entradas": [
+      { "id": "sintaxis", "titulo": "Error 1 · La lista no aparece" }
+    ],
+    "reto": "¿Por qué el segundo error no se veía hasta corregir el primero?"
   }
 }
 ```
@@ -862,6 +890,169 @@ opcional `"casos"` en su `lab.json`:
 
 ---
 
+## Laboratorios de depuración (labs 11 a 13)
+
+Los labs del Encuentro 5 enseñan a usar DevTools en Chrome: Console
+(Consola), Network (Red), Elements (Elementos) y Sources (Fuentes).
+
+| Lab | Página | Errores |
+|---|---|---|
+| 11 · Errores de sintaxis | Muestra: una lista de libros | Un `SyntaxError` y un `ReferenceError` en `app.js` |
+| 12 · Recursos y presentación | Muestra: cuatro recetas | Un `href` roto (404) y una clase del HTML que no coincide con la del CSS |
+| 13 · Depurar el proyecto | El proyecto elegido en el lab 03, con el resultado del lab 10 | Recurso, sintaxis y lógica (el buscador) |
+
+### Por qué no usan el editor del sitio
+
+El editor no puede reproducir estos errores igual que una página de verdad:
+
+- **El `href` roto no da 404.** La pestaña nueva del editor es una dirección
+  `blob:`, y el editor pone el CSS dentro de la página. Con un `href` mal
+  escrito, el navegador ni siquiera pide el archivo: Network no muestra
+  nada.
+- **Los nombres de archivo no se ven.** En la pestaña nueva, Console y
+  Sources nombran el código como `blob:http://.../3f2a...`, no `app.js`.
+
+Por eso, en estos labs, el bloque `"pagina"` de `lab.json` apaga el editor.
+La página del laboratorio muestra en su lugar:
+
+- **Abrir la página con errores:** un enlace a `inicio/index.html` (en el
+  lab 13, `inicio/<proyecto>/index.html`), que se abre en otra pestaña. Es
+  el archivo publicado tal cual, sin la regla de seguridad ni el script que
+  agrega el editor.
+- **Descargar la carpeta (.zip):** un `.zip` con una carpeta adentro, por
+  ejemplo `13-depurar-el-proyecto-eventos/`, con los mismos tres archivos
+  publicados. `laboratorio.js` lo arma en el navegador (`crearZip`), sin
+  librerías. Es un `.zip` y no tres descargas sueltas porque en Descargas
+  suelen quedar el `index.html` y el `app.js` de los labs 08 a 10. Chrome
+  guardaría `app (1).js`, y el `index.html` abriría el viejo.
+- Los pasos para extraer la carpeta, abrir `index.html` con doble clic y
+  corregir en un editor propio.
+
+Al cambiar los archivos de `inicio/`, el `.zip` cambia solo: no hay que
+regenerar nada.
+
+### Página publicada y archivos descargados
+
+Se probó en Chrome que los errores salen igual por las dos vías: los mismos
+mensajes, en las mismas líneas y con los mismos síntomas. Hay una sola
+diferencia:
+
+- **Network:** en la página publicada, el archivo que falta tiene estado
+  `404`. Abierto con doble clic no hay servidor, así que Network muestra
+  `(failed)` y Console dice `net::ERR_FILE_NOT_FOUND`. Las tareas piden
+  buscar el 404 en la página publicada y lo explican.
+
+Los breakpoints y `debugger` se usan sobre los archivos descargados. La
+página publicada no se puede corregir, y con el error de sintaxis del lab 13
+`filtrarTarjetas` nunca se ejecuta.
+
+### Otros detalles
+
+- **Sin favicon.** Las páginas con errores tienen
+  `<link rel="icon" href="data:,">`. Así el navegador no pide
+  `favicon.ico`, y ese pedido no aparece como un segundo 404 que confunda.
+- **Datos en los formularios del lab 13.** Mientras el error de sintaxis
+  siga ahí, ningún listener llama a `preventDefault()`. Si la persona envía
+  el formulario, el navegador lo envía de verdad a la misma página, con los
+  datos en la dirección (`index.html?nombre=...`). Por eso el lab pide usar
+  datos inventados.
+- **El lab 13 no trae el reto del lab 10.** No usa `localStorage`: la clave
+  `"tarjetas-agregadas"` es la misma para todo el sitio. Con el reto, las
+  tarjetas agregadas en el lab 10 aparecerían en el lab 13 y cambiarían los
+  conteos.
+- **No incluyen** el validador del W3C ni ejercicios con IA: son del
+  Encuentro 6.
+
+---
+
+## Bitácora de depuración
+
+Un laboratorio puede mostrar, debajo de las tareas, una bitácora con una
+entrada por cada error. La usan los labs 11 a 13. Se activa con el bloque
+opcional `"bitacora"` en su `lab.json`:
+
+```jsonc
+"bitacora": {
+  // Texto de arriba. Puede llevar <code>.
+  "instrucciones": "Llena una entrada por cada error.",
+
+  // Una entrada por error, en el orden en que se muestran.
+  "entradas": [
+    {
+      // Corto, único y sin espacios (letras minúsculas sin tildes,
+      // números, - y _). Sirve para guardar lo que escribe la persona:
+      // no lo cambies después de publicar.
+      "id": "sintaxis",
+      // Título de la entrada. Puede llevar <code>.
+      "titulo": "Error 1 · La lista de libros no aparece"
+    }
+  ],
+
+  // OPCIONAL. Una pregunta, con un cuadro al final para responderla.
+  "reto": "¿Por qué el segundo error no se veía hasta corregir el primero?"
+}
+```
+
+- **Campos de cada entrada:** son siempre los mismos ocho, todos de texto,
+  cada uno con su `<label>` y una ayuda corta (`CAMPOS_BITACORA` en
+  `laboratorio.js`):
+  - síntoma (qué esperabas);
+  - síntoma (qué observaste);
+  - pasos para reproducir;
+  - mensaje o evidencia antes;
+  - hipótesis;
+  - cambio realizado;
+  - evidencia después;
+  - caso que confirma la corrección.
+- **Guardado:** se guarda en el navegador, por laboratorio, junto al avance
+  de las tareas, con la clave `laboratorios:<id del lab>:bitacora`. No se
+  borra al cambiar de proyecto.
+- **Descarga:** **Descargar mi bitácora** baja `<id del lab>-bitacora.html`
+  (en el lab 13, `13-depurar-el-proyecto-<proyecto>-bitacora.html`). Es una
+  página que se puede abrir e imprimir. Lo que escribió la persona va
+  escapado. En un laboratorio con editor, **Descargar mi trabajo** también
+  la incluye.
+- **Sin capturas ni archivos subidos:** solo texto.
+- **Revisión:** `revisar_labs.py` revisa que cada entrada tenga `id` y
+  `titulo`, y que los `id` no se repitan.
+- **Labs sin `"bitacora"`:** no la muestran y no cambian.
+
+---
+
+## Para el profesor: los errores puestos a propósito
+
+Esta tabla no aparece en ninguna página del sitio. Pero ojo: este README sí
+se publica (en `.../README.md`) y el repositorio es público.
+
+Cada página tiene exactamente estos errores y nada más. Las líneas son las
+de los archivos de `inicio/`. En el lab 13, los tres proyectos tienen los
+errores en las mismas líneas.
+
+| Lab | Archivo | Línea | Error | Síntoma | Corrección |
+|---|---|---|---|---|---|
+| 11 | `app.js` | 37 (falta) | Falta la llave `}` que cierra `pintarLibros` | La lista no aparece. Console: `Uncaught SyntaxError: Unexpected end of input` en `app.js:42`, la línea vacía del final, porque el navegador llegó al final del archivo buscando la llave | Agregar `}` en la línea 37, después del `}` del `for` |
+| 11 | `app.js` | 41 (42 después de la primera corrección) | `mensajeLibro` en vez de `mensajeLibros` | Solo aparece al corregir la llave: la lista sale, pero falta «Hay 5 libros en la lista.». Console: `Uncaught ReferenceError: mensajeLibro is not defined` en `app.js:42` | `mensajeLibros.textContent = ...` |
+| 12 | `index.html` | 9 | `href="estilo.css"`, pero el archivo es `estilos.css` | La página sale sin estilos. Network: `estilo.css` con 404 (`(failed)` con doble clic). Console solo muestra `Failed to load resource` | `href="estilos.css"` |
+| 12 | `estilos.css` | 45 | El selector es `.tarjeta-recetas`, pero el HTML (líneas 29, 34, 39 y 44) dice `class="tarjeta-receta"` | Las recetas salen sin borde ni fondo blanco. En Elements, Styles no muestra la regla. Console no dice nada | `.tarjeta-receta {` en la línea 45 (o cambiar los cuatro `class`) |
+| 13 | `index.html` | 9 | `href="estilos.ccs"` | La página sale sin colores ni cuadrícula. Network: `estilos.ccs` con 404 | `href="estilos.css"` |
+| 13 | `app.js` | 182 | En `alPulsarEnLista`, falta un `)`: `Number(boton.closest(".tarjeta").dataset.id;` | No aparece ninguna tarjeta, y el buscador y los botones no hacen nada. Los formularios se envían de verdad a la misma página. Console: `Uncaught SyntaxError: missing ) after argument list` en `app.js:182` | `Number(boton.closest(".tarjeta").dataset.id);` |
+| 13 | `app.js` | 144 | En `filtrarTarjetas`, `return tarjeta.titulo.includes(buscado);`: solo `buscado` pasa por `toLowerCase` | Al buscar «concierto», «huevos» o «plomería», no aparece ninguna tarjeta. Sí funciona con una parte que ya está en minúsculas: «música», «molido», «ería». Tampoco encuentra nada si se escribe con mayúscula («Concierto»), porque `buscado` se pasa a minúsculas. Console no dice nada | `return tarjeta.titulo.toLowerCase().includes(buscado);` |
+
+En el lab 13, con el breakpoint en la línea 144: Scope muestra `tarjeta` en
+Local y `buscado` en Closure. En Watch,
+`tarjeta.titulo.includes(buscado)` da `false` para «Concierto de música
+andina» con «concierto». Step over se detiene en la misma línea con la
+tarjeta siguiente después de una o dos pulsaciones.
+
+Con los tres errores corregidos, cada proyecto del lab 13 funciona como el
+resultado del lab 10 (sin su reto). Se probó con el buscador, el botón de
+cada tarjeta y los casos vacío, válido y repetido de los dos formularios.
+
+Si cambias una de estas páginas, revisa que las líneas de esta tabla y de
+las pistas de su `lab.json` sigan siendo las mismas.
+
+---
+
 ## Formato de labs/labs.json
 
 ```jsonc
@@ -975,6 +1166,10 @@ menos 4.5 a 1; si cambias un color, revisa que siga así.
   `casos-de-prueba.html`. El navegador puede pedir permiso una vez para
   descargar varios archivos. Los archivos de inicio siempre se descargan por
   separado.
+- **Los labs 11 a 13 no tienen editor.** Se corrigen en el computador, con
+  los archivos del `.zip`. Si la persona abre `index.html` sin extraer el
+  `.zip`, Windows no encuentra los otros dos archivos y salen errores que no
+  son los de la práctica. Los pasos de la página lo advierten.
 - **El editor no es VS Code.** Pinta colores, muestra números de línea y
   maneja Tab, pero no autocompleta, no cierra etiquetas solo y no marca
   errores. Si el código tiene un error, los colores pueden verse raros; el

@@ -41,7 +41,7 @@
           <dt>Nivel</dt>
           <dd id="nivel-lab"></dd>
         </dl>
-        <p class="nota">
+        <p class="nota" id="nota-editor">
           Escribe en el editor y mira el resultado: se actualiza solo,
           sin guardar ni recargar. Los comentarios del código hablan de guardar
           con Ctrl + S y recargar con F5; eso aplica solo si trabajas en tu
@@ -104,6 +104,35 @@
             </div>
           </section>
 
+          <!-- Solo en laboratorios con "pagina" en lab.json (labs 11 a 13).
+               En vez del editor, la página se abre como un sitio de verdad
+               y la carpeta se descarga para corregirla en otro editor. -->
+          <section class="pagina-errores" id="seccion-pagina" aria-labelledby="titulo-pagina" hidden>
+            <h2 id="titulo-pagina">La página para depurar</h2>
+            <p id="instrucciones-pagina"></p>
+            <div class="acciones">
+              <a class="boton-enlace" id="enlace-pagina" href="#" target="_blank">Abrir la página con errores<span class="texto-oculto"> (se abre en una pestaña nueva)</span></a>
+              <button type="button" id="boton-zip" class="boton-secundario">Descargar la carpeta (.zip)</button>
+            </div>
+            <p class="nota" id="estado-zip" aria-live="polite"></p>
+            <h3>Para corregirla en tu computador</h3>
+            <ol class="pasos">
+              <li>Descarga la carpeta con el botón de arriba.</li>
+              <li>Busca el archivo <code id="nombre-zip"></code> en tus descargas.
+                Haz clic derecho sobre él y elige <strong>Extraer todo</strong>
+                (en macOS, basta con hacer doble clic).</li>
+              <li>Entra en la carpeta extraída y abre <code>index.html</code> con doble clic.
+                Se abre en el navegador. Usa Chrome.</li>
+              <li>Abre los mismos archivos en tu editor de código, corrige, guarda
+                con Ctrl + S y recarga el navegador con F5.</li>
+            </ol>
+            <p class="nota">
+              Ojo: si abres <code>index.html</code> sin extraer la carpeta, el
+              navegador no encuentra los otros archivos y verás errores que no
+              son los de la práctica.
+            </p>
+          </section>
+
           <section class="editor" aria-labelledby="titulo-editor">
             <h2 id="titulo-editor">Tu código</h2>
             <!-- Si el laboratorio tiene varios archivos, aquí aparecen las pestañas -->
@@ -164,7 +193,21 @@
           </p>
         </section>
 
-        <section class="descargas" aria-labelledby="titulo-descargas">
+        <!-- Solo en laboratorios con "bitacora" en lab.json.
+             laboratorio.js crea una entrada por cada error. -->
+        <section class="bitacora" id="seccion-bitacora" aria-labelledby="titulo-bitacora" hidden>
+          <h2 id="titulo-bitacora">Bitácora de depuración</h2>
+          <p id="instrucciones-bitacora"></p>
+          <div id="entradas-bitacora"></div>
+          <div class="acciones">
+            <button type="button" id="boton-bitacora">Descargar mi bitácora</button>
+          </div>
+          <p class="nota" id="estado-bitacora" aria-live="polite">
+            La bitácora se guarda en este navegador. Descárgala para entregarla o guardarla.
+          </p>
+        </section>
+
+        <section class="descargas" id="seccion-descargas" aria-labelledby="titulo-descargas">
           <h2 id="titulo-descargas">¿Prefieres trabajar en tu propio editor?</h2>
           <p>Descarga los archivos de inicio y guárdalos juntos en una misma carpeta.</p>
           <ul id="lista-descargas"></ul>

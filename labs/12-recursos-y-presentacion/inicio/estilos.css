@@ -1,0 +1,67 @@
+/* ==========================================================
+   LAB 12 · ESTILOS DE LA MUESTRA
+   ========================================================== */
+
+
+/* ===== BASE ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fdf6ec;
+  color: #222222;
+  font-family: Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+header,
+main,
+footer {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  border-bottom: 3px solid #a4471f;
+}
+
+h1 {
+  color: #a4471f;
+}
+
+
+/* ===== RECETAS ===== */
+
+.lista-recetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta-recetas {
+  padding: 1rem;
+  border: 2px solid #a4471f;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.lista-recetas h3 {
+  margin-top: 0;
+  color: #a4471f;
+}
+
+.mensaje {
+  font-weight: bold;
+}
+
+
+/* ===== PIE ===== */
+
+footer {
+  font-size: 0.9rem;
+  color: #555555;
+}
