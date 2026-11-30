@@ -17,15 +17,34 @@ function crearElemento(etiqueta, texto) {
   return elemento;
 }
 
-// Arma la tarjeta de un laboratorio:
-// título con enlace, descripción, duración y nivel.
-function crearTarjeta(lab) {
+// El número del laboratorio sale del inicio del nombre de su
+// carpeta: "01-html-basico" es el lab 01. Si la carpeta no
+// empieza con un número, se usa el lugar del lab en la lista.
+function numeroDeLab(lab, posicion) {
+  const inicio = /^(\d+)-/.exec(lab.carpeta || "");
+  if (inicio) {
+    return inicio[1];
+  }
+  return String(posicion).padStart(2, "0");
+}
+
+// Arma la tarjeta de un laboratorio: número y título con
+// enlace, descripción, duración y nivel.
+function crearTarjeta(lab, posicion) {
   const tarjeta = crearElemento("li");
   tarjeta.className = "tarjeta";
 
+  // El número va dentro del enlace: así un lector de pantalla
+  // lee "Lab 01 HTML básico" al recorrer los enlaces.
   const titulo = crearElemento("h3");
-  const enlace = crearElemento("a", lab.titulo);
+  const enlace = crearElemento("a");
   enlace.href = "laboratorio.html?lab=" + encodeURIComponent(lab.carpeta);
+  const numero = crearElemento("span", "Lab " + numeroDeLab(lab, posicion));
+  numero.className = "numero-lab";
+  const nombre = crearElemento("span", lab.titulo);
+  nombre.className = "nombre-lab";
+  enlace.appendChild(numero);
+  enlace.appendChild(nombre);
   titulo.appendChild(enlace);
 
   const descripcion = crearElemento("p", lab.descripcion);
@@ -62,9 +81,9 @@ async function cargarPortada() {
     const catalogo = await respuesta.json();
 
     lista.innerHTML = "";
-    for (const lab of catalogo.laboratorios) {
-      lista.appendChild(crearTarjeta(lab));
-    }
+    catalogo.laboratorios.forEach(function (lab, indice) {
+      lista.appendChild(crearTarjeta(lab, indice + 1));
+    });
   } catch (error) {
     console.error(error);
     mostrarError();

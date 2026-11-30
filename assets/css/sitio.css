@@ -274,6 +274,25 @@ iframe:focus-visible {
   font-size: 1.3rem;
 }
 
+/* "Lab 01": una etiqueta encima del título.
+   inline-block hace que el subrayado del enlace no la cruce. */
+.numero-lab {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 4px;
+  background: var(--principal);
+  color: var(--sobre-principal);
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+}
+
+/* display: block pone el título en la línea de abajo. */
+.nombre-lab {
+  display: block;
+}
+
 .datos {
   display: flex;
   flex-wrap: wrap;
