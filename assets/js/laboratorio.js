@@ -26,24 +26,54 @@ let espera = null;        // temporizador para no actualizar en cada tecla
 // (por ejemplo, en una ventana privada), así que siempre
 // lo usamos dentro de try/catch para que la página siga funcionando.
 
-function claveGuardado(parte) {
-  return "laboratorios:" + laboratorio.id + ":" + parte;
+// La clave de una parte guardada de un laboratorio, por ejemplo
+// "laboratorios:10-validacion:casos".
+function claveDe(idLab, parte) {
+  return "laboratorios:" + idLab + ":" + parte;
 }
 
-function leerGuardado(parte) {
+function claveGuardado(parte) {
+  return claveDe(laboratorio.id, parte);
+}
+
+// Lee o guarda una parte de otro laboratorio. Lo usan el lab 16, que
+// muestra la tabla de casos del lab 10, y el registro de IA compartido.
+function leerGuardadoDe(idLab, parte) {
   try {
-    return localStorage.getItem(claveGuardado(parte));
+    return localStorage.getItem(claveDe(idLab, parte));
   } catch (error) {
     return null;
   }
 }
 
-function guardar(parte, valor) {
+function guardarEn(idLab, parte, valor) {
   try {
-    localStorage.setItem(claveGuardado(parte), valor);
+    localStorage.setItem(claveDe(idLab, parte), valor);
     return true;
   } catch (error) {
     return false;
+  }
+}
+
+function leerGuardado(parte) {
+  return leerGuardadoDe(laboratorio.id, parte);
+}
+
+function guardar(parte, valor) {
+  return guardarEn(laboratorio.id, parte, valor);
+}
+
+// Lee un texto guardado en formato JSON. Si no hay nada o está dañado,
+// devuelve null.
+function leerJSONDe(idLab, parte) {
+  const texto = leerGuardadoDe(idLab, parte);
+  if (!texto) {
+    return null;
+  }
+  try {
+    return JSON.parse(texto);
+  } catch (error) {
+    return null;
   }
 }
 
@@ -191,6 +221,29 @@ function crearTarea(tarea, numero, hechas) {
     elemento.appendChild(pista);
   }
 
+  // Lab 15: para quien no tiene acceso a una IA, una propuesta ya escrita.
+  // El código se escribe con textContent: se ve tal cual, sin convertirse en HTML.
+  if (tarea.sugerencia) {
+    const sugerencia = document.createElement("details");
+    sugerencia.className = "sugerencia";
+    const resumen = document.createElement("summary");
+    resumen.textContent = "Sin acceso a IA: ver la sugerencia preparada";
+    const aviso = document.createElement("p");
+    aviso.textContent = "Revísala igual que una respuesta de IA: compárala, explícala y decide. " +
+      "En el registro, como herramienta, escribe «sugerencia preparada».";
+    const bloque = document.createElement("pre");
+    const codigo = document.createElement("code");
+    codigo.textContent = tarea.sugerencia.codigo || "";
+    bloque.appendChild(codigo);
+    const explicacion = document.createElement("p");
+    explicacion.innerHTML = tarea.sugerencia.explicacion || "";
+    sugerencia.appendChild(resumen);
+    sugerencia.appendChild(aviso);
+    sugerencia.appendChild(bloque);
+    sugerencia.appendChild(explicacion);
+    elemento.appendChild(sugerencia);
+  }
+
   return elemento;
 }
 
@@ -239,7 +292,15 @@ function guardarCasos() {
     }
     casos[fila][cuadro.dataset.columna] = cuadro.value;
   }
+  // Lab 16: la casilla «Es una regresión» de cada fila.
+  for (const casilla of document.querySelectorAll("#filas-casos input[type=checkbox]")) {
+    casos[casilla.dataset.fila].regresion = casilla.checked;
+  }
+  const reto = document.getElementById("casos-reto");
   const estado = document.getElementById("estado-casos");
+  if (reto) {
+    guardar("casos-reto", reto.value);
+  }
   if (guardar("casos", JSON.stringify(casos))) {
     estado.textContent = "La tabla se guarda en este navegador y se incluye al descargar tu trabajo.";
   } else {
@@ -266,6 +327,84 @@ function crearCeldaCaso(fila, columna, titulo, guardados) {
   return celda;
 }
 
+// ---------- Opciones de la tabla de casos (lab 16) ----------
+// "referencia": muestra, solo para leer, lo que la persona anotó en la
+// tabla de casos de otro laboratorio (el lab 10), fila por fila (mismo id).
+// "regresion": agrega una casilla «Es una regresión» en cada fila.
+// "reto": agrega un cuadro debajo de la tabla.
+
+const TITULO_REGRESION = "¿Es una regresión?";
+
+function tituloReferencia() {
+  const numero = /^(\d+)-/.exec(laboratorio.casos.referencia.lab);
+  return "Lo que anotaste en el lab " + (numero ? numero[1] : laboratorio.casos.referencia.lab);
+}
+
+// Devuelve la tabla guardada del otro laboratorio, o null si no hay
+// referencia en lab.json o si este navegador no guardó nada que mostrar.
+function leerReferenciaCasos() {
+  const referencia = laboratorio.casos.referencia;
+  if (!referencia || !referencia.lab) {
+    return null;
+  }
+  const guardados = leerJSONDe(referencia.lab, "casos");
+  if (!guardados) {
+    return null;
+  }
+  const algoEscrito = laboratorio.casos.filas.some(function (fila) {
+    const datos = guardados[fila.id];
+    return datos && ((datos.esperado || "").trim() || (datos.observado || "").trim());
+  });
+  return algoEscrito ? guardados : null;
+}
+
+// Celda de solo lectura con lo esperado y lo observado del otro laboratorio.
+// Lo escribió la persona: va con textContent, nunca como HTML.
+function crearCeldaReferencia(fila, referencia) {
+  const celda = document.createElement("td");
+  celda.className = "celda-referencia";
+  celda.dataset.columna = tituloReferencia();
+  const datos = referencia[fila.id] || {};
+  for (const [nombre, valor] of [["Esperado", datos.esperado], ["Observado", datos.observado]]) {
+    const parrafo = document.createElement("p");
+    const rotulo = document.createElement("strong");
+    rotulo.textContent = nombre + ": ";
+    parrafo.appendChild(rotulo);
+    parrafo.appendChild(document.createTextNode((valor || "").trim() || "(sin anotar)"));
+    celda.appendChild(parrafo);
+  }
+  return celda;
+}
+
+function crearCeldaRegresion(fila, guardados, textoCaso) {
+  const celda = document.createElement("td");
+  celda.className = "celda-regresion";
+  celda.dataset.columna = TITULO_REGRESION;
+  const rotulo = document.createElement("label");
+  const casilla = document.createElement("input");
+  casilla.type = "checkbox";
+  casilla.dataset.fila = fila.id;
+  casilla.checked = Boolean(guardados[fila.id] && guardados[fila.id].regresion);
+  casilla.addEventListener("change", guardarCasos);
+  rotulo.appendChild(casilla);
+  rotulo.appendChild(document.createTextNode(" Es una regresión"));
+  const oculto = document.createElement("span");
+  oculto.className = "texto-oculto";
+  oculto.textContent = ": " + textoCaso;
+  rotulo.appendChild(oculto);
+  celda.appendChild(rotulo);
+  return celda;
+}
+
+// Agrega una columna al encabezado de la tabla, en la posición indicada.
+function agregarColumnaCasos(titulo, posicion) {
+  const encabezado = document.querySelector(".tabla-casos thead tr");
+  const columna = document.createElement("th");
+  columna.scope = "col";
+  columna.textContent = titulo;
+  encabezado.insertBefore(columna, encabezado.children[posicion] || null);
+}
+
 // El caso y la entrada se escriben en lab.json y pueden llevar etiquetas
 // sencillas como <code>, igual que las tareas. Por eso usan innerHTML.
 function mostrarCasos() {
@@ -278,6 +417,24 @@ function mostrarCasos() {
   const cuerpo = document.getElementById("filas-casos");
   cuerpo.innerHTML = "";
   const guardados = leerCasos();
+  const referencia = leerReferenciaCasos();
+  const conRegresion = laboratorio.casos.regresion === true;
+  const tabla = document.querySelector(".tabla-casos");
+  if (referencia) {
+    agregarColumnaCasos(tituloReferencia(), 2);
+    tabla.classList.add("con-referencia");
+  }
+  if (conRegresion) {
+    agregarColumnaCasos(TITULO_REGRESION);
+    tabla.classList.add("con-regresion");
+  }
+  const notaReferencia = document.getElementById("nota-referencia-casos");
+  if (laboratorio.casos.referencia && !referencia) {
+    notaReferencia.textContent = "Este navegador no tiene guardada tu tabla del lab " +
+      tituloReferencia().replace("Lo que anotaste en el lab ", "") +
+      ". Si la descargaste, abre ese archivo para comparar. Si no, escribe lo esperado de nuevo.";
+    notaReferencia.hidden = false;
+  }
   for (const fila of laboratorio.casos.filas) {
     const renglon = document.createElement("tr");
     const caso = document.createElement("th");
@@ -288,9 +445,22 @@ function mostrarCasos() {
     entrada.innerHTML = fila.entrada;
     renglon.appendChild(caso);
     renglon.appendChild(entrada);
+    if (referencia) {
+      renglon.appendChild(crearCeldaReferencia(fila, referencia));
+    }
     renglon.appendChild(crearCeldaCaso(fila, "esperado", "Resultado esperado", guardados));
     renglon.appendChild(crearCeldaCaso(fila, "observado", "Resultado observado", guardados));
+    if (conRegresion) {
+      renglon.appendChild(crearCeldaRegresion(fila, guardados, caso.textContent));
+    }
     cuerpo.appendChild(renglon);
+  }
+  const reto = document.getElementById("reto-casos");
+  reto.innerHTML = "";
+  if (laboratorio.casos.reto) {
+    reto.className = "reto-tabla";
+    reto.appendChild(crearCampoTexto("casos-reto", "<strong>Reto.</strong> " + laboratorio.casos.reto, "",
+      leerGuardado("casos-reto"), guardarCasos));
   }
   seccion.hidden = false;
 }
@@ -298,18 +468,37 @@ function mostrarCasos() {
 // Arma casos-de-prueba.html para la descarga. Lo que escribió la persona
 // se escapa con escaparHTML (de resaltado.js): se muestra como texto,
 // aunque tenga etiquetas.
+function textoEscapado(texto) {
+  return escaparHTML(texto || "").replaceAll("\n", "<br>");
+}
+
 function armarArchivoCasos() {
   const guardados = leerCasos();
+  const referencia = leerReferenciaCasos();
+  const conRegresion = laboratorio.casos.regresion === true;
   let filas = "";
   for (const fila of laboratorio.casos.filas) {
     const datos = guardados[fila.id] || {};
+    let celdaReferencia = "";
+    if (referencia) {
+      const anterior = referencia[fila.id] || {};
+      celdaReferencia = "      <td><strong>Esperado:</strong> " + textoEscapado(anterior.esperado) +
+        "<br><strong>Observado:</strong> " + textoEscapado(anterior.observado) + "</td>\n";
+    }
     filas += "    <tr>\n" +
       "      <th scope=\"row\">" + fila.caso + "</th>\n" +
       "      <td>" + fila.entrada + "</td>\n" +
-      "      <td>" + escaparHTML(datos.esperado || "").replaceAll("\n", "<br>") + "</td>\n" +
-      "      <td>" + escaparHTML(datos.observado || "").replaceAll("\n", "<br>") + "</td>\n" +
+      celdaReferencia +
+      "      <td>" + textoEscapado(datos.esperado) + "</td>\n" +
+      "      <td>" + textoEscapado(datos.observado) + "</td>\n" +
+      (conRegresion ? "      <td>" + (datos.regresion ? "Sí" : "No") + "</td>\n" : "") +
       "    </tr>\n";
   }
+  const columnaReferencia = referencia ? "<th scope=\"col\">" + escaparHTML(tituloReferencia()) + "</th>" : "";
+  const columnaRegresion = conRegresion ? "<th scope=\"col\">" + TITULO_REGRESION + "</th>" : "";
+  const reto = laboratorio.casos.reto ?
+    "  <h2>Reto</h2>\n  <p><strong>" + laboratorio.casos.reto + "</strong></p>\n" +
+    "  <p>" + (textoEscapado(leerGuardado("casos-reto")) || "<em>(sin escribir)</em>") + "</p>\n" : "";
   const subtitulo = escaparHTML(laboratorio.titulo) +
     (proyecto ? " · Proyecto: " + escaparHTML(proyecto.titulo) : "");
   return "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n" +
@@ -322,9 +511,9 @@ function armarArchivoCasos() {
     "    thead th { background-color: #eeeeee; }\n" +
     "  </style>\n</head>\n<body>\n" +
     "  <h1>Casos de prueba</h1>\n  <p>" + subtitulo + "</p>\n" +
-    "  <table>\n    <thead>\n      <tr><th scope=\"col\">Caso</th><th scope=\"col\">Entrada sugerida</th>" +
-    "<th scope=\"col\">Resultado esperado</th><th scope=\"col\">Resultado observado</th></tr>\n    </thead>\n" +
-    "    <tbody>\n" + filas + "    </tbody>\n  </table>\n</body>\n</html>\n";
+    "  <table>\n    <thead>\n      <tr><th scope=\"col\">Caso</th><th scope=\"col\">Entrada sugerida</th>" + columnaReferencia +
+    "<th scope=\"col\">Resultado esperado</th><th scope=\"col\">Resultado observado</th>" + columnaRegresion + "</tr>\n    </thead>\n" +
+    "    <tbody>\n" + filas + "    </tbody>\n  </table>\n" + reto + "</body>\n</html>\n";
 }
 
 
@@ -388,16 +577,29 @@ function guardarBitacora() {
 }
 
 // Crea un campo: su etiqueta, una ayuda corta y el cuadro de texto.
-function crearCampoBitacora(idCuadro, etiqueta, ayuda, valor) {
+// alCambiar se llama con cada letra (guarda lo escrito). Con tipo "linea"
+// es un campo de una sola línea; con "codigo", un cuadro con letra de código.
+// Lo usan la bitácora, el reto de las tablas y el registro de IA.
+function crearCampoTexto(idCuadro, etiqueta, ayuda, valor, alCambiar, tipo) {
   const campo = document.createElement("div");
   campo.className = "campo-bitacora";
   const rotulo = document.createElement("label");
   rotulo.htmlFor = idCuadro;
   rotulo.innerHTML = etiqueta;
   campo.appendChild(rotulo);
-  const cuadro = document.createElement("textarea");
+  let cuadro;
+  if (tipo === "linea") {
+    cuadro = document.createElement("input");
+    cuadro.type = "text";
+  } else {
+    cuadro = document.createElement("textarea");
+    cuadro.rows = tipo === "codigo" ? 5 : 3;
+    if (tipo === "codigo") {
+      cuadro.className = "cuadro-codigo";
+      cuadro.spellcheck = false;
+    }
+  }
   cuadro.id = idCuadro;
-  cuadro.rows = 3;
   if (ayuda) {
     const nota = document.createElement("p");
     nota.className = "nota";
@@ -407,9 +609,13 @@ function crearCampoBitacora(idCuadro, etiqueta, ayuda, valor) {
     cuadro.setAttribute("aria-describedby", nota.id);
   }
   cuadro.value = valor || "";
-  cuadro.addEventListener("input", guardarBitacora);
+  cuadro.addEventListener("input", alCambiar);
   campo.appendChild(cuadro);
   return campo;
+}
+
+function crearCampoBitacora(idCuadro, etiqueta, ayuda, valor) {
+  return crearCampoTexto(idCuadro, etiqueta, ayuda, valor, guardarBitacora);
 }
 
 // Los títulos, las instrucciones y el reto se escriben en lab.json y
@@ -505,6 +711,415 @@ function descargarBitacora() {
   bajarArchivo(armarArchivoBitacora(), "text/html;charset=utf-8", nombreBitacora());
   document.getElementById("estado-bitacora").textContent =
     "Se descargó " + nombreBitacora() + ". Ábrelo con doble clic para verlo o imprimirlo.";
+}
+
+// Arma una página sencilla para descargar: un título, el laboratorio
+// y el proyecto, y el contenido. Se puede abrir e imprimir.
+function armarPaginaDescarga(titulo, estilos, cuerpo) {
+  const subtitulo = escaparHTML(laboratorio.titulo) +
+    (proyecto ? " · Proyecto: " + escaparHTML(proyecto.titulo) : "");
+  return "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n" +
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+    "  <title>" + titulo + " · " + escaparHTML(laboratorio.titulo) + "</title>\n" +
+    "  <style>\n" +
+    "    body { font-family: Arial, sans-serif; margin: 16px; color: #222222; line-height: 1.5; }\n" +
+    estilos +
+    "  </style>\n</head>\n<body>\n" +
+    "  <h1>" + titulo + "</h1>\n  <p>" + subtitulo + "</p>\n" +
+    cuerpo + "</body>\n</html>\n";
+}
+
+// Lo que escribió la persona, escapado, o «(sin escribir)».
+function parrafoDescarga(texto) {
+  return texto ? textoEscapado(texto) : "<em>(sin escribir)</em>";
+}
+
+
+// ---------- Tabla de hallazgos ----------
+// Solo para laboratorios con "hallazgos" en lab.json (labs 14 y 16).
+// Una fila por cada mensaje de un validador. Las filas empiezan vacías:
+// la persona agrega y quita las que necesite. Si lab.json trae "reto",
+// se agrega un cuadro debajo de la tabla.
+// Se guarda en este navegador, como las tareas: una vez por laboratorio.
+
+const COLUMNAS_HALLAZGO = [
+  { id: "archivo", titulo: "Archivo" },
+  { id: "linea", titulo: "Línea" },
+  { id: "mensaje", titulo: "Mensaje del validador" },
+  { id: "causa", titulo: "Causa en mis palabras" },
+  { id: "correccion", titulo: "Corrección" },
+  { id: "resultado", titulo: "Resultado al volver a validar" }
+];
+
+function tieneHallazgos() {
+  return Boolean(laboratorio.hallazgos);
+}
+
+// Lo guardado tiene esta forma:
+// { filas: [ { archivo: "", linea: "", mensaje: "", ... } ], reto: "texto" }
+// Devuelve null si todavía no hay nada guardado.
+function leerHallazgos() {
+  const datos = leerJSONDe(laboratorio.id, "hallazgos");
+  if (!datos || !Array.isArray(datos.filas)) {
+    return null;
+  }
+  return { filas: datos.filas, reto: datos.reto || "" };
+}
+
+function guardarHallazgos() {
+  const hallazgos = { filas: [], reto: "" };
+  for (const renglon of document.querySelectorAll("#filas-hallazgos tr")) {
+    const fila = {};
+    for (const cuadro of renglon.querySelectorAll("[data-campo]")) {
+      fila[cuadro.dataset.campo] = cuadro.value;
+    }
+    hallazgos.filas.push(fila);
+  }
+  const reto = document.getElementById("hallazgos-reto");
+  if (reto) {
+    hallazgos.reto = reto.value;
+  }
+  const estado = document.getElementById("estado-hallazgos");
+  if (guardar("hallazgos", JSON.stringify(hallazgos))) {
+    estado.textContent = "La tabla se guarda en este navegador. Descárgala para entregarla o guardarla.";
+  } else {
+    estado.textContent = "No se pudo guardar la tabla en este navegador. Descárgala para no perderla.";
+  }
+}
+
+// El cuadro de una columna: una lista de archivos, una línea de texto
+// para el número de línea, o un cuadro de texto para lo demás.
+function crearCuadroHallazgo(columna, valor) {
+  let cuadro;
+  if (columna.id === "archivo") {
+    cuadro = document.createElement("select");
+    const nombres = laboratorio.archivos.map(function (archivo) {
+      return archivo.nombre;
+    });
+    if (valor && !nombres.includes(valor)) {
+      nombres.push(valor);
+    }
+    cuadro.appendChild(new Option("Elige un archivo", ""));
+    for (const nombre of nombres) {
+      cuadro.appendChild(new Option(nombre, nombre));
+    }
+    cuadro.addEventListener("change", guardarHallazgos);
+  } else if (columna.id === "linea") {
+    cuadro = document.createElement("input");
+    cuadro.type = "text";
+    cuadro.inputMode = "numeric";
+    cuadro.addEventListener("input", guardarHallazgos);
+  } else {
+    cuadro = document.createElement("textarea");
+    cuadro.rows = 2;
+    cuadro.addEventListener("input", guardarHallazgos);
+  }
+  cuadro.dataset.campo = columna.id;
+  cuadro.value = valor || "";
+  return cuadro;
+}
+
+function crearFilaHallazgo(datos) {
+  const renglon = document.createElement("tr");
+  const numero = document.createElement("th");
+  numero.scope = "row";
+  renglon.appendChild(numero);
+  for (const columna of COLUMNAS_HALLAZGO) {
+    const celda = document.createElement("td");
+    celda.dataset.columna = columna.titulo;
+    celda.appendChild(crearCuadroHallazgo(columna, datos[columna.id]));
+    renglon.appendChild(celda);
+  }
+  const celda = document.createElement("td");
+  celda.className = "celda-quitar";
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "boton-secundario";
+  boton.addEventListener("click", function () {
+    quitarHallazgo(renglon);
+  });
+  celda.appendChild(boton);
+  renglon.appendChild(celda);
+  return renglon;
+}
+
+// Pone el número de cada fila y los nombres que leen los lectores de
+// pantalla («Archivo, hallazgo 2»). Se llama al agregar o quitar una fila.
+function numerarHallazgos() {
+  const renglones = document.querySelectorAll("#filas-hallazgos tr");
+  renglones.forEach(function (renglon, posicion) {
+    const numero = posicion + 1;
+    renglon.querySelector("th").textContent = "Hallazgo " + numero;
+    for (const cuadro of renglon.querySelectorAll("[data-campo]")) {
+      const columna = COLUMNAS_HALLAZGO.find(function (c) {
+        return c.id === cuadro.dataset.campo;
+      });
+      cuadro.setAttribute("aria-label", columna.titulo + ", hallazgo " + numero);
+    }
+    const boton = renglon.querySelector(".celda-quitar button");
+    boton.textContent = "Quitar";
+    const oculto = document.createElement("span");
+    oculto.className = "texto-oculto";
+    oculto.textContent = " el hallazgo " + numero;
+    boton.appendChild(oculto);
+  });
+}
+
+function agregarHallazgo() {
+  const fila = crearFilaHallazgo({});
+  document.getElementById("filas-hallazgos").appendChild(fila);
+  numerarHallazgos();
+  guardarHallazgos();
+  fila.querySelector("select").focus();
+}
+
+function quitarHallazgo(renglon) {
+  const escrito = Array.from(renglon.querySelectorAll("[data-campo]")).some(function (cuadro) {
+    return cuadro.value.trim() !== "";
+  });
+  const nombre = renglon.querySelector("th").textContent;
+  if (escrito && !confirm("¿Quitar el " + nombre.toLowerCase() + "? Se borra lo que escribiste en esa fila.")) {
+    return;
+  }
+  renglon.remove();
+  numerarHallazgos();
+  guardarHallazgos();
+  document.getElementById("estado-hallazgos").textContent = "Se quitó el " + nombre.toLowerCase() + ".";
+  document.getElementById("boton-agregar-hallazgo").focus();
+}
+
+function mostrarHallazgos() {
+  const seccion = document.getElementById("seccion-hallazgos");
+  if (!tieneHallazgos()) {
+    seccion.hidden = true;
+    return;
+  }
+  document.getElementById("instrucciones-hallazgos").innerHTML = laboratorio.hallazgos.instrucciones || "";
+  const cuerpo = document.getElementById("filas-hallazgos");
+  cuerpo.innerHTML = "";
+  const guardados = leerHallazgos();
+  let filas = guardados ? guardados.filas : [];
+  if (!guardados) {
+    const cuantas = Number.isInteger(laboratorio.hallazgos.filasIniciales) ? laboratorio.hallazgos.filasIniciales : 3;
+    filas = Array.from({ length: cuantas }, function () {
+      return {};
+    });
+  }
+  for (const fila of filas) {
+    cuerpo.appendChild(crearFilaHallazgo(fila));
+  }
+  numerarHallazgos();
+  const reto = document.getElementById("reto-hallazgos");
+  reto.innerHTML = "";
+  if (laboratorio.hallazgos.reto) {
+    reto.className = "reto-tabla";
+    reto.appendChild(crearCampoTexto("hallazgos-reto", "<strong>Reto.</strong> " + laboratorio.hallazgos.reto, "",
+      guardados ? guardados.reto : "", guardarHallazgos));
+  }
+  seccion.hidden = false;
+}
+
+function nombreHallazgos() {
+  return laboratorio.id + (proyecto ? "-" + proyecto.id : "") + "-hallazgos.html";
+}
+
+function armarArchivoHallazgos() {
+  const guardados = leerHallazgos() || { filas: [], reto: "" };
+  let filas = "";
+  guardados.filas.forEach(function (fila, posicion) {
+    filas += "    <tr>\n      <th scope=\"row\">" + (posicion + 1) + "</th>\n";
+    for (const columna of COLUMNAS_HALLAZGO) {
+      filas += "      <td>" + textoEscapado(fila[columna.id]) + "</td>\n";
+    }
+    filas += "    </tr>\n";
+  });
+  const encabezado = COLUMNAS_HALLAZGO.map(function (columna) {
+    return "<th scope=\"col\">" + columna.titulo + "</th>";
+  }).join("");
+  let cuerpo = "  <table>\n    <thead>\n      <tr><th scope=\"col\">N.º</th>" + encabezado + "</tr>\n    </thead>\n" +
+    "    <tbody>\n" + filas + "    </tbody>\n  </table>\n";
+  if (laboratorio.hallazgos.reto) {
+    cuerpo += "  <h2>Reto</h2>\n  <p><strong>" + laboratorio.hallazgos.reto + "</strong></p>\n" +
+      "  <p>" + parrafoDescarga(guardados.reto) + "</p>\n";
+  }
+  return armarPaginaDescarga("Tabla de hallazgos",
+    "    table { border-collapse: collapse; width: 100%; }\n" +
+    "    th, td { border: 1px solid #767676; padding: 8px; text-align: left; vertical-align: top; }\n" +
+    "    thead th { background-color: #eeeeee; }\n", cuerpo);
+}
+
+function descargarHallazgos() {
+  bajarArchivo(armarArchivoHallazgos(), "text/html;charset=utf-8", nombreHallazgos());
+  document.getElementById("estado-hallazgos").textContent =
+    "Se descargó " + nombreHallazgos() + ". Ábrelo con doble clic para verlo o imprimirlo.";
+}
+
+
+// ---------- Registro de IA ----------
+// Solo para laboratorios con "registroIA" en lab.json (labs 15 y 16).
+// Una entrada por cada sugerencia (vienen de lab.json). El sitio no se
+// conecta a ninguna IA y no guarda la conversación: solo lo que escribe
+// la persona en estos campos.
+// Con "compartidoCon", el registro se guarda con el de otro laboratorio:
+// el lab 16 muestra y completa el registro del lab 15.
+
+const CAMPOS_REGISTRO = [
+  { id: "herramienta", etiqueta: "Herramienta usada", tipo: "linea",
+    ayuda: "El nombre del asistente de IA que usaste, o «sugerencia preparada»." },
+  { id: "pedido", etiqueta: "Resumen de lo que pedí", ayuda: "En una o dos frases, con tus palabras. No pegues la conversación." },
+  { id: "fragmento", etiqueta: "Fragmento propuesto", tipo: "codigo", ayuda: "Solo el código que te propusieron." },
+  { id: "explicacion", etiqueta: "Explicación en mis palabras", ayuda: "Qué cambia y por qué, sin copiar la explicación de la IA." },
+  { id: "decision", etiqueta: "Decisión", tipo: "decision" },
+  { id: "motivo", etiqueta: "Motivo", ayuda: "Por qué la aceptaste, la cambiaste o la descartaste." },
+  { id: "comprobacion", etiqueta: "Cómo lo comprobé", ayuda: "Qué validaste o qué casos probaste, y qué pasó." }
+];
+
+const DECISIONES = [
+  { id: "aceptada", texto: "Aceptada" },
+  { id: "aceptada-con-cambios", texto: "Aceptada con cambios" },
+  { id: "descartada", texto: "Descartada" }
+];
+
+function tieneRegistro() {
+  return Boolean(laboratorio.registroIA && laboratorio.registroIA.entradas && laboratorio.registroIA.entradas.length);
+}
+
+// El laboratorio con el que se guarda el registro.
+function labDelRegistro() {
+  return laboratorio.registroIA.compartidoCon || laboratorio.id;
+}
+
+// Lo guardado tiene esta forma:
+// { entradas: { "<id de la entrada>": { "<id del campo>": "texto" } } }
+function leerRegistro() {
+  const datos = leerJSONDe(labDelRegistro(), "registro-ia");
+  return { entradas: (datos && datos.entradas) || {} };
+}
+
+function guardarRegistro() {
+  // Se parte de lo guardado: así no se pierden las entradas que este
+  // laboratorio no muestra, si el otro laboratorio tiene más.
+  const registro = leerRegistro();
+  for (const cuadro of document.querySelectorAll("#entradas-registro [data-campo]")) {
+    if (cuadro.type === "radio" && !cuadro.checked) {
+      continue;
+    }
+    const entrada = cuadro.dataset.entrada;
+    if (!registro.entradas[entrada]) {
+      registro.entradas[entrada] = {};
+    }
+    registro.entradas[entrada][cuadro.dataset.campo] = cuadro.value;
+  }
+  const estado = document.getElementById("estado-registro");
+  if (guardarEn(labDelRegistro(), "registro-ia", JSON.stringify(registro))) {
+    estado.textContent = "El registro se guarda en este navegador. Descárgalo para entregarlo o guardarlo.";
+  } else {
+    estado.textContent = "No se pudo guardar el registro en este navegador. Descárgalo para no perderlo.";
+  }
+}
+
+// Las tres decisiones, como botones de opción dentro de un fieldset.
+function crearCampoDecision(entrada, valor) {
+  const grupo = document.createElement("fieldset");
+  grupo.className = "campo-decision";
+  const leyenda = document.createElement("legend");
+  leyenda.textContent = "Decisión";
+  grupo.appendChild(leyenda);
+  for (const decision of DECISIONES) {
+    const opcion = document.createElement("label");
+    const boton = document.createElement("input");
+    boton.type = "radio";
+    boton.name = "registro-" + entrada.id + "-decision";
+    boton.value = decision.id;
+    boton.checked = valor === decision.id;
+    boton.dataset.entrada = entrada.id;
+    boton.dataset.campo = "decision";
+    boton.addEventListener("change", guardarRegistro);
+    opcion.appendChild(boton);
+    opcion.appendChild(document.createTextNode(" " + decision.texto));
+    grupo.appendChild(opcion);
+  }
+  return grupo;
+}
+
+// Las instrucciones y los títulos se escriben en lab.json y pueden llevar
+// etiquetas sencillas como <code> o una lista. Por eso usan innerHTML.
+function mostrarRegistro() {
+  const seccion = document.getElementById("seccion-registro");
+  if (!tieneRegistro()) {
+    seccion.hidden = true;
+    return;
+  }
+  document.getElementById("instrucciones-registro").innerHTML = laboratorio.registroIA.instrucciones || "";
+  const contenedor = document.getElementById("entradas-registro");
+  contenedor.innerHTML = "";
+  const guardado = leerRegistro();
+  for (const entrada of laboratorio.registroIA.entradas) {
+    const ficha = document.createElement("section");
+    ficha.className = "entrada-bitacora";
+    ficha.setAttribute("aria-labelledby", "registro-" + entrada.id);
+    const titulo = document.createElement("h3");
+    titulo.id = "registro-" + entrada.id;
+    titulo.innerHTML = entrada.titulo;
+    ficha.appendChild(titulo);
+    const campos = document.createElement("div");
+    campos.className = "campos-bitacora";
+    const datos = guardado.entradas[entrada.id] || {};
+    for (const campo of CAMPOS_REGISTRO) {
+      let elemento;
+      if (campo.tipo === "decision") {
+        elemento = crearCampoDecision(entrada, datos.decision);
+      } else {
+        elemento = crearCampoTexto("registro-" + entrada.id + "-" + campo.id, campo.etiqueta, campo.ayuda,
+          datos[campo.id], guardarRegistro, campo.tipo);
+        const cuadro = elemento.querySelector("input, textarea");
+        cuadro.dataset.entrada = entrada.id;
+        cuadro.dataset.campo = campo.id;
+      }
+      campos.appendChild(elemento);
+    }
+    ficha.appendChild(campos);
+    contenedor.appendChild(ficha);
+  }
+  seccion.hidden = false;
+}
+
+function nombreRegistro() {
+  return laboratorio.id + (proyecto ? "-" + proyecto.id : "") + "-registro-ia.html";
+}
+
+function armarArchivoRegistro() {
+  const guardado = leerRegistro();
+  let cuerpo = "";
+  for (const entrada of laboratorio.registroIA.entradas) {
+    const datos = guardado.entradas[entrada.id] || {};
+    cuerpo += "  <section>\n    <h2>" + entrada.titulo + "</h2>\n    <dl>\n";
+    for (const campo of CAMPOS_REGISTRO) {
+      let valor = parrafoDescarga(datos[campo.id]);
+      if (campo.tipo === "decision") {
+        const decision = DECISIONES.find(function (d) {
+          return d.id === datos.decision;
+        });
+        valor = decision ? decision.texto : "<em>(sin elegir)</em>";
+      } else if (campo.tipo === "codigo" && datos[campo.id]) {
+        valor = "<pre>" + escaparHTML(datos[campo.id]) + "</pre>";
+      }
+      cuerpo += "      <dt>" + campo.etiqueta + "</dt>\n      <dd>" + valor + "</dd>\n";
+    }
+    cuerpo += "    </dl>\n  </section>\n";
+  }
+  return armarPaginaDescarga("Registro de IA",
+    "    section { margin-bottom: 24px; padding: 12px; border: 1px solid #767676; }\n" +
+    "    h2 { margin-top: 0; }\n" +
+    "    dt { font-weight: bold; margin-top: 8px; }\n" +
+    "    dd { margin: 0 0 0 16px; }\n" +
+    "    pre { white-space: pre-wrap; background-color: #f3f3f3; padding: 8px; }\n", cuerpo);
+}
+
+function descargarRegistro() {
+  bajarArchivo(armarArchivoRegistro(), "text/html;charset=utf-8", nombreRegistro());
+  document.getElementById("estado-registro").textContent =
+    "Se descargó " + nombreRegistro() + ". Ábrelo con doble clic para verlo o imprimirlo.";
 }
 
 
@@ -1013,6 +1628,12 @@ function descargarTrabajo() {
   if (tieneBitacora()) {
     descargas.push({ texto: armarArchivoBitacora(), tipo: "text/html;charset=utf-8", nombre: nombreBitacora() });
   }
+  if (tieneHallazgos()) {
+    descargas.push({ texto: armarArchivoHallazgos(), tipo: "text/html;charset=utf-8", nombre: nombreHallazgos() });
+  }
+  if (tieneRegistro()) {
+    descargas.push({ texto: armarArchivoRegistro(), tipo: "text/html;charset=utf-8", nombre: nombreRegistro() });
+  }
   descargas.forEach(function (descarga, posicion) {
     setTimeout(function () {
       bajarArchivo(descarga.texto, descarga.tipo, descarga.nombre);
@@ -1073,12 +1694,33 @@ function abrirEnPestana() {
   }
 }
 
+// Las partes que «Volver al código inicial» no borra, en una frase:
+// «Las tareas marcadas, la tabla de casos y el registro de IA no cambian.»
+function partesQueNoCambian() {
+  const partes = ["las tareas marcadas"];
+  if (tieneCasos()) {
+    partes.push("la tabla de casos");
+  }
+  if (tieneBitacora()) {
+    partes.push("la bitácora");
+  }
+  if (tieneHallazgos()) {
+    partes.push("la tabla de hallazgos");
+  }
+  if (tieneRegistro()) {
+    partes.push("el registro de IA");
+  }
+  let frase = partes[0];
+  if (partes.length > 1) {
+    frase = partes.slice(0, -1).join(", ") + " y " + partes[partes.length - 1];
+  }
+  return frase.charAt(0).toUpperCase() + frase.slice(1) + " no cambian.";
+}
+
 function reiniciarCodigo() {
   const seguro = confirm(
     "¿Volver al código inicial?\n\n" +
-    "Se borrarán todos tus cambios en el código de este laboratorio. " +
-    (tieneCasos() ? "Las tareas marcadas y la tabla de casos no cambian." :
-      tieneBitacora() ? "Las tareas marcadas y la bitácora no cambian." : "Las tareas marcadas no cambian."));
+    "Se borrarán todos tus cambios en el código de este laboratorio. " + partesQueNoCambian());
   if (!seguro) {
     return;
   }
@@ -1107,7 +1749,7 @@ function mostrarDescargas() {
 
 
 // ---------- Página para depurar ----------
-// Solo para laboratorios con "pagina" en lab.json (labs 11 a 13).
+// Solo para laboratorios con "pagina" en lab.json (labs 11 a 15).
 // Esos laboratorios no usan el editor: la página con errores se abre
 // como un sitio de verdad (inicio/index.html, sin cambios) y la carpeta
 // se descarga como .zip para corregirla en el computador.
@@ -1137,6 +1779,9 @@ function activarModoPagina() {
 
 // Pone el enlace y el nombre del .zip del proyecto elegido.
 function mostrarPagina() {
+  // Los labs 14 y 15 cambian el título y el texto del enlace: su página no es «con errores».
+  document.getElementById("titulo-pagina").textContent = laboratorio.pagina.titulo || "La página para depurar";
+  document.getElementById("enlace-pagina").firstChild.nodeValue = laboratorio.pagina.enlace || "Abrir la página con errores";
   document.getElementById("instrucciones-pagina").innerHTML = laboratorio.pagina.instrucciones || "";
   document.getElementById("enlace-pagina").href = carpetaInicio + archivoPrincipal().nombre;
   document.getElementById("nombre-zip").textContent = nombreZip() + ".zip";
@@ -1420,13 +2065,18 @@ async function cargarLaboratorio() {
   mostrarDatos();
   mostrarTareas();
   mostrarCasos();
+  mostrarHallazgos();
   mostrarBitacora();
+  mostrarRegistro();
   if (tienePagina()) {
     activarModoPagina();
   }
 
   document.getElementById("boton-zip").addEventListener("click", descargarZip);
   document.getElementById("boton-bitacora").addEventListener("click", descargarBitacora);
+  document.getElementById("boton-agregar-hallazgo").addEventListener("click", agregarHallazgo);
+  document.getElementById("boton-hallazgos").addEventListener("click", descargarHallazgos);
+  document.getElementById("boton-registro").addEventListener("click", descargarRegistro);
   document.getElementById("boton-descargar").addEventListener("click", descargarTrabajo);
   document.getElementById("boton-reiniciar").addEventListener("click", reiniciarCodigo);
   document.getElementById("boton-pestana").addEventListener("click", abrirEnPestana);

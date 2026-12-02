@@ -14,9 +14,13 @@
 # - un archivo .js que el HTML principal no conecta con
 #   <script src="app.js" defer>;
 # - una tabla de casos de prueba sin filas o con ids repetidos;
-# - una bitácora de depuración sin entradas o con ids repetidos.
+# - una bitácora de depuración sin entradas o con ids repetidos;
+# - una tabla de hallazgos o un registro de IA mal escritos;
+# - un laboratorio de referencia o compartido que no existe;
+# - una sugerencia preparada sin código.
 # No revisa los <link href="..."> a propósito: los labs 12 y 13
-# tienen un href roto como parte de la práctica.
+# tienen un href roto como parte de la práctica. Tampoco valida el
+# HTML: los labs 14 y 15 tienen hallazgos puestos a propósito.
 # ============================================================
 
 import json
@@ -92,6 +96,12 @@ def revisar_casos(ruta, casos):
         return
     for fila in filas:
         revisar_campos(ruta, fila, ["id", "caso", "entrada"])
+    referencia = casos.get("referencia")
+    if referencia is not None:
+        if not isinstance(referencia, dict) or "lab" not in referencia:
+            errores.append(f'{ruta}: "referencia" de "casos" debe ser un bloque {{ "lab": "..." }}.')
+        else:
+            revisar_otro_lab(ruta, "referencia", referencia["lab"])
     ids = [str(fila.get("id")) for fila in filas]
     repetidos = {i for i in ids if ids.count(i) > 1}
     if repetidos:
@@ -101,20 +111,51 @@ def revisar_casos(ruta, casos):
 def revisar_bitacora(ruta, bitacora):
     """La bitácora de depuración: una lista "entradas" con id y titulo."""
     entradas = bitacora.get("entradas", []) if isinstance(bitacora, dict) else []
+    revisar_entradas(ruta, "bitacora", entradas)
+
+
+def revisar_entradas(ruta, nombre, entradas):
+    """Las entradas de la bitácora o del registro de IA: id y titulo."""
     if not entradas:
-        errores.append(f'{ruta}: "bitacora" debe tener una lista "entradas" con al menos una entrada.')
+        errores.append(f'{ruta}: "{nombre}" debe tener una lista "entradas" con al menos una entrada.')
         return
     for entrada in entradas:
         revisar_campos(ruta, entrada, ["id", "titulo"])
         ident = str(entrada.get("id", ""))
         # El id forma parte del id de cada cuadro de texto: sin espacios.
         if not re.fullmatch(r"[a-z0-9_-]+", ident):
-            errores.append(f'{ruta}: el id de entrada de bitácora "{ident}" solo puede tener '
+            errores.append(f'{ruta}: el id de entrada "{ident}" de "{nombre}" solo puede tener '
                            "letras minúsculas sin tildes, números, - y _.")
     ids = [str(entrada.get("id")) for entrada in entradas]
     repetidos = {i for i in ids if ids.count(i) > 1}
     if repetidos:
-        errores.append(f"{ruta}: hay entradas de bitácora con el mismo id: {', '.join(sorted(repetidos))}.")
+        errores.append(f'{ruta}: hay entradas de "{nombre}" con el mismo id: {", ".join(sorted(repetidos))}.')
+
+
+def revisar_otro_lab(ruta, campo, ident):
+    """Un laboratorio nombrado en lab.json (referencia o compartidoCon) debe existir."""
+    if not re.fullmatch(r"[a-z0-9_-]+", str(ident)) or not (Path("labs") / str(ident) / "lab.json").is_file():
+        errores.append(f'{ruta}: "{campo}" nombra el laboratorio "{ident}", que no existe en labs/.')
+
+
+def revisar_hallazgos(ruta, hallazgos):
+    """La tabla de hallazgos: un bloque con, si se quiere, filasIniciales."""
+    if not isinstance(hallazgos, dict):
+        errores.append(f'{ruta}: "hallazgos" debe ser un bloque {{ "instrucciones": "..." }}.')
+        return
+    filas = hallazgos.get("filasIniciales", 3)
+    if not isinstance(filas, int) or isinstance(filas, bool) or not 0 <= filas <= 20:
+        errores.append(f'{ruta}: "filasIniciales" de "hallazgos" debe ser un número entero entre 0 y 20.')
+
+
+def revisar_registro(ruta, registro):
+    """El registro de IA: entradas con id y titulo, y quizás compartidoCon."""
+    if not isinstance(registro, dict):
+        errores.append(f'{ruta}: "registroIA" debe ser un bloque con una lista "entradas".')
+        return
+    revisar_entradas(ruta, "registroIA", registro.get("entradas", []))
+    if "compartidoCon" in registro:
+        revisar_otro_lab(ruta, "compartidoCon", registro["compartidoCon"])
 
 
 def revisar_laboratorio(carpeta):
@@ -150,12 +191,19 @@ def revisar_laboratorio(carpeta):
         revisar_casos(ruta, lab["casos"])
     if "bitacora" in lab:
         revisar_bitacora(ruta, lab["bitacora"])
+    if "hallazgos" in lab:
+        revisar_hallazgos(ruta, lab["hallazgos"])
+    if "registroIA" in lab:
+        revisar_registro(ruta, lab["registroIA"])
     if "pagina" in lab and not isinstance(lab["pagina"], dict):
         errores.append(f'{ruta}: "pagina" debe ser un bloque {{ "instrucciones": "..." }}.')
 
     ids = [tarea.get("id") for tarea in lab.get("tareas", [])]
     for tarea in lab.get("tareas", []):
         revisar_campos(ruta, tarea, ["id", "texto"])
+        sugerencia = tarea.get("sugerencia")
+        if sugerencia is not None and not (isinstance(sugerencia, dict) and str(sugerencia.get("codigo", "")).strip()):
+            errores.append(f'{ruta}: la tarea "{tarea.get("id")}" tiene una "sugerencia" sin "codigo".')
     repetidos = {i for i in ids if ids.count(i) > 1}
     if repetidos:
         errores.append(f"{ruta}: hay tareas con el mismo id: {', '.join(sorted(map(str, repetidos)))}.")

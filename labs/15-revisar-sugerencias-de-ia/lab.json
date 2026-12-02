@@ -1,0 +1,96 @@
+{
+  "id": "15-revisar-sugerencias-de-ia",
+  "titulo": "Revisar sugerencias de IA",
+  "objetivo": "Pedir ayuda a un asistente de IA con cuidado, revisar su propuesta parte por parte y decidir si aplicarla, sin aceptar nada que no puedas explicar.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    { "nombre": "index.html", "etiqueta": "HTML", "principal": true },
+    { "nombre": "estilos.css", "etiqueta": "CSS" },
+    { "nombre": "app.js", "etiqueta": "JS" }
+  ],
+  "pagina": {
+    "titulo": "Tu proyecto para revisar",
+    "enlace": "Abrir la página",
+    "instrucciones": "Esta página es tu proyecto con el resultado esperado del lab 14. Queda un hallazgo del validador: el del botón. Descarga la carpeta y trabaja en tu computador. Si en el lab 14 corregiste tus propios archivos, puedes seguir con ellos. Este sitio no se conecta a ninguna IA: usa el asistente que tengas, en su propio sitio. Si no tienes uno, cada pedido trae una sugerencia preparada."
+  },
+  "proyectos": {
+    "grupo": "encuentro-2",
+    "opciones": [
+      {
+        "id": "eventos",
+        "titulo": "Inscripción a eventos culturales",
+        "descripcion": "Seis eventos del barrio y un formulario para inscribirse."
+      },
+      {
+        "id": "tienda",
+        "titulo": "Catálogo de una tienda de barrio",
+        "descripcion": "Seis productos y un formulario para hacer un pedido."
+      },
+      {
+        "id": "servicios",
+        "titulo": "Directorio de servicios del barrio",
+        "descripcion": "Seis servicios y un formulario para pedir uno."
+      }
+    ]
+  },
+  "tareas": [
+    {
+      "id": "reglas",
+      "texto": "Lee las reglas de uso que están al comienzo del registro de IA, debajo de las tareas.",
+      "pista": "Las reglas valen para cualquier asistente de IA. Lo que pegas en un asistente sale de tu computador y puede quedar guardado en otro lugar. Por eso compartes solo lo necesario.",
+      "reto": false
+    },
+    {
+      "id": "pedido-html",
+      "texto": "Pedido de HTML: escribe a la IA un pedido con el mensaje del validador del hallazgo del botón y solo el fragmento afectado.",
+      "pista": "Valida otra vez <code>index.html</code> en validator.w3.org para tener el mensaje exacto. El fragmento es solo la línea del botón (en el archivo descargado, la línea 87), no todo el archivo. Un buen pedido dice qué estás haciendo, qué pasa y qué necesitas. Por ejemplo: «Estoy aprendiendo HTML. El validador del W3C me da este error en la línea 87: Element div not allowed as child of element button in this context. Este es el fragmento: <code>&lt;button type=\"submit\" id=\"boton-agregar\"&gt;&lt;div&gt;Agregar evento&lt;/div&gt;&lt;/button&gt;</code>. ¿Cómo lo corrijo sin cambiar el id ni el texto del botón? Explícame por qué es un error.»",
+      "sugerencia": {
+        "codigo": "<button type=\"submit\" id=\"boton-agregar\">Agregar evento</button>",
+        "explicacion": "Un <code>&lt;button&gt;</code> solo puede tener texto y elementos de frase, como <code>&lt;span&gt;</code> o <code>&lt;strong&gt;</code>. Un <code>&lt;div&gt;</code> es un bloque: por eso el validador no lo permite. Aquí el <code>&lt;div&gt;</code> no hace nada, así que lo quito y dejo el texto directo en el botón. Si lo necesitas para dar estilo, usa <code>&lt;span&gt;</code>. En tu proyecto, el texto del botón es «Agregar evento», «Agregar producto» o «Agregar servicio»."
+      },
+      "reto": false
+    },
+    {
+      "id": "comparar-html",
+      "texto": "Compara la propuesta con tu línea original, parte por parte, y explica con tus palabras qué cambió.",
+      "pista": "Escribe las dos versiones una debajo de la otra y busca las diferencias: ¿qué se quitó, qué se agregó y qué quedó igual? Revisa sobre todo que el <code>id</code>, el <code>type</code> y el texto del botón sigan iguales. Escribe tu explicación en el registro de IA, sin copiar la de la IA.",
+      "reto": false
+    },
+    {
+      "id": "decidir-html",
+      "texto": "Decide si la aceptas, la aceptas con cambios o la descartas. Aplícala solo si puedes explicarla y vuelve a validar.",
+      "pista": "«Aceptada con cambios» es cuando usas la idea pero cambias algo, por ejemplo el texto del botón. Si no puedes explicar un cambio, no lo apliques: pregúntale a la IA qué hace, o descártalo. Después de aplicarla, sube <code>index.html</code> al validador. Debe decir «Document checking completed. No errors or warnings to show.» Abre la página y prueba que el botón para agregar sigue funcionando.",
+      "reto": false
+    },
+    {
+      "id": "pedido-js",
+      "texto": "Pedido de JavaScript: pega la función <code>alAgregarTarjeta</code> de app.js y pide que la haga más clara sin cambiar lo que hace.",
+      "pista": "Copia solo la función, desde <code>function alAgregarTarjeta</code> hasta su llave de cierre. Antes de pegarla, revisa que no tenga datos personales. Por ejemplo: «Esta función de JavaScript valida un formulario para agregar tarjetas. Hazla más clara para alguien que está aprendiendo, sin cambiar lo que hace: los mismos mensajes, en los mismos casos, y los mismos nombres que usa el resto del archivo. Explica cada cambio.» Debajo, pega la función.",
+      "sugerencia": {
+        "codigo": "// Revisa el nombre de una tarjeta nueva. Devuelve el mensaje de error,\n// o un texto vacío (\"\") si el nombre sirve.\nfunction revisarTitulo(titulo) {\n  if (titulo === \"\") {\n    return \"No se agregó la tarjeta: falta el nombre. Escribe un nombre con letras, no solo espacios.\";\n  }\n  if (existeTitulo(titulo)) {\n    return `No se agregó la tarjeta: ya existe «${titulo}». Usa otro nombre.`;\n  }\n  return \"\";\n}\n\nfunction alAgregarTarjeta(evento) {\n  evento.preventDefault();\n  const titulo = document.getElementById(\"titulo\").value.trim();\n  const error = revisarTitulo(titulo);\n  if (error !== \"\") {\n    mostrarMensaje(mensajeAgregar, \"error\", error);\n    return;\n  }\n  // Desde aquí la función sigue igual: const nueva = { ... };\n  // tarjetas.push(nueva); ...",
+        "explicacion": "Separé las dos revisiones del nombre en una función nueva, <code>revisarTitulo</code>, que devuelve el mensaje de error. Así <code>alAgregarTarjeta</code> tiene un solo <code>if</code> para los errores, y las dos revisiones se leen juntas. Los mensajes, el orden de las revisiones y <code>existeTitulo</code> siguen iguales. La parte de abajo, desde <code>const nueva</code>, no cambia: déjala como está en tu archivo."
+      },
+      "reto": false
+    },
+    {
+      "id": "comparar-js",
+      "texto": "Compara, explica y decide como en las tareas 3 y 4. Todavía no pruebes los casos: la regresión se prueba en el lab 16.",
+      "pista": "Busca en la propuesta: ¿cambió algún mensaje? ¿Cambió el orden de las revisiones? ¿Usa nombres que no existen en tu app.js? ¿Borró algo? Si la aplicas, abre la página y mira que Console no muestre errores. Guarda tus tres archivos: los vas a usar en el lab 16.",
+      "reto": false
+    },
+    {
+      "id": "registro",
+      "texto": "Registra las dos sugerencias en el registro de IA.",
+      "pista": "En «Herramienta usada», escribe el nombre del asistente o «sugerencia preparada». En «Fragmento propuesto», pega solo el código que te propusieron, no toda la conversación. En «Cómo lo comprobé», anota lo que validaste. Para la sugerencia de JavaScript lo completas en el lab 16, después de probar los casos.",
+      "reto": false
+    }
+  ],
+  "registroIA": {
+    "instrucciones": "<p><strong>Reglas de uso</strong></p><ul><li>Comparte solo el fragmento necesario, nunca el archivo completo.</li><li>No compartas datos personales (tu nombre, tu correo, tu teléfono), contraseñas ni datos de otras personas.</li><li>Lee el fragmento antes de pegarlo.</li><li>Aplica solo lo que puedas explicar con tus palabras.</li><li>La IA se puede equivocar: la comprobación la haces tú.</li></ul><p>Llena una entrada por cada sugerencia. No pegues la conversación completa: solo un resumen de lo que pediste y el fragmento propuesto.</p>",
+    "entradas": [
+      { "id": "html", "titulo": "Sugerencia 1 · HTML: el <code>div</code> dentro del botón" },
+      { "id": "js", "titulo": "Sugerencia 2 · JavaScript: <code>alAgregarTarjeta</code>" }
+    ]
+  }
+}

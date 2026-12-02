@@ -373,6 +373,22 @@ iframe:focus-visible {
   border-radius: 6px;
 }
 
+/* Lab 15: la sugerencia preparada, con su código en un bloque */
+.tarea .sugerencia pre {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  overflow-x: auto;
+  background-color: var(--fondo-suave);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.tarea .sugerencia pre code {
+  padding: 0;
+  background: none;
+}
+
 .tarea-reto label strong {
   color: var(--reto);
 }
@@ -654,32 +670,53 @@ button {
   background-color: var(--fondo-suave);
 }
 
-/* ---------- Tabla de casos de prueba ----------
+/* El botón «Quitar» de cada fila de la tabla de hallazgos */
+.celda-quitar button {
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--principal);
+  border-radius: 6px;
+  background-color: var(--fondo);
+  color: var(--principal);
+  cursor: pointer;
+}
+
+.celda-quitar button:hover {
+  background-color: var(--fondo-suave);
+}
+
+/* ---------- Tabla de casos de prueba y tabla de hallazgos ----------
    En celular, cada fila se ve como una ficha: las celdas van una debajo
    de otra y cada una muestra el nombre de su columna (data-columna).
-   En pantallas anchas (ver @media más abajo) es una tabla normal. */
+   En pantallas anchas (ver @media más abajo) son tablas normales. */
 
-.casos {
+.casos,
+.hallazgos {
   margin-top: 2rem;
 }
 
-.tabla-casos {
+.tabla-casos,
+.tabla-hallazgos {
   width: 100%;
   border-collapse: collapse;
 }
 
-.tabla-casos thead {
+.tabla-casos thead,
+.tabla-hallazgos thead {
   /* Oculto en celular: cada celda ya dice su columna. */
   display: none;
 }
 
 .tabla-casos tr,
 .tabla-casos th,
-.tabla-casos td {
+.tabla-casos td,
+.tabla-hallazgos tr,
+.tabla-hallazgos th,
+.tabla-hallazgos td {
   display: block;
 }
 
-.tabla-casos tr {
+.tabla-casos tr,
+.tabla-hallazgos tr {
   margin-bottom: 1rem;
   padding: 0.75rem;
   border: 1px solid var(--linea);
@@ -688,20 +725,35 @@ button {
 }
 
 .tabla-casos th,
-.tabla-casos td {
+.tabla-casos td,
+.tabla-hallazgos th,
+.tabla-hallazgos td {
   padding: 0.25rem 0;
   text-align: left;
   vertical-align: top;
 }
 
-.tabla-casos td[data-columna]::before {
+.tabla-casos td[data-columna]::before,
+.tabla-hallazgos td[data-columna]::before {
   content: attr(data-columna);
   display: block;
   font-weight: bold;
   font-size: 0.95rem;
 }
 
-.tabla-casos textarea {
+/* Lab 16: lo que se anotó en el lab 10, solo para leer */
+.celda-referencia p {
+  margin: 0 0 0.25rem;
+}
+
+.celda-regresion label {
+  cursor: pointer;
+}
+
+.tabla-casos textarea,
+.tabla-hallazgos textarea,
+.tabla-hallazgos input,
+.tabla-hallazgos select {
   width: 100%;
   min-height: 3.5rem;
   padding: 0.5rem;
@@ -711,6 +763,15 @@ button {
   border: 1px solid var(--borde);
   border-radius: 6px;
   resize: vertical;
+}
+
+/* El reto de una tabla: un cuadro debajo de ella */
+.reto-tabla {
+  margin: 1rem 0;
+}
+
+.reto-tabla label strong {
+  color: var(--reto);
 }
 
 .descargas {
@@ -754,10 +815,11 @@ button {
   margin-bottom: 0.5rem;
 }
 
-/* ---------- Bitácora de depuración (labs con "bitacora") ----------
-   Una ficha por error, con un cuadro de texto por cada campo. */
+/* ---------- Bitácora de depuración (labs con "bitacora") y registro de IA ----------
+   Una ficha por error o por sugerencia, con un cuadro por cada campo. */
 
-.bitacora {
+.bitacora,
+.registro-ia {
   margin-top: 2rem;
 }
 
@@ -787,6 +849,7 @@ button {
   margin: 0 0 0.25rem;
 }
 
+.campo-bitacora input[type=text],
 .campo-bitacora textarea {
   width: 100%;
   min-height: 3.5rem;
@@ -797,6 +860,39 @@ button {
   border: 1px solid var(--borde);
   border-radius: 6px;
   resize: vertical;
+}
+
+/* Los campos de una línea y las listas no necesitan la altura de un cuadro */
+.campo-bitacora input[type=text],
+.tabla-hallazgos input,
+.tabla-hallazgos select {
+  min-height: 0;
+  resize: none;
+}
+
+/* Registro de IA: el fragmento propuesto con letra de código */
+.campo-bitacora .cuadro-codigo {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+/* Registro de IA: las tres decisiones */
+.campo-decision {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.campo-decision legend {
+  font-weight: bold;
+}
+
+.campo-decision label {
+  display: block;
+  padding: 0.2rem 0;
+  font-weight: normal;
+  cursor: pointer;
 }
 
 /* Elegir proyecto (solo en laboratorios con varios proyectos) */
@@ -933,6 +1029,29 @@ h2:focus-visible {
     width: 26%;
   }
 
+  /* Lab 16: con más columnas, se reparten el ancho */
+  .tabla-casos.con-referencia td,
+  .tabla-casos.con-regresion td {
+    width: auto;
+  }
+
+  .tabla-casos.con-referencia th[scope="row"],
+  .tabla-casos.con-regresion th[scope="row"] {
+    width: 15%;
+  }
+
+  /* Las dos columnas que escribe la persona conservan su ancho */
+  .tabla-casos.con-referencia td[data-columna="Resultado esperado"],
+  .tabla-casos.con-referencia td[data-columna="Resultado observado"],
+  .tabla-casos.con-regresion td[data-columna="Resultado esperado"],
+  .tabla-casos.con-regresion td[data-columna="Resultado observado"] {
+    width: 20%;
+  }
+
+  .tabla-casos .celda-regresion {
+    width: 9rem;
+  }
+
   /* La bitácora: dos campos por fila */
   .campos-bitacora {
     grid-template-columns: 1fr 1fr;
@@ -950,6 +1069,43 @@ h2:focus-visible {
 @media (min-width: 80rem) {
   .lab-cuerpo {
     grid-template-columns: minmax(18rem, 0.8fr) 1fr 1fr;
+  }
+
+  /* La tabla de hallazgos tiene ocho columnas: solo en pantallas
+     grandes vuelve a ser una tabla. */
+  .tabla-hallazgos thead {
+    display: table-header-group;
+  }
+
+  .tabla-hallazgos tr {
+    display: table-row;
+  }
+
+  .tabla-hallazgos th,
+  .tabla-hallazgos td {
+    display: table-cell;
+    padding: 0.5rem;
+    border: 1px solid var(--linea);
+  }
+
+  .tabla-hallazgos thead th {
+    background-color: var(--fondo-suave);
+  }
+
+  .tabla-hallazgos td[data-columna]::before {
+    content: none;
+  }
+
+  .tabla-hallazgos th[scope="row"] {
+    width: 6.5rem;
+  }
+
+  .tabla-hallazgos td[data-columna="Línea"] {
+    width: 5.5rem;
+  }
+
+  .tabla-hallazgos td[data-columna="Archivo"] {
+    width: 11.5rem;
   }
 
   .tareas {

@@ -105,6 +105,30 @@
       "duracion": "90 minutos",
       "nivel": "Básico",
       "carpeta": "13-depurar-el-proyecto"
+    },
+    {
+      "id": "14-validar-html-y-css",
+      "titulo": "Validar HTML y CSS",
+      "descripcion": "Sube tu proyecto a los validadores del W3C, corrige un error a la vez y anota cada hallazgo en una tabla.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "14-validar-html-y-css"
+    },
+    {
+      "id": "15-revisar-sugerencias-de-ia",
+      "titulo": "Revisar sugerencias de IA",
+      "descripcion": "Pide ayuda a un asistente de IA con cuidado, compara su propuesta con tu código y decide si la aplicas.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "15-revisar-sugerencias-de-ia"
+    },
+    {
+      "id": "16-regresion",
+      "titulo": "Regresión",
+      "descripcion": "Vuelve a validar y repite los casos del lab 10 para comprobar que los cambios no rompieron nada.",
+      "duracion": "60 minutos",
+      "nivel": "Básico",
+      "carpeta": "16-regresion"
     }
   ]
 }

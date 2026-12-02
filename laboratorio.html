@@ -104,7 +104,7 @@
             </div>
           </section>
 
-          <!-- Solo en laboratorios con "pagina" en lab.json (labs 11 a 13).
+          <!-- Solo en laboratorios con "pagina" en lab.json (labs 11 a 15).
                En vez del editor, la página se abre como un sitio de verdad
                y la carpeta se descarga para corregirla en otro editor. -->
           <section class="pagina-errores" id="seccion-pagina" aria-labelledby="titulo-pagina" hidden>
@@ -188,8 +188,45 @@
             </thead>
             <tbody id="filas-casos"></tbody>
           </table>
+          <!-- Solo si "casos" tiene "referencia" y este navegador no guardó esa tabla -->
+          <p class="nota" id="nota-referencia-casos" hidden></p>
+          <!-- Solo si "casos" tiene "reto": un cuadro para responderlo -->
+          <div id="reto-casos"></div>
           <p class="nota" id="estado-casos" aria-live="polite">
             La tabla se guarda en este navegador y se incluye al descargar tu trabajo.
+          </p>
+        </section>
+
+        <!-- Solo en laboratorios con "hallazgos" en lab.json (labs 14 y 16).
+             laboratorio.js crea las filas. La persona agrega y quita filas. -->
+        <section class="hallazgos" id="seccion-hallazgos" aria-labelledby="titulo-hallazgos" hidden>
+          <h2 id="titulo-hallazgos">Tabla de hallazgos</h2>
+          <p id="instrucciones-hallazgos"></p>
+          <table class="tabla-hallazgos">
+            <thead>
+              <tr>
+                <th scope="col">Hallazgo</th>
+                <th scope="col">Archivo</th>
+                <th scope="col">Línea</th>
+                <th scope="col">Mensaje del validador</th>
+                <th scope="col">Causa en mis palabras</th>
+                <th scope="col">Corrección</th>
+                <th scope="col">Resultado al volver a validar</th>
+                <th scope="col"><span class="texto-oculto">Quitar</span></th>
+              </tr>
+            </thead>
+            <tbody id="filas-hallazgos"></tbody>
+          </table>
+          <div class="acciones">
+            <button type="button" id="boton-agregar-hallazgo" class="boton-secundario">Agregar un hallazgo</button>
+          </div>
+          <!-- Solo si "hallazgos" tiene "reto" -->
+          <div id="reto-hallazgos"></div>
+          <div class="acciones">
+            <button type="button" id="boton-hallazgos">Descargar mi tabla de hallazgos</button>
+          </div>
+          <p class="nota" id="estado-hallazgos" aria-live="polite">
+            La tabla se guarda en este navegador. Descárgala para entregarla o guardarla.
           </p>
         </section>
 
@@ -204,6 +241,21 @@
           </div>
           <p class="nota" id="estado-bitacora" aria-live="polite">
             La bitácora se guarda en este navegador. Descárgala para entregarla o guardarla.
+          </p>
+        </section>
+
+        <!-- Solo en laboratorios con "registroIA" en lab.json (labs 15 y 16).
+             laboratorio.js crea una entrada por cada sugerencia.
+             El sitio no se conecta a ninguna IA: solo guarda lo que escribe la persona. -->
+        <section class="registro-ia" id="seccion-registro" aria-labelledby="titulo-registro" hidden>
+          <h2 id="titulo-registro">Registro de IA</h2>
+          <div id="instrucciones-registro"></div>
+          <div id="entradas-registro"></div>
+          <div class="acciones">
+            <button type="button" id="boton-registro">Descargar mi registro de IA</button>
+          </div>
+          <p class="nota" id="estado-registro" aria-live="polite">
+            El registro se guarda en este navegador. Descárgalo para entregarlo o guardarlo.
           </p>
         </section>
 
