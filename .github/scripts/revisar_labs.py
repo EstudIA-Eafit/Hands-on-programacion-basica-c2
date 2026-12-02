@@ -17,7 +17,8 @@
 # - una bitácora de depuración sin entradas o con ids repetidos;
 # - una tabla de hallazgos o un registro de IA mal escritos;
 # - un laboratorio de referencia o compartido que no existe;
-# - una sugerencia preparada sin código.
+# - una sugerencia preparada sin código;
+# - una página o una plantilla del trabajo final que falta.
 # No revisa los <link href="..."> a propósito: los labs 12 y 13
 # tienen un href roto como parte de la práctica. Tampoco valida el
 # HTML: los labs 14 y 15 tienen hallazgos puestos a propósito.
@@ -209,6 +210,24 @@ def revisar_laboratorio(carpeta):
         errores.append(f"{ruta}: hay tareas con el mismo id: {', '.join(sorted(map(str, repetidos)))}.")
 
 
+# La página del trabajo final y las plantillas que enlaza para descargar.
+ARCHIVOS_TRABAJO_FINAL = [
+    "trabajo-final/index.html",
+    "trabajo-final/plantillas/README.md",
+    "trabajo-final/plantillas/PRUEBAS.md",
+    "trabajo-final/plantillas/BITACORA.md",
+    "trabajo-final/plantillas/IA.md",
+]
+
+
+def revisar_trabajo_final():
+    """La portada enlaza la página del trabajo final, y esa página
+    enlaza cuatro plantillas: si falta una, el enlace queda roto."""
+    for archivo in ARCHIVOS_TRABAJO_FINAL:
+        if not Path(archivo).is_file():
+            errores.append(f"{archivo}: el archivo no existe.")
+
+
 def main():
     catalogo = leer_json("labs/labs.json")
     if catalogo is not None:
@@ -224,6 +243,8 @@ def main():
 
     # La plantilla no está en el catálogo, pero también debe estar bien.
     revisar_laboratorio(Path("labs/_plantilla"))
+
+    revisar_trabajo_final()
 
     if errores:
         print("Se encontraron problemas:\n")

@@ -313,6 +313,130 @@ iframe:focus-visible {
 }
 
 
+/* ---------- Trabajo final ----------
+   El acceso destacado de la portada y la página trabajo-final/index.html. */
+
+/* En la portada: un recuadro separado de la lista de laboratorios */
+.acceso-destacado {
+  margin: 2rem 0;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--principal);
+  border-left-width: 8px;
+  border-radius: 8px;
+  background-color: var(--fondo-suave);
+}
+
+.acceso-destacado h2 {
+  margin-top: 0;
+}
+
+.acceso-destacado p {
+  margin: 0.5rem 0;
+}
+
+.entradilla {
+  font-size: 1.2rem;
+  color: var(--texto-suave);
+}
+
+/* Índice "En esta página": en dos columnas si hay espacio */
+.indice {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background-color: var(--fondo-suave);
+}
+
+.indice h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.indice ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  columns: 2 15rem;
+  column-gap: 2.5rem;
+}
+
+.trabajo-final h3 {
+  margin-top: 1.5rem;
+}
+
+.trabajo-final li {
+  margin-bottom: 0.35rem;
+}
+
+/* Al ir a una sección desde el índice, el título no queda pegado al borde */
+.trabajo-final section {
+  scroll-margin-top: 1rem;
+}
+
+/* Qué se mirará: una tabla de dos columnas */
+.tabla-criterios {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-criterios th,
+.tabla-criterios td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--linea);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-criterios thead th {
+  background-color: var(--fondo-suave);
+}
+
+/* La columna "Dimensión" usa solo el ancho de su palabra más larga */
+.tabla-criterios tbody th {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.destacado {
+  padding-left: 0.75rem;
+  border-left: 5px solid var(--principal);
+  font-weight: bold;
+}
+
+/* Datos que el profesor debe completar, como [fecha y hora].
+   Se ven por el borde y los corchetes, no solo por el color. */
+.marcador {
+  padding: 0 0.3em;
+  border: 2px dashed var(--reto);
+  border-radius: 4px;
+  background-color: var(--fondo-suave);
+  color: var(--reto);
+  white-space: nowrap;
+}
+
+.lista-plantillas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trabajo-final .lista-plantillas li {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.lista-plantillas a {
+  font-weight: bold;
+}
+
+.lista-plantillas span {
+  display: block;
+}
+
+
 /* ---------- Página de laboratorio ---------- */
 
 .presentacion {
@@ -980,6 +1104,11 @@ h2:focus-visible {
 /* ---------- Pantallas medianas: código y resultado lado a lado ---------- */
 
 @media (min-width: 50rem) {
+
+  /* Trabajo final: las cuatro plantillas en dos columnas */
+  .lista-plantillas {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .tarjetas {
     grid-template-columns: repeat(2, 1fr);
   }

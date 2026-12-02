@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabajo final · Laboratorios prácticos</title>
+  <!-- Esta página está en una subcarpeta: por eso las rutas empiezan con ../ -->
+  <link rel="stylesheet" href="../assets/css/sitio.css">
+  <!-- Va aquí, y no al final, para aplicar el tema claro u oscuro antes de mostrar la página -->
+  <script src="../assets/js/tema.js"></script>
+</head>
+<body>
+
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera cabecera-lab">
+    <div class="contenedor barra-superior">
+      <a href="../index.html">← Volver a los laboratorios</a>
+      <!-- tema.js escribe el texto del botón y lo muestra -->
+      <button type="button" class="boton-tema" id="boton-tema" hidden>Cambiar tema</button>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor trabajo-final">
+
+    <h1>Trabajo final</h1>
+    <p class="entradilla">Tu propia página web, que expondrás en el Encuentro 10.</p>
+
+    <nav class="indice" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice">En esta página</h2>
+      <ol>
+        <li><a href="#proposito">Propósito</a></li>
+        <li><a href="#modalidad">Modalidad</a></li>
+        <li><a href="#caso">Elige tu caso</a></li>
+        <li><a href="#requisitos">Requisitos mínimos</a></li>
+        <li><a href="#criterios">Qué se mirará</a></li>
+        <li><a href="#exposicion">La exposición (Encuentro 10)</a></li>
+        <li><a href="#entrega">Entrega</a></li>
+        <li><a href="#plantillas">Plantillas</a></li>
+      </ol>
+    </nav>
+
+    <section id="proposito" aria-labelledby="titulo-proposito">
+      <h2 id="titulo-proposito">Propósito</h2>
+      <p>Construir y defender una página web propia que resuelva una necesidad concreta de una persona usuaria, con datos ficticios.</p>
+    </section>
+
+    <section id="modalidad" aria-labelledby="titulo-modalidad">
+      <h2 id="titulo-modalidad">Modalidad</h2>
+      <ul>
+        <li>Individual o en pareja, a tu elección.</li>
+        <li>En pareja, las dos personas hacen commits, y cada una debe poder explicar cualquier parte del proyecto en la exposición.</li>
+      </ul>
+    </section>
+
+    <section id="caso" aria-labelledby="titulo-caso">
+      <h2 id="titulo-caso">Elige tu caso</h2>
+      <p>No hay casos propuestos: el tuyo lo defines tú.</p>
+      <ul>
+        <li>Define una persona usuaria, su necesidad y dos tareas que podrá hacer en tu página (por ejemplo, «encontrar un producto» y «pedirlo»).</li>
+        <li>Usa solo datos ficticios: nada de nombres, correos ni teléfonos de personas reales.</li>
+        <li>Tu caso debe ser distinto a los tres proyectos de los laboratorios (eventos culturales, tienda de barrio y directorio de servicios). Puedes reutilizar las técnicas, pero no el contenido ni código copiado.</li>
+        <li>Mantén un alcance pequeño: una página, con dos tareas bien hechas.</li>
+      </ul>
+    </section>
+
+    <section id="requisitos" aria-labelledby="titulo-requisitos">
+      <h2 id="titulo-requisitos">Requisitos mínimos</h2>
+      <p>Son los mismos para todos.</p>
+
+      <h3>HTML y CSS</h3>
+      <ul>
+        <li>HTML semántico: <code>header</code>, <code>nav</code>, <code>main</code> con secciones y <code>footer</code>.</li>
+        <li>Una hoja de estilos aparte, organizada en secciones comentadas: base, estructura, componentes y responsivo.</li>
+        <li>Modelo de cajas con <code>box-sizing: border-box</code>, Flexbox en al menos una distribución y Grid en al menos una cuadrícula.</li>
+        <li>Se ve y se usa bien en celular (375 px) y en computador (1280 px).</li>
+      </ul>
+
+      <h3>JavaScript</h3>
+      <ul>
+        <li>Un archivo <code>app.js</code> conectado con <code>defer</code>.</li>
+        <li>Un array de objetos con al menos 6 registros ficticios, que una función pinta en la página.</li>
+        <li>Un buscador o filtro que use el evento <code>input</code> y <code>filter</code>.</li>
+        <li>Un formulario que use <code>submit</code> y <code>preventDefault</code> y agregue un registro nuevo a la lista.</li>
+        <li>Lo que escribe la persona se muestra con <code>createElement</code> y <code>textContent</code>, nunca con <code>innerHTML</code>.</li>
+        <li>Al menos un uso de delegación de eventos.</li>
+        <li>Validación con atributos de HTML y con JavaScript, que cubra entrada vacía, formato inválido y dato repetido, con mensajes de texto que digan qué pasó y qué hacer.</li>
+        <li>Si un formulario simula un envío, debe decir claramente que es una simulación. Nunca debe afirmar que algo se envió.</li>
+        <li>Guardar los datos con <code>localStorage</code> es opcional. Si lo usas, el README debe decir que los datos solo quedan en ese navegador.</li>
+      </ul>
+
+      <h3>Comprobación</h3>
+      <ul>
+        <li><code>PRUEBAS.md</code> con al menos los casos vacío, válido, inválido y repetido, cada uno con su entrada, resultado esperado y resultado observado.</li>
+        <li><code>BITACORA.md</code> con al menos un error investigado con DevTools.</li>
+        <li><code>IA.md</code> con cada sugerencia de IA que incorporaste: qué pediste, qué te propuso, tu decisión y cómo lo comprobaste. Si no usaste IA, escríbelo.</li>
+        <li>El HTML y el CSS validados en el W3C, sin errores, o con una explicación de los errores que quedan.</li>
+      </ul>
+
+      <h3>Versiones</h3>
+      <ul>
+        <li>Un repositorio en GitHub, con commits de mensajes claros.</li>
+        <li>Al menos una rama integrada con un pull request revisado por otra persona: tu pareja o un compañero.</li>
+        <li>Ningún archivo con contraseñas, tokens ni datos reales.</li>
+      </ul>
+
+      <h3>Portafolio</h3>
+      <ul>
+        <li>Un README con el caso (persona usuaria, necesidad y dos tareas), cómo abrir y usar la página, capturas, limitaciones conocidas, estado de publicación y uso de IA.</li>
+        <li>Publicar en GitHub Pages es opcional. Si la publicas, pon el enlace en el README; si no, explica cómo abrirla en el computador.</li>
+      </ul>
+    </section>
+
+    <section id="criterios" aria-labelledby="titulo-criterios">
+      <h2 id="titulo-criterios">Qué se mirará</h2>
+      <table class="tabla-criterios">
+        <caption class="texto-oculto">Las seis dimensiones y qué se espera ver en cada una</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dimensión</th>
+            <th scope="col">Qué se espera ver</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Necesidad</th>
+            <td>Dos tareas observables y un alcance viable.</td>
+          </tr>
+          <tr>
+            <th scope="row">HTML y CSS</th>
+            <td>Estructura semántica, estilos organizados y ajuste a distintos anchos.</td>
+          </tr>
+          <tr>
+            <th scope="row">JavaScript</th>
+            <td>Datos, DOM y eventos relacionados con una interacción útil.</td>
+          </tr>
+          <tr>
+            <th scope="row">Comprobación</th>
+            <td>Casos válidos, vacíos e inválidos, y correcciones verificadas.</td>
+          </tr>
+          <tr>
+            <th scope="row">Versiones</th>
+            <td>Cambios comprensibles, ramas y la revisión de una integración.</td>
+          </tr>
+          <tr>
+            <th scope="row">Portafolio</th>
+            <td>README, demostración y estado de publicación explícito.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="destacado">Se mira lo que puedes mostrar y explicar, no la cantidad de funciones.</p>
+    </section>
+
+    <section id="exposicion" aria-labelledby="titulo-exposicion">
+      <h2 id="titulo-exposicion">La exposición (Encuentro 10)</h2>
+      <ul>
+        <li>Dura 5 minutos: 3 de demostración y 2 de preguntas.</li>
+        <li>En la demostración:
+          <ul>
+            <li>presenta la necesidad;</li>
+            <li>haz una de tus tareas completa, de principio a fin;</li>
+            <li>muestra una función y una regla de estilo, y cómo las probaste;</li>
+            <li>menciona una limitación.</li>
+          </ul>
+        </li>
+        <li>Prepárate para preguntas como estas: ¿qué pasa en una pantalla de celular?, ¿qué pasa si envío el formulario vacío?, ¿qué pasa si cambio un dato?</li>
+        <li>En pareja, hablan las dos personas. El profesor puede pedirle a cualquiera de las dos que explique una parte.</li>
+        <li>Ten listo un respaldo, con capturas o un video corto, por si falla la conexión.</li>
+      </ul>
+    </section>
+
+    <section id="entrega" aria-labelledby="titulo-entrega">
+      <h2 id="titulo-entrega">Entrega</h2>
+      <p>Envía el enlace a tu repositorio por <strong class="marcador">[canal de entrega]</strong> antes del <strong class="marcador">[fecha y hora]</strong>.</p>
+    </section>
+
+    <section id="plantillas" aria-labelledby="titulo-plantillas">
+      <h2 id="titulo-plantillas">Plantillas</h2>
+      <p>Descarga las cuatro y ponlas en la carpeta principal de tu repositorio. Ábrelas con cualquier editor de texto, por ejemplo VS Code, y borra los comentarios de ejemplo (<code>&lt;!-- … --&gt;</code>) cuando escribas tu parte.</p>
+      <ul class="lista-plantillas">
+        <li>
+          <a href="plantillas/README.md" download>README.md</a>
+          <span>La portada de tu proyecto: el caso, cómo usar la página, capturas, limitaciones, publicación y uso de IA.</span>
+        </li>
+        <li>
+          <a href="plantillas/PRUEBAS.md" download>PRUEBAS.md</a>
+          <span>La tabla de casos de prueba, con lo esperado y lo observado, y el resultado de los validadores.</span>
+        </li>
+        <li>
+          <a href="plantillas/BITACORA.md" download>BITACORA.md</a>
+          <span>La bitácora de los errores que investigaste con DevTools, con los mismos campos del lab 13.</span>
+        </li>
+        <li>
+          <a href="plantillas/IA.md" download>IA.md</a>
+          <span>El registro de las sugerencias de IA que revisaste, con los mismos campos del lab 15.</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><span class="nombre-curso"></span> · <span class="nombre-institucion"></span></p>
+      <p>Este sitio no recoge datos personales ni usa servicios externos.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/curso.js"></script>
+</body>
+</html>
