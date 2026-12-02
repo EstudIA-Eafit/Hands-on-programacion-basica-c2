@@ -1,0 +1,92 @@
+{
+  "id": "14-validar-html-y-css",
+  "titulo": "Validar HTML y CSS",
+  "objetivo": "Usar los validadores del W3C para encontrar errores en el HTML y el CSS de tu proyecto, corregirlos uno por uno y registrar cada hallazgo.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    { "nombre": "index.html", "etiqueta": "HTML", "principal": true },
+    { "nombre": "estilos.css", "etiqueta": "CSS" },
+    { "nombre": "app.js", "etiqueta": "JS" }
+  ],
+  "pagina": {
+    "titulo": "Tu proyecto para validar",
+    "enlace": "Abrir la página",
+    "instrucciones": "Esta página es tu proyecto con el resultado del lab 13. Funciona igual, pero su <code>index.html</code> y su <code>estilos.css</code> tienen hallazgos puestos a propósito, que vas a encontrar con los validadores del W3C. Descarga la carpeta y corrige los archivos en tu computador. Los validadores son sitios externos: al subir un archivo, lo envías al W3C. Sube solo estos archivos, que tienen datos inventados."
+  },
+  "proyectos": {
+    "grupo": "encuentro-2",
+    "opciones": [
+      {
+        "id": "eventos",
+        "titulo": "Inscripción a eventos culturales",
+        "descripcion": "Seis eventos del barrio y un formulario para inscribirse."
+      },
+      {
+        "id": "tienda",
+        "titulo": "Catálogo de una tienda de barrio",
+        "descripcion": "Seis productos y un formulario para hacer un pedido."
+      },
+      {
+        "id": "servicios",
+        "titulo": "Directorio de servicios del barrio",
+        "descripcion": "Seis servicios y un formulario para pedir uno."
+      }
+    ]
+  },
+  "tareas": [
+    {
+      "id": "descargar",
+      "texto": "Descarga la carpeta de tu proyecto y extráela.",
+      "pista": "Usa el botón «Descargar la carpeta (.zip)» y sigue los pasos que están debajo. Trabaja siempre con los archivos de la carpeta extraída: son los que vas a subir al validador y a corregir.",
+      "reto": false
+    },
+    {
+      "id": "subir-html",
+      "texto": "Abre <a href=\"https://validator.w3.org/#validate_by_upload\" target=\"_blank\">validator.w3.org<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>, elige «Validate by File Upload» y sube <code>index.html</code>.",
+      "pista": "Arriba hay tres pestañas: «Validate by URI», «Validate by File Upload» y «Validate by Direct Input». Elige la del medio. Pulsa el botón para elegir el archivo, busca el <code>index.html</code> de la carpeta extraída y pulsa «Check». Los mensajes salen en inglés.",
+      "reto": false
+    },
+    {
+      "id": "contar",
+      "texto": "Cuenta los errores y anota el primero en la tabla de hallazgos: archivo, línea y mensaje.",
+      "pista": "Cuenta solo los mensajes que empiezan con «Error». Un mensaje «Warning» es un aviso: no lo cuentes como error. La línea está en «From line…». Copia el mensaje tal como aparece. En este paso todavía no corrijas nada.",
+      "reto": false
+    },
+    {
+      "id": "primero",
+      "texto": "Corrige solo el primer error, vuelve a subir el archivo y compara cuántos mensajes quedan.",
+      "pista": "El primer mensaje dice que el validador llegó a <code>&lt;/section&gt;</code> con un elemento todavía abierto. El mensaje siguiente dice cuál es y en qué línea empieza. Busca esa etiqueta y agrega su etiqueta de cierre en el lugar correcto, antes de <code>&lt;/section&gt;</code>. Guarda, vuelve a subir <code>index.html</code> y cuenta otra vez. Ojo: si agregaste una línea, los números de las líneas de abajo aumentan en uno.",
+      "reto": false
+    },
+    {
+      "id": "demas",
+      "texto": "Corrige los demás errores de HTML, uno a la vez, salvo el del botón: déjalo para el próximo laboratorio.",
+      "pista": "Después de cada corrección, guarda y vuelve a subir el archivo. «Duplicate ID» quiere decir que dos elementos tienen el mismo <code>id</code>, y el aviso «The first occurrence…» dice dónde está el primero. Un <code>id</code> debe ser único en la página: cambia el segundo por uno que diga dónde está, por ejemplo <code>aviso-formulario</code>. No cambies los <code>id</code> que usa app.js. El error «Element div not allowed as child of element button» déjalo como está: anótalo en la tabla y escribe en «Corrección» que lo dejas para el lab 15. Al final debe quedar solo ese error.",
+      "reto": false
+    },
+    {
+      "id": "css",
+      "texto": "Valida <code>estilos.css</code> en <a href=\"https://jigsaw.w3.org/css-validator/#validate_by_upload\" target=\"_blank\">jigsaw.w3.org/css-validator<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>: elige «By file upload», sube el archivo y corrige sus dos errores.",
+      "pista": "En los resultados, el número de la izquierda es la línea y el texto que sigue es el selector de la regla. «only 0 can be a unit» quiere decir que un número distinto de 0 necesita su unidad pegada, sin espacio: <code>16px</code>, no <code>16 px</code>. «Property … doesn't exist» quiere decir que el nombre de la propiedad está mal escrito, y el mensaje propone el nombre correcto. Vuelve a subir el archivo hasta que diga «Congratulations! No Error Found». Después abre <code>index.html</code> con doble clic: el encabezado y las tarjetas deben verse como en el lab 13, y el buscador y los formularios deben funcionar igual.",
+      "reto": false
+    },
+    {
+      "id": "tabla",
+      "texto": "Registra cada hallazgo en la tabla de hallazgos.",
+      "pista": "La tabla está debajo de las tareas. Usa una fila por cada error, también los de CSS. El primer error de HTML da dos mensajes: puedes usar una sola fila y anotar las dos líneas. En «Causa en mis palabras», explica qué estaba mal sin copiar el mensaje. En «Resultado al volver a validar», anota cuántos errores quedaron después de corregirlo. Para entregarla, pulsa «Descargar mi tabla de hallazgos».",
+      "reto": false
+    },
+    {
+      "id": "reto-cadena",
+      "texto": "Explica en la tabla de hallazgos por qué el primer error producía varios mensajes.",
+      "pista": "Mira las líneas de los dos primeros mensajes. ¿En qué línea estaba de verdad el problema? ¿En qué línea se dio cuenta el validador? ¿Por qué desaparecieron los dos mensajes con una sola corrección? El cuadro del reto está debajo de la tabla.",
+      "reto": true
+    }
+  ],
+  "hallazgos": {
+    "instrucciones": "Una fila por cada hallazgo. Copia el mensaje del validador tal como aparece, en inglés. Las demás columnas escríbelas con tus palabras. Usa «Agregar un hallazgo» si necesitas más filas.",
+    "filasIniciales": 3,
+    "reto": "¿Por qué el primer error de HTML producía varios mensajes?"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "16-regresion",
+  "titulo": "Regresión",
+  "objetivo": "Comprobar que los cambios de los labs 14 y 15 no rompieron nada: volver a validar, repetir los casos del lab 10 y corregir cualquier regresión.",
+  "duracion": "60 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    { "nombre": "index.html", "etiqueta": "HTML", "principal": true },
+    { "nombre": "estilos.css", "etiqueta": "CSS" },
+    { "nombre": "app.js", "etiqueta": "JS" }
+  ],
+  "proyectos": {
+    "grupo": "encuentro-2",
+    "opciones": [
+      {
+        "id": "eventos",
+        "titulo": "Inscripción a eventos culturales",
+        "descripcion": "Seis eventos del barrio y un formulario para inscribirse."
+      },
+      {
+        "id": "tienda",
+        "titulo": "Catálogo de una tienda de barrio",
+        "descripcion": "Seis productos y un formulario para hacer un pedido."
+      },
+      {
+        "id": "servicios",
+        "titulo": "Directorio de servicios del barrio",
+        "descripcion": "Seis servicios y un formulario para pedir uno."
+      }
+    ]
+  },
+  "tareas": [
+    {
+      "id": "validar",
+      "texto": "Vuelve a validar HTML y CSS, y anota en la tabla de hallazgos cuántos mensajes quedan.",
+      "pista": "El editor trae el resultado esperado del lab 15. Si tienes tus propios archivos del lab 15, primero pega cada uno en su pestaña. Para validar, copia todo el código de la pestaña HTML (Ctrl + A y Ctrl + C) y pégalo en validator.w3.org, en «Validate by Direct Input». Haz lo mismo con la pestaña CSS en jigsaw.w3.org/css-validator, en «By direct input». Si no queda ningún mensaje, anótalo en una fila. Si aparece alguno, anótalo y corrígelo.",
+      "reto": false
+    },
+    {
+      "id": "referencia",
+      "texto": "Revisa la tabla de casos de prueba. Si este navegador guardó tu tabla del lab 10, la verás en la columna «Lo que anotaste en el lab 10».",
+      "pista": "Esa columna es solo para leer: muestra lo que escribiste en el lab 10, para que compares. Si no aparece, es porque hiciste el lab 10 en otro navegador o en otro computador. Entonces abre el archivo <code>casos-de-prueba.html</code> que descargaste en el lab 10, o escribe de nuevo lo esperado.",
+      "reto": false
+    },
+    {
+      "id": "casos",
+      "texto": "Repite los seis casos en la pestaña nueva y anota el resultado observado.",
+      "pista": "Pulsa «Abrir vista previa en pestaña nueva». Los casos son vacío (un nombre con solo espacios), válido (datos completos e inventados) y repetido, en los dos formularios. Escribe primero «Resultado esperado» y después «Resultado observado».",
+      "reto": false
+    },
+    {
+      "id": "comparar",
+      "texto": "Compara lo observado con lo esperado y marca cualquier diferencia como regresión.",
+      "pista": "Una regresión es algo que antes funcionaba y ahora no. Si cambió un mensaje o lo que hace la página, marca la casilla «Es una regresión» de esa fila. Si todo coincide, no marques nada: también es un buen resultado.",
+      "reto": false
+    },
+    {
+      "id": "corregir",
+      "texto": "Si hay una regresión, busca qué cambio de los labs 14 o 15 la produjo, deshazlo o corrígelo, y repite el caso.",
+      "pista": "Revisa tu tabla de hallazgos del lab 14 y tu registro de IA: ahí anotaste cada cambio. Empieza por el último cambio que tocó lo que falla. Para comparar con el código de antes, abre el <code>app.js</code> de la carpeta que descargaste en el lab 15: tiene la función <code>alAgregarTarjeta</code> sin la sugerencia.",
+      "reto": false
+    },
+    {
+      "id": "confirmar",
+      "texto": "Prueba el caso que corregiste y uno que ya funcionaba, y anótalo en el registro de IA, en «Cómo lo comprobé» de la sugerencia correspondiente.",
+      "pista": "El registro de IA es el mismo del lab 15: lo que escribas aquí también se ve allá. Si no hubo regresión, prueba «Agregar tarjeta: nombre repetido», que usa la función que cambió la sugerencia, y uno del otro formulario.",
+      "reto": false
+    },
+    {
+      "id": "reto-caso",
+      "texto": "Escribe un caso de prueba nuevo que hubiera detectado antes el cambio más riesgoso de la IA.",
+      "pista": "Piensa qué parte de la sugerencia podía fallar sin que los seis casos lo notaran. Por ejemplo, ¿qué pasa con un nombre repetido escrito con otras mayúsculas, o con espacios al principio? Escribe el caso, la entrada y el resultado esperado en el cuadro del reto, debajo de la tabla de casos.",
+      "reto": true
+    }
+  ],
+  "casos": {
+    "instrucciones": "Prueba cada caso en la pestaña nueva. Antes de probar, escribe qué esperas que pase. Después, escribe qué pasó de verdad. Si no coinciden, marca la casilla de regresión.",
+    "referencia": { "lab": "10-validacion" },
+    "regresion": true,
+    "reto": "Un caso nuevo que hubiera detectado antes el cambio más riesgoso de la IA: qué pruebas, con qué entrada y qué esperas.",
+    "filas": [
+      {
+        "id": "agregar-vacio",
+        "caso": "Agregar tarjeta: nombre vacío",
+        "entrada": "En el nombre, escribe solo espacios. Completa los demás campos y pulsa el botón para agregar."
+      },
+      {
+        "id": "agregar-valido",
+        "caso": "Agregar tarjeta: datos válidos",
+        "entrada": "Un nombre nuevo, por ejemplo «Prueba 1», y todos los campos completos."
+      },
+      {
+        "id": "agregar-repetido",
+        "caso": "Agregar tarjeta: nombre repetido",
+        "entrada": "El nombre de una tarjeta que ya está en la lista, con todos los campos completos."
+      },
+      {
+        "id": "inscripcion-vacio",
+        "caso": "Inscripción, pedido o solicitud: nombre vacío",
+        "entrada": "En el nombre, escribe solo espacios. Completa los demás campos y envía el formulario."
+      },
+      {
+        "id": "inscripcion-valido",
+        "caso": "Inscripción, pedido o solicitud: datos válidos",
+        "entrada": "Un nombre y un correo inventados (en la tienda, un teléfono) y una opción. Envía el formulario una vez."
+      },
+      {
+        "id": "inscripcion-repetido",
+        "caso": "Inscripción, pedido o solicitud: repetido",
+        "entrada": "Envía otra vez el mismo correo (en la tienda, el mismo teléfono) con la misma opción."
+      }
+    ]
+  },
+  "hallazgos": {
+    "instrucciones": "Anota lo que digan los validadores. Si no queda ningún mensaje, escribe en una fila «0 mensajes».",
+    "filasIniciales": 2
+  },
+  "registroIA": {
+    "instrucciones": "<p>Es el mismo registro del lab 15: lo que cambies aquí también se ve allá. Completa «Cómo lo comprobé» con los casos que probaste.</p>",
+    "compartidoCon": "15-revisar-sugerencias-de-ia",
+    "entradas": [
+      { "id": "html", "titulo": "Sugerencia 1 · HTML: el <code>div</code> dentro del botón" },
+      { "id": "js", "titulo": "Sugerencia 2 · JavaScript: <code>alAgregarTarjeta</code>" }
+    ]
+  }
+}

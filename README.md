@@ -23,10 +23,13 @@ previa que se actualiza mientras la persona escribe.
 9. [Tabla de casos de prueba](#tabla-de-casos-de-prueba)
 10. [Laboratorios de depuración (labs 11 a 13)](#laboratorios-de-depuración-labs-11-a-13)
 11. [Bitácora de depuración](#bitácora-de-depuración)
-12. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
-13. [Formato de labs/labs.json](#formato-de-labslabsjson)
-14. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
-15. [Límites conocidos](#límites-conocidos)
+12. [Laboratorios de validación y revisión (labs 14 a 16)](#laboratorios-de-validación-y-revisión-labs-14-a-16)
+13. [Tabla de hallazgos](#tabla-de-hallazgos)
+14. [Registro de IA](#registro-de-ia)
+15. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
+16. [Formato de labs/labs.json](#formato-de-labslabsjson)
+17. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
+18. [Límites conocidos](#límites-conocidos)
 
 ---
 
@@ -78,7 +81,10 @@ previa que se actualiza mientras la persona escribe.
 │   ├── 10-validacion/      Su lab.json trae una tabla de casos de prueba
 │   ├── 11-errores-de-sintaxis/      Encuentro 5: depuración con DevTools.
 │   ├── 12-recursos-y-presentacion/  Sin editor: inicio/ es una página con
-│   └── 13-depurar-el-proyecto/      errores que se abre y se descarga como .zip
+│   ├── 13-depurar-el-proyecto/      errores que se abre y se descarga como .zip
+│   ├── 14-validar-html-y-css/       Encuentro 6: validación, IA y regresión.
+│   ├── 15-revisar-sugerencias-de-ia/  El 14 y el 15 sin editor, como el 11 al 13.
+│   └── 16-regresion/                Con editor y la tabla de casos del lab 10
 └── material/               Plantillas originales de clase
 ```
 
@@ -169,6 +175,15 @@ un programa pequeño que sirve las páginas como lo haría internet.
   ven en Chrome (F12). **Descargar la carpeta (.zip)** baja un .zip que se
   extrae con clic derecho > Extraer todo. La bitácora aparece debajo de las
   tareas, sigue ahí al recargar y **Descargar mi bitácora** baja su archivo.
+- En los labs 14 y 15: tampoco hay editor. **Abrir la página** y el `.zip`
+  funcionan igual que en los labs 11 a 13. En el 14, la tabla de hallazgos
+  agrega y quita filas, y lo escrito sigue ahí al recargar. En el 15, cada
+  pedido tiene su pista y su sugerencia preparada, y el registro de IA se
+  guarda.
+- En el lab 16: hay editor. Si el navegador tiene la tabla de casos del lab
+  10, aparece la columna «Lo que anotaste en el lab 10». El registro de IA es
+  el mismo del lab 15. **Descargar mi trabajo** baja también la tabla de
+  casos, la de hallazgos y el registro.
 - Prueba la página a lo ancho de un celular (375 px) con el modo de
   dispositivo del inspector (`Ctrl + Mayús + M` en Chrome, Edge o Firefox).
 
@@ -404,6 +419,13 @@ JSON no admite comentarios. Por eso el ejemplo de abajo está comentado con
 
       // true si es un reto: se muestra como "Reto." en vez de "Tarea N."
       "reto": false
+
+      // OPCIONAL (lab 15). Una sugerencia preparada, para quien no tiene
+      // acceso a una IA. Se muestra en otro bloque que se despliega.
+      // "codigo" se muestra tal cual, como texto. "explicacion" puede
+      // llevar <code>. Ejemplo:
+      // "sugerencia": { "codigo": "<button>Agregar</button>",
+      //                 "explicacion": "Quité el <code>div</code>..." }
     },
     {
       "id": "footer",
@@ -425,9 +447,31 @@ JSON no admite comentarios. Por eso el ejemplo de abajo está comentado con
 
   // OPCIONAL. El laboratorio no usa el editor: inicio/ se abre como una
   // página de verdad y se descarga como .zip.
+  // "titulo" y "enlace" son opcionales: cambian el título de la sección
+  // («La página para depurar») y el texto del enlace («Abrir la página
+  // con errores»). Los usan los labs 14 y 15.
   // Ver "Laboratorios de depuración".
   "pagina": {
-    "instrucciones": "Abre la página para ver el síntoma. Después descarga la carpeta."
+    "instrucciones": "Abre la página para ver el síntoma. Después descarga la carpeta.",
+    "titulo": "Tu proyecto para validar",
+    "enlace": "Abrir la página"
+  },
+
+  // OPCIONAL. Una tabla de hallazgos de los validadores.
+  // Ver "Tabla de hallazgos".
+  "hallazgos": {
+    "instrucciones": "Una fila por cada hallazgo.",
+    "filasIniciales": 3,
+    "reto": "¿Por qué el primer error producía varios mensajes?"
+  },
+
+  // OPCIONAL. Un registro de las sugerencias de IA, una entrada por sugerencia.
+  // Ver "Registro de IA".
+  "registroIA": {
+    "instrucciones": "<p>Llena una entrada por cada sugerencia.</p>",
+    "entradas": [
+      { "id": "html", "titulo": "Sugerencia 1 · HTML" }
+    ]
   },
 
   // OPCIONAL. Una bitácora de depuración, con una entrada por error.
@@ -554,6 +598,7 @@ Encuentro 5 (depuración con DevTools) trabaja sobre este código.
 | Pie de página | `id="acerca"` | lab 03 | El menú enlaza aquí. |
 | Menú | `class="menu"` | lab 03 | Un `<nav>` con tres enlaces. |
 | Zona de práctica | `id="seccion-prueba"`, `id="texto-prueba"`, `id="boton-prueba"` | solo lab 08 | Para las tareas 1 y 2. No pasa a los labs siguientes. |
+| Avisos de práctica | `id="aviso-agregar"`, `id="aviso-formulario"` | lab 14 | Los dos `<p class="aviso-practica">`. Ningún código los usa: los trae el hallazgo del `id` repetido del lab 14, ya corregido desde el lab 15. |
 
 ### Estructura de cada tarjeta
 
@@ -769,6 +814,12 @@ cambies:**
 | `existeTitulo(titulo)` | lab 10 | Dice si ya hay una tarjeta con ese título (`filter` y `length`). Es el nombre que usa la solución de referencia; la tarea 4 se puede resolver sin esta función. |
 | `"tarjetas-agregadas"` | lab 10 | Clave de `localStorage` del reto. |
 
+### Nombres que agrega el Encuentro 6
+
+| Nombre | Desde | Qué es |
+|---|---|---|
+| `revisarTitulo(titulo)` | lab 16 | Viene de la sugerencia preparada de JavaScript del lab 15. Devuelve el mensaje de error del nombre de una tarjeta nueva (vacío o repetido), o `""` si el nombre sirve. `alAgregarTarjeta` la usa. Quien escribió su propia versión con una IA puede tener otros nombres. |
+
 ### Seguridad: innerHTML
 
 `innerHTML` convierte un texto en HTML.
@@ -887,6 +938,34 @@ opcional `"casos"` en su `lab.json`:
 - **Revisión:** `revisar_labs.py` revisa que cada fila tenga `id`, `caso` y
   `entrada`, y que los `id` no se repitan.
 - **Labs sin `"casos"`:** no muestran la tabla y no cambian.
+
+### Opciones de la tabla (lab 16)
+
+El lab 16 repite los casos del lab 10 y usa tres claves más. Son
+opcionales: el lab 10 no las tiene y no cambia.
+
+```jsonc
+"casos": {
+  // Muestra, solo para leer, lo que la persona escribió en la tabla de
+  // otro laboratorio. Las filas se juntan por su id: usa los mismos.
+  "referencia": { "lab": "10-validacion" },
+  // Agrega en cada fila la casilla «Es una regresión».
+  "regresion": true,
+  // Agrega un cuadro debajo de la tabla para responder el reto.
+  "reto": "Un caso nuevo que hubiera detectado antes el cambio más riesgoso...",
+  "filas": [ /* los mismos id del lab 10 */ ]
+}
+```
+
+- **Referencia:** se lee de `laboratorios:10-validacion:casos`, sin
+  cambiarla. La columna se llama «Lo que anotaste en el lab 10» y muestra
+  lo esperado y lo observado. Si este navegador no tiene nada escrito en esa
+  tabla, la columna no aparece y una nota lo explica.
+- **Regresión:** se guarda en la misma tabla, como `"regresion": true` en la
+  fila. En la descarga sale «Sí» o «No».
+- **Reto:** se guarda aparte, en `laboratorios:<id del lab>:casos-reto`.
+- **Descarga:** `casos-de-prueba.html` lleva también estas columnas y el
+  reto. El texto de la referencia va escapado, como el resto.
 
 ---
 
@@ -1019,6 +1098,130 @@ opcional `"bitacora"` en su `lab.json`:
 
 ---
 
+## Laboratorios de validación y revisión (labs 14 a 16)
+
+Los labs del Encuentro 6 siguen con el proyecto del lab 03:
+
+| Lab | Cómo se abre | Archivos de inicio | Qué activa |
+|---|---|---|---|
+| 14 · Validar HTML y CSS | Sin editor: página publicada y `.zip` | El lab 13 corregido, con cinco hallazgos puestos a propósito | Tabla de hallazgos |
+| 15 · Revisar sugerencias de IA | Sin editor: página publicada y `.zip` | El resultado esperado del lab 14: solo queda el hallazgo del botón | Registro de IA y sugerencias preparadas |
+| 16 · Regresión | Con editor | El resultado esperado del lab 15, con la sugerencia preparada de JavaScript aplicada | Tabla de casos con la referencia del lab 10, tabla de hallazgos y el registro de IA del lab 15 |
+
+- **Validadores.** Los labs 14 a 16 enlazan a
+  [validator.w3.org](https://validator.w3.org/) y a
+  [jigsaw.w3.org/css-validator](https://jigsaw.w3.org/css-validator/). Se
+  usan en su propio sitio: el sitio de laboratorios no les envía nada. En
+  los labs 14 y 15 la persona sube los archivos de la carpeta descargada
+  («Validate by File Upload» y «By file upload»). En el lab 16 copia el
+  código del editor («Validate by Direct Input» y «By direct input»). Las
+  instrucciones avisan que subir un archivo es enviarlo al W3C, y que estos
+  archivos solo tienen datos inventados.
+- **Inteligencia artificial.** El sitio no se conecta a ninguna IA ni nombra
+  una en particular. Cada persona usa el asistente que tenga, en su propio
+  sitio. El lab 15 muestra reglas de uso (solo el fragmento necesario, sin
+  datos personales, contraseñas ni datos de otras personas) y un ejemplo de
+  pedido en la pista de cada pedido.
+- **Sin acceso a IA.** Cada pedido del lab 15 trae una **sugerencia
+  preparada** que se revisa igual: comparar, explicar y decidir. En el
+  registro, la herramienta es «sugerencia preparada». Las dos sugerencias son
+  correcciones razonables, sin errores puestos a propósito:
+  - **HTML:** quitar el `<div>` de dentro del botón para agregar.
+  - **JavaScript:** separar las dos revisiones del nombre de
+    `alAgregarTarjeta` en una función nueva, `revisarTitulo`, que devuelve el
+    mensaje de error. Los mensajes y el orden de las revisiones no cambian.
+    La sugerencia muestra solo la primera parte de la función, porque el
+    resto tiene una palabra distinta en cada proyecto («eventos»,
+    «productos» o «servicios»).
+- **Se probó** que la sugerencia de JavaScript aplicada da los mismos
+  resultados en los seis casos del lab 10, en los tres proyectos.
+- **Sin Git:** los labs no usan Git. Es del Encuentro 7.
+
+---
+
+## Tabla de hallazgos
+
+Un laboratorio puede mostrar, debajo de las tareas, una tabla para anotar
+los mensajes de los validadores. La usan los labs 14 y 16. Se activa con el
+bloque opcional `"hallazgos"` en su `lab.json`:
+
+```jsonc
+"hallazgos": {
+  // Texto de arriba de la tabla. Puede llevar <code>.
+  "instrucciones": "Una fila por cada hallazgo...",
+  // OPCIONAL. Cuántas filas vacías se muestran la primera vez. Si no lo
+  // escribes, son 3. Un número entero de 0 a 20.
+  "filasIniciales": 3,
+  // OPCIONAL. Una pregunta, con un cuadro debajo de la tabla.
+  "reto": "¿Por qué el primer error producía varios mensajes?"
+}
+```
+
+- **Columnas:** son siempre las mismas: Archivo (una lista con los archivos
+  del laboratorio), Línea, Mensaje del validador, Causa en mis palabras,
+  Corrección y Resultado al volver a validar (`COLUMNAS_HALLAZGO` en
+  `laboratorio.js`).
+- **Filas:** empiezan vacías, para no adelantar las respuestas.
+  **Agregar un hallazgo** suma una fila y **Quitar** borra la suya (pide
+  confirmar si tiene algo escrito). Las filas se numeran solas.
+- **En pantalla:** es una tabla en pantallas de 80rem o más. En pantallas
+  más angostas, cada fila se ve como una ficha, como la tabla de casos.
+- **Guardado:** se guarda en el navegador, por laboratorio, con la clave
+  `laboratorios:<id del lab>:hallazgos`, así:
+  `{ "filas": [ { "archivo": "", "linea": "", ... } ], "reto": "" }`.
+- **Descarga:** **Descargar mi tabla de hallazgos** baja
+  `<id del lab>-<proyecto>-hallazgos.html`, con el texto escapado. En un
+  laboratorio con editor, **Descargar mi trabajo** también la incluye.
+- **Revisión:** `revisar_labs.py` revisa que `"hallazgos"` sea un bloque y
+  que `filasIniciales` sea un número entero de 0 a 20.
+
+---
+
+## Registro de IA
+
+Un laboratorio puede mostrar un registro de las sugerencias de IA, con una
+entrada por sugerencia. Lo usan los labs 15 y 16. Se activa con el bloque
+opcional `"registroIA"` en su `lab.json`:
+
+```jsonc
+"registroIA": {
+  // Texto de arriba. Puede llevar <code>, párrafos y listas (<ul>).
+  "instrucciones": "<p><strong>Reglas de uso</strong></p><ul>...</ul>",
+  // OPCIONAL. Guarda el registro con el de otro laboratorio: el lab 16
+  // muestra y completa el registro del lab 15.
+  "compartidoCon": "15-revisar-sugerencias-de-ia",
+  // Una entrada por sugerencia. El id: letras minúsculas sin tildes,
+  // números, - y _. No lo cambies después de publicar.
+  "entradas": [
+    { "id": "html", "titulo": "Sugerencia 1 · HTML: el <code>div</code> dentro del botón" },
+    { "id": "js", "titulo": "Sugerencia 2 · JavaScript: <code>alAgregarTarjeta</code>" }
+  ]
+}
+```
+
+- **Campos de cada entrada** (`CAMPOS_REGISTRO` en `laboratorio.js`), cada
+  uno con su `<label>` y una ayuda corta:
+  - herramienta usada (el nombre del asistente o «sugerencia preparada»);
+  - resumen de lo que pedí;
+  - fragmento propuesto (con letra de código);
+  - explicación en mis palabras;
+  - decisión: aceptada, aceptada con cambios o descartada (tres botones de
+    opción en un `fieldset`);
+  - motivo;
+  - cómo lo comprobé.
+- **No guarda la conversación** con la IA: solo lo que la persona escribe en
+  estos campos.
+- **Guardado:** con la clave `laboratorios:<id del lab>:registro-ia` (con
+  `compartidoCon`, la del otro laboratorio), así:
+  `{ "entradas": { "html": { "herramienta": "", "decision": "aceptada", ... } } }`.
+- **Descarga:** **Descargar mi registro de IA** baja
+  `<id del lab>-<proyecto>-registro-ia.html`, con el texto escapado. En un
+  laboratorio con editor, **Descargar mi trabajo** también lo incluye.
+- **Revisión:** `revisar_labs.py` revisa las entradas (id y titulo, sin
+  repetir) y que el laboratorio de `compartidoCon` exista.
+
+---
+
 ## Para el profesor: los errores puestos a propósito
 
 Esta tabla no aparece en ninguna página del sitio. Pero ojo: este README sí
@@ -1047,6 +1250,35 @@ tarjeta siguiente después de una o dos pulsaciones.
 Con los tres errores corregidos, cada proyecto del lab 13 funciona como el
 resultado del lab 10 (sin su reto). Se probó con el buscador, el botón de
 cada tarjeta y los casos vacío, válido y repetido de los dos formularios.
+
+### Labs 14 y 15: los hallazgos del validador
+
+Las líneas son las de los archivos de `inicio/` del lab 14, y son las mismas
+en los tres proyectos. Los mensajes son los que dieron los validadores del
+W3C (validator.w3.org y jigsaw.w3.org/css-validator), en el orden en que
+salen. En `index.html` falta una línea, así que desde la línea 52 todo está
+una línea más arriba que en el lab 13.
+
+| Lab | Archivo | Línea | Hallazgo | Mensaje del validador | Corrección |
+|---|---|---|---|---|---|
+| 14 | `index.html` | 52 y 50 | Falta el `</div>` que cierra `#lista-tarjetas`, dentro de `#seccion-tarjetas` | Dos mensajes: `Error: End tag "section" seen, but there were open elements.` (línea 52) y `Error: Unclosed element "div".` (línea 50) | Agregar `</div>` antes de `</section>`. Desaparecen los dos mensajes |
+| 14 → 15 | `index.html` | 86 (87 después de agregar el `</div>`) | `<button type="submit" id="boton-agregar"><div>Agregar evento</div></button>` (o «producto», «servicio») | `Error: Element "div" not allowed as child of element "button" in this context. (Suppressing further errors from this subtree.)` | **Se deja para el lab 15.** Quitar el `<div>`: `<button type="submit" id="boton-agregar">Agregar evento</button>` |
+| 14 | `index.html` | 97 (98 después) | Los dos `<p class="aviso-practica">` tienen `id="aviso-agregar"` (el primero en la línea 57) | `Error: Duplicate ID "aviso-agregar".` y `Warning: The first occurrence of ID "aviso-agregar" was here.` (línea 57) | `id="aviso-formulario"` en el segundo |
+| 14 | `estilos.css` | 68 | En `header`, `padding: 16 px;` | `only "0" can be a "unit". You must put a unit after your number`, con el contexto `header` | `padding: 16px;` |
+| 14 | `estilos.css` | 96 | En `.tarjeta`, `backgroud-color: white;` | `Property "backgroud-color" doesn't exist. The closest matching property name is "background-color"`, con el contexto `.tarjeta` | `background-color: white;` |
+
+- **Conteo en el lab 14.** Al subir `index.html` salen 4 errores y 1 aviso.
+  Con el `</div>` agregado, quedan 2 errores y 1 aviso (tarea 4 y reto: el
+  validador nota que falta algo recién al llegar a `</section>`, y el mismo
+  olvido da dos mensajes). Con el `id` corregido queda 1 error: el del botón.
+  `estilos.css` tiene 2 errores.
+- **Qué cambia en la página.** El `</div>` que falta no cambia nada: el
+  navegador lo cierra solo al llegar a `</section>`. El `<div>` del botón y
+  el `id` repetido tampoco se ven. Los dos errores de CSS sí: el encabezado
+  pierde su espacio interior y las tarjetas pierden el fondo blanco. El
+  JavaScript funciona igual, y ningún hallazgo toca los `id` del contrato.
+- **Comprobado.** Los archivos corregidos de los labs 14, 15 y 16 no tienen
+  errores ni avisos en los dos validadores, en los tres proyectos.
 
 Si cambias una de estas páginas, revisa que las líneas de esta tabla y de
 las pistas de su `lab.json` sigan siendo las mismas.
@@ -1163,13 +1395,20 @@ menos 4.5 a 1; si cambias un color, revisa que siga así.
   CSS dentro de una etiqueta `<style>`. Con JavaScript se descargan los
   archivos por separado (`index.html`, `estilos.css` y `app.js`), iguales a
   los del editor. Si el laboratorio tiene tabla de casos, se agrega
-  `casos-de-prueba.html`. El navegador puede pedir permiso una vez para
+  `casos-de-prueba.html`; si tiene bitácora, tabla de hallazgos o registro de
+  IA, también sus archivos. El navegador puede pedir permiso una vez para
   descargar varios archivos. Los archivos de inicio siempre se descargan por
   separado.
 - **Los labs 11 a 13 no tienen editor.** Se corrigen en el computador, con
   los archivos del `.zip`. Si la persona abre `index.html` sin extraer el
   `.zip`, Windows no encuentra los otros dos archivos y salen errores que no
   son los de la práctica. Los pasos de la página lo advierten.
+- **Los labs 14 y 15 tampoco tienen editor.** Por la misma razón, y porque
+  los validadores piden subir el archivo. Los validadores son sitios
+  externos: si cambian sus textos, las pistas pueden quedar distintas.
+- **El registro de IA del lab 16 es el del lab 15.** Vive en el mismo
+  navegador. Si la persona hizo el lab 15 en otro computador, el lab 16
+  empieza con el registro vacío. Lo mismo pasa con la referencia del lab 10.
 - **El editor no es VS Code.** Pinta colores, muestra números de línea y
   maneja Tab, pero no autocompleta, no cierra etiquetas solo y no marca
   errores. Si el código tiene un error, los colores pueden verse raros; el
