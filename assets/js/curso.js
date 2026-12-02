@@ -5,7 +5,15 @@
 //   class="nombre-curso"
 //   class="nombre-institucion"
 // Así el nombre se cambia en un solo lugar: labs/labs.json.
+//
+// La ruta de labs.json se calcula desde este archivo, y no desde
+// la página: así funciona también en páginas que están en una
+// subcarpeta, como trabajo-final/index.html.
 // ============================================================
+
+// document.currentScript es esta misma etiqueta <script>. Solo
+// existe mientras el archivo se carga, por eso se lee aquí arriba.
+const RUTA_CATALOGO = new URL("../../labs/labs.json", document.currentScript.src);
 
 function escribirEnTodos(clase, texto) {
   const elementos = document.querySelectorAll("." + clase);
@@ -16,7 +24,7 @@ function escribirEnTodos(clase, texto) {
 
 async function mostrarNombreCurso() {
   try {
-    const respuesta = await fetch("labs/labs.json");
+    const respuesta = await fetch(RUTA_CATALOGO);
     const catalogo = await respuesta.json();
     escribirEnTodos("nombre-curso", catalogo.curso);
     escribirEnTodos("nombre-institucion", catalogo.institucion);

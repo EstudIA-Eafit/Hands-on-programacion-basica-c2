@@ -27,9 +27,10 @@ previa que se actualiza mientras la persona escribe.
 13. [Tabla de hallazgos](#tabla-de-hallazgos)
 14. [Registro de IA](#registro-de-ia)
 15. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
-16. [Formato de labs/labs.json](#formato-de-labslabsjson)
-17. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
-18. [Límites conocidos](#límites-conocidos)
+16. [Trabajo final](#trabajo-final)
+17. [Formato de labs/labs.json](#formato-de-labslabsjson)
+18. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
+19. [Límites conocidos](#límites-conocidos)
 
 ---
 
@@ -39,6 +40,9 @@ previa que se actualiza mientras la persona escribe.
 /
 ├── index.html              Portada: muestra la lista de laboratorios
 ├── laboratorio.html        Página de laboratorio, la misma para todos
+├── trabajo-final/
+│   ├── index.html          Indicaciones del trabajo final (enlazada desde la portada)
+│   └── plantillas/         README.md, PRUEBAS.md, BITACORA.md e IA.md para descargar
 ├── README.md               Este archivo
 ├── .nojekyll               Archivo vacío para GitHub Pages (ver abajo)
 ├── .github/
@@ -49,6 +53,7 @@ previa que se actualiza mientras la persona escribe.
 │   └── js/
 │       ├── tema.js         Tema claro u oscuro y su botón (todas las páginas)
 │       ├── curso.js        Escribe el nombre del curso en todas las páginas
+│       │                   (busca labs.json desde su propia carpeta)
 │       ├── portada.js      Arma la lista de la portada
 │       ├── resaltado.js    Pinta de colores el código HTML, CSS y JS del editor
 │       └── laboratorio.js  Tareas, editor, vista previa y botones
@@ -184,6 +189,9 @@ un programa pequeño que sirve las páginas como lo haría internet.
   10, aparece la columna «Lo que anotaste en el lab 10». El registro de IA es
   el mismo del lab 15. **Descargar mi trabajo** baja también la tabla de
   casos, la de hallazgos y el registro.
+- En la portada, el recuadro **Trabajo final** abre `trabajo-final/index.html`.
+  Ahí el índice lleva a cada sección, el pie muestra el nombre del curso y
+  las cuatro plantillas se descargan.
 - Prueba la página a lo ancho de un celular (375 px) con el modo de
   dispositivo del inspector (`Ctrl + Mayús + M` en Chrome, Edge o Firefox).
 
@@ -1285,6 +1293,35 @@ las pistas de su `lab.json` sigan siendo las mismas.
 
 ---
 
+## Trabajo final
+
+La página `trabajo-final/index.html` tiene las indicaciones del proyecto
+que cada estudiante expone en el Encuentro 10. No es un laboratorio: no
+tiene tareas, editor ni guardado, y **no está en `labs/labs.json`**. La
+portada la enlaza con el recuadro **Trabajo final**, entre «Cómo funciona»
+y la lista de laboratorios.
+
+- **HTML fijo.** El texto está escrito en la página: para cambiarlo, edita
+  `trabajo-final/index.html`. Solo carga `tema.js` y `curso.js`.
+- **Rutas con `../`.** La página está en una subcarpeta, así que la hoja de
+  estilos y los scripts se enlazan con `../assets/...`. `curso.js` busca
+  `labs/labs.json` a partir de su propia ubicación, por eso el nombre del
+  curso aparece también en esta página.
+- **Datos para completar.** En la sección **Entrega** hay dos marcadores,
+  `[canal de entrega]` y `[fecha y hora]`, con un borde punteado. Cámbialos
+  por los datos reales antes de publicar, y quita la clase `marcador` si ya
+  no quieres el borde.
+- **Plantillas.** `trabajo-final/plantillas/` tiene `README.md`,
+  `PRUEBAS.md`, `BITACORA.md` e `IA.md`. Se descargan con el atributo
+  `download`. Los ejemplos van en comentarios `<!-- … -->`, que no se ven
+  cuando GitHub muestra el archivo. `BITACORA.md` repite los campos de la
+  bitácora del lab 13, y `IA.md` los del registro de IA del lab 15: si
+  cambias esos campos en `laboratorio.js`, cámbialos también aquí.
+- **Revisión.** `revisar_labs.py` revisa que existan la página y las cuatro
+  plantillas.
+
+---
+
 ## Formato de labs/labs.json
 
 ```jsonc
@@ -1414,3 +1451,6 @@ menos 4.5 a 1; si cambias un color, revisa que siga así.
   errores. Si el código tiene un error, los colores pueden verse raros; el
   código no cambia.
 - **El tema se guarda en un solo navegador**, igual que el avance.
+- **Las plantillas del trabajo final son archivos de texto (`.md`).** Si un
+  navegador las abre en vez de descargarlas, se guardan con clic derecho >
+  **Guardar enlace como**.
