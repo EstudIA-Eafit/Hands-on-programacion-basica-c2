@@ -1,0 +1,241 @@
+{
+  "id": "18-registrar-versiones",
+  "titulo": "Registrar versiones",
+  "objetivo": "Guardar versiones de un proyecto con Git: ver qué cambió, elegir qué registrar, escribir un mensaje claro y descartar un error.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    {
+      "nombre": "index.html",
+      "etiqueta": "HTML",
+      "principal": true
+    },
+    {
+      "nombre": "estilos.css",
+      "etiqueta": "CSS"
+    },
+    {
+      "nombre": "app.js",
+      "etiqueta": "JS"
+    },
+    {
+      "nombre": "config.local.json",
+      "etiqueta": "JSON"
+    },
+    {
+      "nombre": "notas-personales.txt",
+      "etiqueta": "Notas"
+    }
+  ],
+  "pagina": {
+    "titulo": "El repositorio de práctica",
+    "enlace": "Abrir la página",
+    "carpeta": "lista-de-lectura",
+    "instrucciones": "Es una página pequeña con una lista de lectura. La carpeta trae también dos archivos que no se deben registrar: <code>config.local.json</code>, con una clave inventada, y <code>notas-personales.txt</code>. Todavía no es un repositorio de Git: lo vas a iniciar tú.",
+    "tituloPasos": "Para trabajar en tu computador",
+    "pasos": [
+      "Descarga <code>lista-de-lectura.zip</code> con el botón de arriba.",
+      "Extrae la carpeta. En Windows: clic derecho sobre el archivo y <strong>Extraer todo</strong>. En macOS y Linux: doble clic, o clic derecho y extraer.",
+      "Abre <code>index.html</code> con doble clic para ver la página. Pulsa «Contar libros»: debe decir que hay 3.",
+      "Abre la carpeta en tu editor de código. Guarda cada cambio con Ctrl + S (en macOS, Cmd + S).",
+      "Escribe los comandos en Git Bash (Windows) o en Terminal (macOS y Linux)."
+    ]
+  },
+  "tareas": [
+    {
+      "id": "init",
+      "texto": "Extrae el repositorio de práctica, llega a su carpeta con <code>cd</code> e inicia el repositorio con <code>git init</code>.",
+      "pista": "Antes de <code>git init</code>, comprueba con <code>ls</code> que ves los cinco archivos. En Windows, «Extraer todo» suele dejar una carpeta dentro de otra con el mismo nombre: si <code>ls</code> solo muestra <code>lista-de-lectura/</code>, escribe <code>cd lista-de-lectura</code> otra vez. En Linux la carpeta de descargas puede llamarse <code>Descargas</code>. La ruta que responde Git será la tuya. <code>git init</code> crea una carpeta oculta llamada <code>.git</code>, donde Git guarda las versiones: no la borres.",
+      "terminal": [
+        "$ cd Downloads",
+        "$ cd lista-de-lectura",
+        "$ ls",
+        "app.js  config.local.json  estilos.css  index.html  notas-personales.txt",
+        "$ git init",
+        "Initialized empty Git repository in .../lista-de-lectura/.git/"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "No hay que descargar nada: la carpeta ya está en <code>Downloads</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "status",
+      "texto": "Ejecuta <code>git status</code> y explica con tus palabras, en la evidencia, qué significa «untracked».",
+      "pista": "«Untracked» quiere decir «sin seguimiento»: Git ve el archivo en la carpeta, pero todavía no guarda sus versiones. No es un error. <code>git status</code> solo mira, no cambia nada: úsalo todas las veces que quieras. En algunos equipos con Linux, Git responde en español; el sentido es el mismo.",
+      "terminal": [
+        "$ git status",
+        "On branch main",
+        "",
+        "No commits yet",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tapp.js",
+        "\tconfig.local.json",
+        "\testilos.css",
+        "\tindex.html",
+        "\tnotas-personales.txt",
+        "",
+        "nothing added to commit but untracked files present (use \"git add\" to track)"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "add",
+      "texto": "Agrega solo <code>index.html</code>, <code>estilos.css</code> y <code>app.js</code> con <code>git add</code>, y vuelve a ver <code>git status</code>. No agregues <code>config.local.json</code> ni <code>notas-personales.txt</code>.",
+      "pista": "<code>git add</code> no responde nada. Pone los archivos en staging: la zona donde preparas el próximo commit. Aquí no uses <code>git add .</code>, porque agregaría los cinco. En Windows puede salir un aviso que empieza con <code>warning:</code> y habla de LF y CRLF. Es normal: sigue adelante. Si agregaste uno de más, quítalo con <code>git rm --cached nombre-del-archivo</code>, como sugiere el mismo mensaje: sale de staging y no se borra de tu carpeta.",
+      "terminal": [
+        "$ git add index.html estilos.css app.js",
+        "$ git status",
+        "On branch main",
+        "",
+        "No commits yet",
+        "",
+        "Changes to be committed:",
+        "  (use \"git rm --cached <file>...\" to unstage)",
+        "\tnew file:   app.js",
+        "\tnew file:   estilos.css",
+        "\tnew file:   index.html",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tconfig.local.json",
+        "\tnotas-personales.txt"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Si agregas uno de más, pulsa «Reiniciar desde el lab 18»: ahí no se puede quitar."
+      },
+      "reto": false
+    },
+    {
+      "id": "primer-commit",
+      "texto": "Haz el primer commit con un mensaje claro.",
+      "pista": "Un commit es una versión guardada, con un mensaje. Un buen mensaje es corto, empieza con un verbo y dice qué cambia: «Crea la página de la lista de lectura». Mensajes como «cambios» o «listo» no ayudan después. Las letras y números junto a <code>main</code> identifican el commit: los tuyos serán distintos. Si Git dice «Please tell me who you are», falta la tarea 5 del lab 17.",
+      "terminal": [
+        "$ git commit -m \"Crea la página de la lista de lectura\"",
+        "[main (root-commit) e499f79] Crea la página de la lista de lectura",
+        " 3 files changed, 59 insertions(+)",
+        " create mode 100644 app.js",
+        " create mode 100644 estilos.css",
+        " create mode 100644 index.html"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "segundo-commit",
+      "texto": "En <code>index.html</code>, cambia «Libros que quiero leer.» por «Libros que quiero leer este mes.». Revisa <code>git diff</code> antes de agregarlo y haz un segundo commit.",
+      "pista": "Guarda el archivo antes de escribir <code>git diff</code>. La línea con <code>-</code> es la de antes y la línea con <code>+</code> es la nueva. Las demás no cambiaron: están para ubicarte. Si la terminal se queda en <code>:</code> o <code>(END)</code>, pulsa <code>q</code>. En Windows puede salir un aviso que empieza con <code>warning:</code> y habla de LF y CRLF. Es normal: sigue adelante.",
+      "terminal": [
+        "$ git diff",
+        "diff --git a/index.html b/index.html",
+        "...",
+        "-    <p>Libros que quiero leer.</p>",
+        "+    <p>Libros que quiero leer este mes.</p>",
+        "...",
+        "$ git add index.html",
+        "$ git commit -m \"Aclara el texto de introducción\"",
+        "[main 7cf9f90] Aclara el texto de introducción",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Cambia el archivo en el editor de la página y pulsa «Guardar archivo»."
+      },
+      "reto": false
+    },
+    {
+      "id": "historia",
+      "texto": "Mira la historia con <code>git log --oneline</code> y el último commit con <code>git show</code>.",
+      "pista": "<code>git log --oneline</code> muestra un commit por línea, del más nuevo al más antiguo. <code>HEAD -&gt; main</code> quiere decir: estás aquí, en la rama <code>main</code>. <code>git show</code> muestra quién hizo el último commit, cuándo, el mensaje y los cambios. Si la terminal se queda esperando, pulsa <code>q</code>.",
+      "terminal": [
+        "$ git log --oneline",
+        "7cf9f90 (HEAD -> main) Aclara el texto de introducción",
+        "e499f79 Crea la página de la lista de lectura",
+        "$ git show",
+        "commit 7cf9f90... (HEAD -> main)",
+        "Author: Tu Nombre <tu-correo@ejemplo.com>",
+        "Date:   ...",
+        "",
+        "    Aclara el texto de introducción",
+        "...",
+        "-    <p>Libros que quiero leer.</p>",
+        "+    <p>Libros que quiero leer este mes.</p>"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "El nombre y el correo son inventados."
+      },
+      "reto": false
+    },
+    {
+      "id": "restore",
+      "texto": "Haz un cambio equivocado: en <code>estilos.css</code>, en la regla <code>body</code>, cambia <code>background-color: white;</code> por <code>background-color: black;</code>. Míralo con <code>git diff</code> y descártalo con <code>git restore</code>.",
+      "pista": "Guarda y recarga la página: el texto casi no se lee. <code>git restore</code> vuelve a la última versión que preparaste o registraste, y no responde nada. Cuidado: el cambio descartado no se puede recuperar. Por eso primero se mira con <code>git diff</code>. Después, <code>git diff</code> no muestra nada y la página se ve bien al recargar.",
+      "terminal": [
+        "$ git diff",
+        "diff --git a/estilos.css b/estilos.css",
+        "...",
+        "-  background-color: white;",
+        "+  background-color: black;",
+        "...",
+        "$ git restore estilos.css",
+        "$ git diff",
+        "(no responde nada: ya no hay cambios)"
+      ],
+      "simulador": {
+        "nivel": "parte",
+        "nota": "Los comandos son iguales, pero no abre la página. Mira el archivo con <code>cat estilos.css</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "reto-dos-commits",
+      "texto": "Cambia dos archivos por motivos distintos y regístralos en dos commits separados.",
+      "pista": "Por ejemplo: en <code>app.js</code>, cambia el mensaje «Hay … libros en la lista.» por «Tienes … libros por leer.», sin tocar <code>${libros.length}</code>. En <code>estilos.css</code>, cambia <code>max-width: 600px;</code> por <code>max-width: 720px;</code>. Agrega y registra un archivo, y después el otro. Así cada commit cuenta una sola cosa.",
+      "terminal": [
+        "$ git add app.js",
+        "$ git commit -m \"Aclara el mensaje del conteo\"",
+        "[main 4be0a17] Aclara el mensaje del conteo",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git add estilos.css",
+        "$ git commit -m \"Amplía el ancho de la página\"",
+        "[main 91c3f5e] Amplía el ancho de la página",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git log --oneline",
+        "(cuatro commits; los dos nuevos, arriba)"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": true
+    }
+  ],
+  "simulador": {
+    "instrucciones": "Haz las mismas tareas en el simulador. Trae estos mismos archivos y tiene un editor para cambiarlos. Cada tarea dice si se puede hacer igual."
+  },
+  "evidencia": {
+    "instrucciones": "Copia lo que respondió la terminal y pégalo aquí.",
+    "campos": [
+      {
+        "id": "log",
+        "etiqueta": "Salida de <code>git log --oneline</code>",
+        "ayuda": "Debe tener al menos dos commits.",
+        "tipo": "codigo"
+      },
+      {
+        "id": "untracked",
+        "etiqueta": "Con mis palabras: qué significa «untracked»",
+        "ayuda": "Una o dos frases."
+      }
+    ]
+  }
+}

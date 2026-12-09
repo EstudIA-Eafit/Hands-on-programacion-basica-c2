@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de Git · Laboratorios prácticos</title>
+  <!-- Esta página está en una subcarpeta: por eso las rutas empiezan con ../ -->
+  <link rel="stylesheet" href="../assets/css/sitio.css">
+  <!-- Va aquí, y no al final, para aplicar el tema claro u oscuro antes de mostrar la página -->
+  <script src="../assets/js/tema.js"></script>
+</head>
+<body>
+
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera cabecera-lab">
+    <div class="contenedor-ancho barra-superior">
+      <!-- Si se llega desde un laboratorio, simulador-git.js cambia este enlace para volver a él -->
+      <a href="../index.html" id="enlace-volver">← Volver a los laboratorios</a>
+      <!-- tema.js escribe el texto del botón y lo muestra -->
+      <button type="button" class="boton-tema" id="boton-tema" hidden>Cambiar tema</button>
+    </div>
+  </header>
+
+  <!-- Siempre visible: se queda arriba al bajar por la página -->
+  <p class="aviso-simulador">
+    <strong>Simulador de práctica.</strong> No es Git real; solo reconoce algunos comandos.
+  </p>
+
+  <main id="contenido" class="contenedor-ancho simulador">
+
+    <h1>Simulador de Git</h1>
+    <p>
+      Sirve para practicar los labs 18 y 19 si no puedes instalar Git. Trae los mismos
+      archivos del repositorio de práctica. Lo que haces se guarda solo en este navegador.
+    </p>
+
+    <!-- Mensaje que solo aparece si los archivos no se pueden cargar -->
+    <p class="aviso" id="aviso-error" role="alert" hidden></p>
+
+    <div class="simulador-cuerpo" id="simulador" hidden>
+
+      <section class="simulador-terminal" aria-labelledby="titulo-terminal">
+        <h2 id="titulo-terminal">Terminal</h2>
+        <div class="terminal">
+          <div class="terminal-salida" id="salida-terminal" role="log" aria-label="Respuestas de la terminal" tabindex="0"></div>
+          <form class="terminal-linea" id="form-terminal">
+            <label for="cuadro-comando"><span class="texto-oculto">Escribe un comando. Estás en </span><span id="ruta-terminal"></span> $</label>
+            <input type="text" id="cuadro-comando" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="ayuda-terminal">
+            <button type="submit">Ejecutar</button>
+          </form>
+        </div>
+        <p class="nota" id="ayuda-terminal">
+          Escribe un comando y pulsa Enter. Con las flechas arriba y abajo vuelves a los comandos anteriores.
+          Para empezar: <code>ls</code>, <code>cd Downloads</code>, <code>cd lista-de-lectura</code>.
+        </p>
+        <details class="comandos-simulador">
+          <summary>Comandos que puedes usar</summary>
+          <!-- simulador-git.js crea esta lista -->
+          <dl id="lista-comandos"></dl>
+        </details>
+      </section>
+
+      <section class="simulador-zonas" aria-labelledby="titulo-zonas">
+        <h2 id="titulo-zonas">Las tres zonas</h2>
+        <div class="zonas">
+          <section class="zona" aria-labelledby="titulo-zona-carpeta">
+            <h3 id="titulo-zona-carpeta">1. Carpeta de trabajo</h3>
+            <p class="nota">Los archivos como están ahora.</p>
+            <ul id="zona-carpeta"></ul>
+          </section>
+          <section class="zona" aria-labelledby="titulo-zona-staging">
+            <h3 id="titulo-zona-staging">2. Staging</h3>
+            <p class="nota">Lo que preparaste con <code>git add</code> para el próximo commit.</p>
+            <ul id="zona-staging"></ul>
+          </section>
+          <section class="zona" aria-labelledby="titulo-zona-repositorio">
+            <h3 id="titulo-zona-repositorio">3. Repositorio</h3>
+            <p class="nota">Las versiones que registraste con <code>git commit</code>.</p>
+            <ul id="zona-repositorio"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="simulador-ramas" aria-labelledby="titulo-ramas">
+        <h2 id="titulo-ramas">Ramas y commits</h2>
+        <p class="nota" id="nota-ramas"></p>
+        <!-- simulador-git.js dibuja aquí la historia: el commit más nuevo va arriba -->
+        <div class="dibujo-ramas" id="dibujo-ramas"></div>
+      </section>
+
+      <section class="simulador-editor" aria-labelledby="titulo-archivos">
+        <h2 id="titulo-archivos">Editor de archivos</h2>
+        <div class="campo-archivo">
+          <label for="elegir-archivo">Archivo</label>
+          <select id="elegir-archivo"></select>
+        </div>
+        <label for="cuadro-archivo">Contenido</label>
+        <textarea id="cuadro-archivo" class="cuadro-codigo" rows="12" spellcheck="false" autocapitalize="off"></textarea>
+        <div class="acciones">
+          <button type="button" id="boton-guardar-archivo">Guardar archivo</button>
+        </div>
+        <p class="nota" id="estado-archivo" aria-live="polite"></p>
+        <form id="form-nuevo" class="campo-archivo">
+          <label for="nombre-nuevo">Archivo nuevo</label>
+          <input type="text" id="nombre-nuevo" placeholder=".gitignore" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="acciones"><button type="submit" class="boton-secundario">Crear</button></span>
+        </form>
+      </section>
+
+      <section class="simulador-reinicio" aria-labelledby="titulo-reinicio">
+        <h2 id="titulo-reinicio">Empezar de nuevo</h2>
+        <p>Borra lo que hiciste en el simulador y vuelve a un punto de partida.</p>
+        <div class="acciones">
+          <button type="button" id="boton-reinicio-18" class="boton-secundario">Reiniciar desde el lab 18 (sin repositorio)</button>
+          <button type="button" id="boton-reinicio-19" class="boton-secundario">Reiniciar desde el lab 19 (con dos commits)</button>
+        </div>
+        <p class="nota" id="estado-reinicio" aria-live="polite"></p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor-ancho">
+      <p><span class="nombre-curso"></span> · <span class="nombre-institucion"></span></p>
+      <p>Este sitio no recoge datos personales ni usa servicios externos.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/curso.js"></script>
+  <script src="../assets/js/git-simulado.js"></script>
+  <script src="../assets/js/simulador-git.js"></script>
+</body>
+</html>

@@ -1101,6 +1101,401 @@ h2:focus-visible {
 }
 
 
+/* ---------- Labs de Git (17 a 19) ---------- */
+
+/* Elegir el sistema operativo: botones de opción que parecen pestañas */
+.sistemas fieldset {
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 2px solid var(--principal);
+  border-radius: 8px;
+}
+
+.sistemas legend {
+  padding: 0 0.4rem;
+  font-weight: bold;
+}
+
+.sistemas p {
+  margin: 0 0 0.75rem;
+}
+
+.opciones-sistema {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opciones-sistema label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background-color: var(--fondo-suave);
+  cursor: pointer;
+}
+
+.opciones-sistema input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--principal);
+}
+
+.opciones-sistema label:has(input:checked) {
+  border-color: var(--principal);
+  box-shadow: inset 0 0 0 1px var(--principal);
+  font-weight: bold;
+}
+
+.sistema-actual {
+  margin: 0;
+  font-weight: bold;
+}
+
+.tarea .nota-simulador {
+  grid-column: 2;
+  margin: 0.25rem 0 0;
+}
+
+/* Comandos y respuestas de una terminal */
+.ejemplo-terminal {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.75rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  background-color: #1e1e1e;
+  color: #e8e8e8;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  tab-size: 4;
+}
+
+.ejemplo-terminal code {
+  padding: 0;
+  background: none;
+}
+
+/* Las tareas tienen una línea de código larga: que no ensanche la página */
+.tarea label,
+.tarea details,
+.columna-pagina {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.columna-pagina > .pagina-errores:not([hidden]) ~ .pagina-errores {
+  margin-top: 2rem;
+}
+
+.problemas details {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.problemas summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.problemas p {
+  margin: 0.5rem 0 0;
+}
+
+#campos-evidencia {
+  display: grid;
+  gap: 1rem;
+}
+
+
+/* ---------- Simulador de Git (git/simulador.html) ---------- */
+
+/* Al moverse con el teclado, el aviso fijo no tapa lo que tiene el foco */
+html:has(.aviso-simulador) {
+  scroll-padding-top: 5rem;
+}
+
+/* Se queda visible arriba al bajar por la página */
+.aviso-simulador {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid var(--reto);
+  background-color: var(--fondo-suave);
+  color: var(--texto);
+  text-align: center;
+}
+
+.simulador-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "terminal" "zonas" "ramas" "editor" "reinicio";
+  gap: 1.5rem;
+}
+
+.simulador-cuerpo h2 {
+  margin: 0 0 0.5rem;
+}
+
+.simulador-terminal { grid-area: terminal; }
+.simulador-zonas { grid-area: zonas; }
+.simulador-ramas { grid-area: ramas; }
+.simulador-editor { grid-area: editor; }
+.simulador-reinicio { grid-area: reinicio; }
+
+/* La terminal es oscura en los dos temas, como la de Git Bash */
+.terminal {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #e8e8e8;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.terminal-salida {
+  height: 22rem;
+  overflow-y: auto;
+  padding: 0.75rem;
+}
+
+.terminal-salida:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: -3px;
+}
+
+.terminal-salida p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+.terminal-bloque {
+  margin-bottom: 0.6rem;
+}
+
+.terminal-orden { font-weight: bold; }
+.terminal-ruta { color: #7ee787; font-weight: normal; }
+.linea-error { color: #ffa198; }
+.linea-simulador { color: #f2cc60; }
+.linea-agregada { color: #7ee787; }
+.linea-quitada { color: #ffa198; }
+.linea-tramo { color: #79c0ff; }
+.linea-titulo { font-weight: bold; }
+
+.terminal-linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid #5a5a5a;
+}
+
+.terminal-linea label {
+  color: #7ee787;
+  overflow-wrap: anywhere;
+}
+
+.terminal-linea input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid #8c8c8c;
+  border-radius: 4px;
+  background-color: #111111;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.terminal-linea button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  background-color: #e8e8e8;
+  color: #1e1e1e;
+  cursor: pointer;
+}
+
+.comandos-simulador summary {
+  cursor: pointer;
+  color: var(--principal);
+  text-decoration: underline;
+}
+
+.comandos-simulador dt {
+  margin-top: 0.5rem;
+}
+
+.comandos-simulador dd {
+  margin: 0 0 0 1rem;
+}
+
+/* Las tres zonas */
+.zonas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+}
+
+.zona {
+  padding: 0.75rem;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+}
+
+.zona h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.zona .nota {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.zona ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zona li {
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--linea);
+  overflow-wrap: anywhere;
+}
+
+.zona .zona-vacia {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* El estado va en palabras. El borde solo ayuda a encontrarlo. */
+.estado-archivo {
+  display: block;
+  width: fit-content;
+  padding: 0 0.4rem;
+  border-left: 4px solid var(--linea);
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.estado-nuevo { border-left-color: var(--reto); }
+.estado-preparado { border-left-color: var(--principal); }
+
+/* El dibujo y la lista van lado a lado, con filas de la misma altura
+   (ALTO_FILA en simulador-git.js) */
+.dibujo-ramas {
+  display: flex;
+  max-height: 32rem;
+  overflow-y: auto;
+}
+
+.dibujo-ramas svg {
+  flex: none;
+}
+
+.dibujo-ramas path {
+  fill: none;
+  stroke: var(--borde);
+  stroke-width: 3;
+}
+
+.dibujo-ramas circle {
+  fill: var(--fondo);
+  stroke: var(--principal);
+  stroke-width: 3;
+}
+
+.dibujo-ramas .commit-actual {
+  fill: var(--principal);
+}
+
+.dibujo-ramas ol {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dibujo-ramas li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 52px;
+  line-height: 1.3;
+}
+
+.mensaje-commit,
+.detalle-commit {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.detalle-commit {
+  font-size: 0.85rem;
+}
+
+.rama {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--principal);
+  border-radius: 4px;
+  color: var(--principal);
+}
+
+.rama-actual {
+  background-color: var(--principal);
+  color: var(--sobre-principal);
+}
+
+/* Editor del simulador */
+.simulador-editor label {
+  display: block;
+  font-weight: bold;
+}
+
+.simulador-editor select,
+.simulador-editor input,
+.simulador-editor textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.simulador-editor textarea {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.campo-archivo {
+  margin-bottom: 0.75rem;
+}
+
+select:focus-visible,
+.ejemplo-terminal:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+
 /* ---------- Pantallas medianas: código y resultado lado a lado ---------- */
 
 @media (min-width: 50rem) {
@@ -1186,14 +1581,31 @@ h2:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Labs de Git: un comando no se parte en dos líneas */
+  .con-terminal .tarea code {
+    white-space: nowrap;
+  }
+
+  .con-terminal .ejemplo-terminal code {
+    white-space: pre;
+  }
+
   /* Sin editor, la página para depurar ocupa todo el ancho */
-  .lab-cuerpo.modo-pagina .pagina-errores {
+  .lab-cuerpo.modo-pagina .columna-pagina {
     grid-column: 1 / -1;
   }
 }
 
 
 /* ---------- Pantallas grandes: tareas, código y resultado en tres columnas ---------- */
+
+@media (min-width: 64rem) {
+  /* Simulador: la terminal y el editor a la izquierda, el esquema a la derecha */
+  .simulador-cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "terminal zonas" "editor ramas" "reinicio reinicio";
+  }
+}
 
 @media (min-width: 80rem) {
   .lab-cuerpo {
@@ -1249,8 +1661,17 @@ h2:focus-visible {
 
   /* Sin editor: las tareas a la izquierda y la página para depurar
      en el lugar del editor y del resultado. */
-  .lab-cuerpo.modo-pagina .pagina-errores {
+  .lab-cuerpo.modo-pagina .columna-pagina {
     grid-column: 2 / -1;
+  }
+
+  /* Labs de Git: las tareas son más anchas, para que quepan los comandos */
+  .lab-cuerpo.con-terminal {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .lab-cuerpo.con-terminal.sin-tareas {
+    grid-template-columns: auto 1fr;
   }
 
   /* Las tareas van a la izquierda: abierto la flecha apunta

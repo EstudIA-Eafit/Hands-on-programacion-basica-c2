@@ -1,0 +1,280 @@
+{
+  "id": "19-ramas-e-ignorar",
+  "titulo": "Ramas e ignorar archivos",
+  "objetivo": "Probar un cambio en una rama sin tocar la versión principal, integrarlo, y decirle a Git qué archivos no debe registrar.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "archivos": [
+    {
+      "nombre": "index.html",
+      "etiqueta": "HTML",
+      "principal": true
+    },
+    {
+      "nombre": "estilos.css",
+      "etiqueta": "CSS"
+    },
+    {
+      "nombre": "app.js",
+      "etiqueta": "JS"
+    },
+    {
+      "nombre": "config.local.json",
+      "etiqueta": "JSON"
+    },
+    {
+      "nombre": "notas-personales.txt",
+      "etiqueta": "Notas"
+    }
+  ],
+  "pagina": {
+    "titulo": "El repositorio de práctica",
+    "enlace": "Abrir la página",
+    "carpeta": "lista-de-lectura-lab-19",
+    "instrucciones": "<strong>Si terminaste el lab 18, sigue con tu misma carpeta:</strong> no descargues nada. Si no la tienes, descarga esta, que trae los archivos como quedan al final del lab 18, y sigue los pasos de abajo.",
+    "tituloPasos": "Solo si no tienes la carpeta del lab 18",
+    "pasos": [
+      "Descarga <code>lista-de-lectura-lab-19.zip</code> con el botón de arriba.",
+      "Extrae la carpeta. En Windows: clic derecho sobre el archivo y <strong>Extraer todo</strong>. En macOS y Linux: doble clic, o clic derecho y extraer.",
+      "En la terminal, entra en la carpeta con <code>cd</code> y comprueba con <code>ls</code> que ves los cinco archivos.",
+      "Escribe <code>git init</code>.",
+      "Escribe <code>git add index.html estilos.css app.js</code>.",
+      "Escribe <code>git commit -m \"Crea la página de la lista de lectura\"</code>. Tendrás un commit menos que en las pistas: no importa."
+    ]
+  },
+  "tareas": [
+    {
+      "id": "ver-ramas",
+      "texto": "Entra en la carpeta de tu repositorio y mira las ramas con <code>git branch</code>.",
+      "pista": "Una rama es una línea de trabajo. El asterisco marca en cuál estás. Si Git dice «not a git repository», no estás en la carpeta correcta: usa <code>pwd</code>, <code>ls</code> y <code>cd</code>.",
+      "terminal": [
+        "$ git branch",
+        "* main"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Si no hiciste el lab 18 ahí, pulsa «Reiniciar desde el lab 19»."
+      },
+      "reto": false
+    },
+    {
+      "id": "crear-rama",
+      "texto": "Crea la rama <code>mejora-boton</code> con <code>git branch</code> y cámbiate a ella con <code>git switch</code>.",
+      "pista": "Crear una rama no te cambia a ella: por eso son dos comandos. Comprueba con <code>git branch</code> dónde quedó el asterisco. En muchos tutoriales verás <code>git checkout mejora-boton</code>. Para cambiar de rama hace lo mismo. Aquí usamos <code>git switch</code>, que es más claro.",
+      "terminal": [
+        "$ git branch mejora-boton",
+        "$ git switch mejora-boton",
+        "Switched to branch 'mejora-boton'",
+        "$ git branch",
+        "  main",
+        "* mejora-boton"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "cambio-rama",
+      "texto": "En <code>estilos.css</code>, en la regla <code>button</code>, cambia <code>background-color: #555555;</code> por <code>background-color: #0b4f8a;</code>. Registra el cambio.",
+      "pista": "Guarda el archivo y recarga la página: el botón pasa de gris a azul. Antes de registrar, mira el cambio con <code>git diff</code>. En Windows puede salir un aviso que empieza con <code>warning:</code> y habla de LF y CRLF. Es normal: sigue adelante.",
+      "terminal": [
+        "$ git add estilos.css",
+        "$ git commit -m \"Cambia el color del botón\"",
+        "[mejora-boton d60c53a] Cambia el color del botón",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Cambia el archivo en el editor de la página."
+      },
+      "reto": false
+    },
+    {
+      "id": "volver-main",
+      "texto": "Vuelve a <code>main</code> con <code>git switch</code> y comprueba en el navegador que el cambio no está.",
+      "pista": "Recarga la página con F5: el botón vuelve a ser gris. No perdiste nada: el azul está guardado en la otra rama. Git cambió los archivos de tu carpeta por los de <code>main</code>. Si tu editor pregunta si quieres recargar el archivo, acepta.",
+      "terminal": [
+        "$ git switch main",
+        "Switched to branch 'main'"
+      ],
+      "simulador": {
+        "nivel": "parte",
+        "nota": "No abre la página. Escribe <code>cat estilos.css</code> y busca el color del botón: debe ser <code>#555555</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "merge",
+      "texto": "Integra la rama con <code>git merge mejora-boton</code>.",
+      "pista": "Hazlo estando en <code>main</code>: <code>git merge</code> trae los cambios de la rama que nombras a la rama donde estás. «Fast-forward» (avance rápido) quiere decir que <code>main</code> no tenía commits nuevos, así que solo se adelantó.",
+      "terminal": [
+        "$ git merge mejora-boton",
+        "Updating 7cf9f90..d60c53a",
+        "Fast-forward",
+        " estilos.css | 2 +-",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "probar",
+      "texto": "Abre la página en el navegador y comprueba que todo sigue funcionando después de integrar.",
+      "pista": "Recarga con F5. Revisa tres cosas: el botón es azul, aparecen los 3 libros y «Contar libros» muestra el mensaje. Mira también que Console no tenga errores (F12). Que Git integre sin problemas no garantiza que la página funcione: eso lo compruebas tú. El último commit se ve así:",
+      "terminal": [
+        "$ git log --oneline",
+        "d60c53a (HEAD -> main, mejora-boton) Cambia el color del botón",
+        "7cf9f90 Aclara el texto de introducción",
+        "e499f79 Crea la página de la lista de lectura"
+      ],
+      "simulador": {
+        "nivel": "parte",
+        "nota": "No abre la página. Comprueba con <code>cat estilos.css</code> que el color ahora es <code>#0b4f8a</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "gitignore",
+      "texto": "Crea un archivo <code>.gitignore</code> con <code>config.local.json</code> y <code>notas-personales.txt</code>, uno por línea. Comprueba con <code>git status</code> que ya no aparecen y registra el <code>.gitignore</code>.",
+      "pista": "Créalo con tu editor de código, en la misma carpeta que <code>index.html</code>. El nombre empieza con punto y no lleva nada después. Si usas el Bloc de notas, al guardar elige «Todos los archivos» en el tipo, para que no lo llame <code>.gitignore.txt</code>. En <code>git status</code> solo debe aparecer <code>.gitignore</code>. Este archivo sí se registra: es la lista de lo que el proyecto ignora.",
+      "terminal": [
+        "Contenido de .gitignore:",
+        "config.local.json",
+        "notas-personales.txt",
+        "",
+        "$ git status",
+        "On branch main",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\t.gitignore",
+        "",
+        "nothing added to commit but untracked files present (use \"git add\" to track)",
+        "$ git add .gitignore",
+        "$ git commit -m \"Ignora los archivos locales\"",
+        "[main 6225a3c] Ignora los archivos locales",
+        " 1 file changed, 2 insertions(+)",
+        " create mode 100644 .gitignore",
+        "$ git status",
+        "On branch main",
+        "nothing to commit, working tree clean"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Crea el archivo con «Archivo nuevo», en el editor."
+      },
+      "reto": false
+    },
+    {
+      "id": "limite",
+      "texto": "Observa el límite de <code>.gitignore</code>. Descarga <a href=\"labs/19-ramas-e-ignorar/extras/ejemplo-secreto.txt\" download>ejemplo-secreto.txt</a>, que es ficticio, y ponlo en la carpeta. Primero regístralo, después agrégalo a <code>.gitignore</code>, cambia su contenido y mira con <code>git status</code> que Git lo sigue vigilando.",
+      "pista": "1. Registra el archivo.<br>2. Agrega <code>ejemplo-secreto.txt</code> como tercera línea de <code>.gitignore</code>.<br>3. En el archivo, cambia la clave por <code>OTRA-CLAVE-DE-EJEMPLO</code> y guarda.<br>4. Mira <code>git status</code>: aparece como «modified», aunque está en la lista.<br>5. Descarta ese cambio con <code>git restore</code> y registra <code>.gitignore</code>.<br><br><code>.gitignore</code> solo sirve para archivos que Git todavía no conoce. No borra lo que ya registraste, y la historia lo conserva: cualquiera que tenga el repositorio puede verlo. Por eso, si una clave real se registró por error, no alcanza con ignorarla ni con borrarla: hay que cambiarla por una nueva.<br><br>Dato: existe <code>git rm --cached</code>, que hace que Git deje de vigilar un archivo. No lo practicamos aquí, y tampoco borra la historia.",
+      "terminal": [
+        "$ git add ejemplo-secreto.txt",
+        "$ git commit -m \"Agrega un archivo de ejemplo\"",
+        "[main c619c3f] Agrega un archivo de ejemplo",
+        " 1 file changed, 1 insertion(+)",
+        " create mode 100644 ejemplo-secreto.txt",
+        "",
+        "(agrega el nombre a .gitignore y cambia la clave)",
+        "",
+        "$ git status",
+        "On branch main",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   .gitignore",
+        "\tmodified:   ejemplo-secreto.txt",
+        "",
+        "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+        "$ git restore ejemplo-secreto.txt",
+        "$ git add .gitignore",
+        "$ git commit -m \"Ignora el archivo de ejemplo\"",
+        "[main bf4de1b] Ignora el archivo de ejemplo",
+        " 1 file changed, 1 insertion(+)"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "No descargues el archivo: créalo con «Archivo nuevo» y escribe <code>clave=CLAVE-DE-EJEMPLO-NO-REAL</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "grafico",
+      "texto": "Mira la historia con <code>git log --oneline --graph</code>.",
+      "pista": "Cada asterisco es un commit; el más nuevo está arriba. El dibujo es una línea recta porque la integración fue un avance rápido: <code>main</code> y <code>mejora-boton</code> nunca se separaron. Entre paréntesis ves dónde quedó cada rama. Si hiciste el reto del lab 18, tendrás dos commits más.",
+      "terminal": [
+        "$ git log --oneline --graph",
+        "* bf4de1b (HEAD -> main) Ignora el archivo de ejemplo",
+        "* c619c3f Agrega un archivo de ejemplo",
+        "* 6225a3c Ignora los archivos locales",
+        "* d60c53a (mejora-boton) Cambia el color del botón",
+        "* 7cf9f90 Aclara el texto de introducción",
+        "* e499f79 Crea la página de la lista de lectura"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "reto-bifurcacion",
+      "texto": "Crea una segunda rama, haz un cambio y regístralo. Vuelve a <code>main</code>, registra otro cambio en un archivo distinto e integra la rama. Explica el dibujo del log en la evidencia.",
+      "pista": "Ejemplo: en la rama, cambia el <code>&lt;h1&gt;</code> de <code>index.html</code> por «Mis próximas lecturas». En <code>main</code>, agrega <code>\"Mapa de lluvia\"</code> a la lista <code>libros</code> de <code>app.js</code>, con una coma antes. Como las dos ramas avanzaron, Git crea un commit que las une. Escríbele su mensaje con <code>-m</code>; sin él, Git abre un editor de texto. Ahora el dibujo se abre y se vuelve a juntar. Usa archivos distintos: si las dos ramas cambian la misma línea, Git pide elegir, y eso no lo vemos hoy. Al final, prueba la página.",
+      "terminal": [
+        "$ git branch titulo-nuevo",
+        "$ git switch titulo-nuevo",
+        "Switched to branch 'titulo-nuevo'",
+        "(cambia index.html)",
+        "$ git add index.html",
+        "$ git commit -m \"Cambia el título de la página\"",
+        "[titulo-nuevo ee9394c] Cambia el título de la página",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git switch main",
+        "Switched to branch 'main'",
+        "(cambia app.js)",
+        "$ git add app.js",
+        "$ git commit -m \"Agrega un libro a la lista\"",
+        "[main 2a72bf1] Agrega un libro a la lista",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git merge titulo-nuevo -m \"Integra el título nuevo\"",
+        "Merge made by the 'ort' strategy.",
+        " index.html | 2 +-",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git log --oneline --graph",
+        "*   b0fe932 (HEAD -> main) Integra el título nuevo",
+        "|\\",
+        "| * ee9394c (titulo-nuevo) Cambia el título de la página",
+        "* | 2a72bf1 Agrega un libro a la lista",
+        "|/",
+        "* bf4de1b Ignora el archivo de ejemplo",
+        "..."
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": true
+    }
+  ],
+  "simulador": {
+    "instrucciones": "Haz las mismas tareas en el simulador. Trae estos mismos archivos y tiene un editor para cambiarlos. Cada tarea dice si se puede hacer igual."
+  },
+  "evidencia": {
+    "instrucciones": "Copia lo que respondió la terminal y pégalo aquí.",
+    "campos": [
+      {
+        "id": "log",
+        "etiqueta": "Salida de <code>git log --oneline --graph</code>",
+        "ayuda": "Si hiciste el reto, pega la del final.",
+        "tipo": "codigo"
+      },
+      {
+        "id": "dibujo",
+        "etiqueta": "Reto: explico el dibujo del log",
+        "ayuda": "Dónde se separan las ramas, qué commit hay en cada una y dónde se juntan."
+      }
+    ]
+  }
+}

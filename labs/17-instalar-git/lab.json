@@ -1,0 +1,289 @@
+{
+  "id": "17-instalar-git",
+  "titulo": "Instalar y configurar Git",
+  "objetivo": "Instalar Git en tu computador, decirle quién eres y aprender a moverte entre carpetas con la terminal.",
+  "duracion": "60 minutos",
+  "nivel": "Básico",
+  "archivos": [],
+  "sistemas": {
+    "instrucciones": "Elige uno y sigue solo sus pasos. Si no sabes cuál es, mira la pista de la tarea 1.",
+    "opciones": [
+      {
+        "id": "windows",
+        "titulo": "Windows"
+      },
+      {
+        "id": "macos",
+        "titulo": "macOS"
+      },
+      {
+        "id": "linux",
+        "titulo": "Linux"
+      }
+    ]
+  },
+  "tareas": [
+    {
+      "id": "sistema",
+      "texto": "Identifica qué sistema operativo tiene tu computador y elígelo arriba, en las opciones.",
+      "pista": "<strong>Windows:</strong> hay una barra abajo con el botón Inicio, que es una ventana de cuatro cuadros. <strong>macOS:</strong> hay una manzana en la esquina de arriba a la izquierda. <strong>Linux:</strong> abre Configuración y busca «Acerca de»: ahí dice el nombre, por ejemplo Ubuntu, Debian o Fedora.",
+      "simulador": {
+        "nivel": "no",
+        "nota": "Esta tarea es sobre tu computador."
+      },
+      "reto": false
+    },
+    {
+      "id": "comprobar",
+      "texto": "Comprueba si Git ya está instalado.",
+      "pista": "",
+      "sistemas": {
+        "windows": {
+          "texto": "Comprueba si Git ya está instalado: abre Git Bash y escribe <code>git --version</code>. Si responde con una versión, pasa a la tarea 5.",
+          "pista": "Pulsa Inicio y escribe «Git Bash». Si no aparece, Git no está instalado: sigue con la tarea 3. Si aparece, ábrelo, escribe el comando y pulsa Enter. En lugar de las x verás números. Si la versión es menor que 2.28, instala la actual: los próximos laboratorios la necesitan.",
+          "terminal": [
+            "$ git --version",
+            "git version 2.xx.x"
+          ]
+        },
+        "macos": {
+          "texto": "Comprueba si Git ya está instalado: abre Terminal y escribe <code>git --version</code>. Si responde con una versión, pasa a la tarea 5.",
+          "pista": "Pulsa Cmd + Espacio, escribe «Terminal» y pulsa Enter. Escribe el comando y pulsa Enter. En lugar de las x verás números. Si en vez de una versión se abre una ventana que ofrece instalar herramientas, sigue con la tarea 3. Si la versión es menor que 2.28, usa el simulador y avisa.",
+          "terminal": [
+            "$ git --version",
+            "git version 2.xx.x"
+          ]
+        },
+        "linux": {
+          "texto": "Comprueba si Git ya está instalado: abre Terminal y escribe <code>git --version</code>. Si responde con una versión, pasa a la tarea 5.",
+          "pista": "Busca «Terminal» en el menú de aplicaciones. Escribe el comando y pulsa Enter. En lugar de las x verás números. Si responde que no encuentra el comando <code>git</code>, sigue con la tarea 3. Si la versión es menor que 2.28, usa el simulador y avisa.",
+          "terminal": [
+            "$ git --version",
+            "git version 2.xx.x"
+          ]
+        }
+      },
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Escribe <code>git --version</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "instalar",
+      "texto": "Instala Git. La instalación puede pedir permisos de administrador. Si el computador es prestado o del trabajo, pide permiso antes de instalar.",
+      "pista": "",
+      "sistemas": {
+        "windows": {
+          "texto": "Instala Git para Windows desde la página oficial, <a href=\"https://git-scm.com/install/windows\" target=\"_blank\" rel=\"noopener\">git-scm.com/install/windows<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>. La instalación puede pedir permisos de administrador. Si el computador es prestado o del trabajo, pide permiso antes de instalar.",
+          "pista": "Pulsa el enlace de descarga que está al comienzo de la página y abre el archivo descargado. El instalador está en inglés y tiene muchas pantallas. Solo importan dos:<br><br>1. «Choosing the default editor used by Git»: abre la lista y elige «Use Notepad as Git's default editor» (el Bloc de notas) o «Use the Nano editor by default». Así evitas Vim, que es difícil al empezar.<br><br>2. «Adjusting the name of the initial branch in new repositories»: elige «Override the default branch name for new repositories» y escribe <code>main</code> en el cuadro, si no está ya.<br><br>En todas las demás, deja lo que viene marcado y pulsa «Next». Al final pulsa «Install» y después «Finish»."
+        },
+        "macos": {
+          "texto": "Instala Git: escribe <code>git --version</code> en Terminal y, si el sistema ofrece instalar las herramientas de desarrollo, acepta. La instalación puede pedir permisos de administrador. Si el computador es prestado o del trabajo, pide permiso antes de instalar.",
+          "pista": "Se abre una ventana del sistema que ofrece instalar las herramientas de línea de comandos para desarrolladores. Pulsa «Instalar» y acepta la licencia. Puede tardar varios minutos. Si la ventana no aparece, escribe <code>xcode-select --install</code>. Las opciones oficiales están en <a href=\"https://git-scm.com/install/mac\" target=\"_blank\" rel=\"noopener\">git-scm.com/install/mac<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>.",
+          "terminal": [
+            "$ git --version",
+            "(se abre la ventana para instalar las herramientas)"
+          ]
+        },
+        "linux": {
+          "texto": "Instala Git con el comando de tu distribución. La instalación puede pedir permisos de administrador. Si el computador es prestado o del trabajo, pide permiso antes de instalar.",
+          "pista": "En Ubuntu o Debian usa <code>apt</code>; en Fedora, <code>dnf</code>. Puede pedir la contraseña de tu equipo: al escribirla no se ve nada en la pantalla, ni siquiera puntos. Es normal: escríbela y pulsa Enter. Si pregunta si quieres continuar, responde que sí. Para otras distribuciones, mira <a href=\"https://git-scm.com/install/linux\" target=\"_blank\" rel=\"noopener\">git-scm.com/install/linux<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>.",
+          "terminal": [
+            "Ubuntu o Debian:",
+            "$ sudo apt install git",
+            "",
+            "Fedora:",
+            "$ sudo dnf install git"
+          ]
+        }
+      },
+      "simulador": {
+        "nivel": "no",
+        "nota": "El simulador no necesita instalación."
+      },
+      "reto": false
+    },
+    {
+      "id": "reabrir",
+      "texto": "Cierra la terminal, ábrela otra vez y comprueba <code>git --version</code>.",
+      "pista": "Una terminal abierta antes de instalar puede no encontrar el programa nuevo. Por eso se cierra y se abre otra vez. En Windows abre Git Bash, no el Símbolo del sistema. En lugar de las x verás números.",
+      "terminal": [
+        "$ git --version",
+        "git version 2.xx.x"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "identidad",
+      "texto": "Configura tu nombre y tu correo con <code>git config --global</code>. Quedan escritos en cada commit: usa un correo que estés dispuesto a mostrar.",
+      "pista": "Cambia los datos del ejemplo por los tuyos y deja las comillas. Git no responde nada: eso quiere decir que funcionó. Un commit es una versión guardada del proyecto, y cualquiera que reciba el proyecto puede ver el nombre y el correo de cada uno.",
+      "terminal": [
+        "$ git config --global user.name \"Tu Nombre\"",
+        "$ git config --global user.email \"tu-correo@ejemplo.com\""
+      ],
+      "simulador": {
+        "nivel": "parte",
+        "nota": "Solo puedes leer un nombre y un correo inventados, con <code>git config user.name</code> y <code>git config user.email</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "rama-inicial",
+      "texto": "Configura <code>main</code> como nombre de la rama inicial.",
+      "pista": "Git no responde nada: eso quiere decir que funcionó. Una rama es una línea de trabajo; la vas a usar en el lab 19.",
+      "terminal": [
+        "$ git config --global init.defaultBranch main"
+      ],
+      "sistemas": {
+        "windows": {
+          "texto": "Si en el instalador no elegiste «Override» con <code>main</code>, o no lo recuerdas, configura ahora <code>main</code> como nombre de la rama inicial.",
+          "pista": "Puedes escribirlo aunque ya lo hayas elegido en el instalador: no daña nada. Git no responde nada. Una rama es una línea de trabajo; la vas a usar en el lab 19."
+        }
+      },
+      "simulador": {
+        "nivel": "no",
+        "nota": "Ahí la rama inicial siempre es <code>main</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "revisar-config",
+      "texto": "Comprueba la configuración con <code>git config --list</code>.",
+      "pista": "Busca estas tres líneas. Es normal que haya otras. Si la lista es larga y la terminal se queda esperando con <code>:</code> o <code>(END)</code>, pulsa la tecla <code>q</code> para salir. Si algo quedó mal escrito, repite el comando de la tarea 5 o 6: el valor nuevo reemplaza al anterior.",
+      "terminal": [
+        "$ git config --list",
+        "...",
+        "user.name=Tu Nombre",
+        "user.email=tu-correo@ejemplo.com",
+        "init.defaultbranch=main"
+      ],
+      "simulador": {
+        "nivel": "parte",
+        "nota": "Usa <code>git config user.name</code> y <code>git config user.email</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "moverse",
+      "texto": "Muévete en la terminal hasta la carpeta de Descargas y vuelve a salir: usa <code>pwd</code>, <code>ls</code>, <code>cd</code> y <code>cd ..</code>.",
+      "pista": "",
+      "sistemas": {
+        "windows": {
+          "pista": "<code>pwd</code> dice dónde estás. <code>ls</code> muestra qué hay ahí. <code>cd</code> entra en una carpeta y <code>cd ..</code> sale de ella. Aunque el Explorador la muestre como «Descargas», en Git Bash la carpeta se llama <code>Downloads</code>. Truco: escribe <code>cd Dow</code> y pulsa Tab; la terminal completa el nombre. Si un nombre tiene espacios, va entre comillas.",
+          "terminal": [
+            "$ pwd",
+            "/c/Users/tu-usuario",
+            "$ ls",
+            "Desktop/  Documents/  Downloads/  ...",
+            "$ cd Downloads",
+            "$ pwd",
+            "/c/Users/tu-usuario/Downloads",
+            "$ cd ..",
+            "$ pwd",
+            "/c/Users/tu-usuario"
+          ]
+        },
+        "macos": {
+          "pista": "<code>pwd</code> dice dónde estás. <code>ls</code> muestra qué hay ahí. <code>cd</code> entra en una carpeta y <code>cd ..</code> sale de ella. Aunque el Finder la muestre como «Descargas», en Terminal la carpeta se llama <code>Downloads</code>. Si macOS pregunta si Terminal puede abrir esa carpeta, acepta. Truco: escribe <code>cd Dow</code> y pulsa Tab; la terminal completa el nombre. Si un nombre tiene espacios, va entre comillas.",
+          "terminal": [
+            "$ pwd",
+            "/Users/tu-usuario",
+            "$ ls",
+            "Desktop  Documents  Downloads  ...",
+            "$ cd Downloads",
+            "$ pwd",
+            "/Users/tu-usuario/Downloads",
+            "$ cd ..",
+            "$ pwd",
+            "/Users/tu-usuario"
+          ]
+        },
+        "linux": {
+          "pista": "<code>pwd</code> dice dónde estás. <code>ls</code> muestra qué hay ahí. <code>cd</code> entra en una carpeta y <code>cd ..</code> sale de ella. Según el idioma de tu sistema, la carpeta se llama <code>Descargas</code> o <code>Downloads</code>: usa el nombre que muestre <code>ls</code>. Truco: escribe el comienzo del nombre y pulsa Tab; la terminal lo completa. Si un nombre tiene espacios, va entre comillas.",
+          "terminal": [
+            "$ pwd",
+            "/home/tu-usuario",
+            "$ ls",
+            "Descargas  Documentos  Escritorio  ...",
+            "$ cd Descargas",
+            "$ pwd",
+            "/home/tu-usuario/Descargas",
+            "$ cd ..",
+            "$ pwd",
+            "/home/tu-usuario"
+          ]
+        }
+      },
+      "simulador": {
+        "nivel": "igual",
+        "nota": "La carpeta se llama <code>Downloads</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "reto-mkdir",
+      "texto": "Crea una carpeta de práctica con <code>mkdir</code> y entra en ella.",
+      "pista": "<code>mkdir</code> crea una carpeta en el lugar donde estás. No responde nada. Comprueba con <code>pwd</code> que entraste.",
+      "terminal": [
+        "$ mkdir practica-git",
+        "$ cd practica-git",
+        "$ pwd",
+        "(la ruta termina en /practica-git)"
+      ],
+      "simulador": {
+        "nivel": "no",
+        "nota": "El simulador no tiene <code>mkdir</code>."
+      },
+      "reto": true
+    }
+  ],
+  "simulador": {
+    "instrucciones": "Usa el simulador: funciona en el navegador y alcanza para practicar los labs 18 y 19. Cada tarea dice si se puede hacer ahí."
+  },
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: continúa con el simulador y avisa en el parqueadero de Mural.",
+    "problemas": [
+      {
+        "titulo": "La terminal no reconoce el comando <code>git</code>",
+        "texto": "Cierra todas las ventanas de la terminal y abre una nueva. En Windows abre Git Bash. Revisa que escribiste <code>git</code> en minúsculas. Si sigue igual, Git no quedó instalado: repite la tarea 3."
+      },
+      {
+        "titulo": "No tengo permisos para instalar",
+        "texto": "No intentes saltarte el permiso. Pídelo a la persona que administra el computador. Mientras tanto, usa el simulador."
+      },
+      {
+        "titulo": "Se abrió una pantalla extraña al hacer commit",
+        "texto": "Es un editor de texto: Git lo abre cuando el commit no lleva mensaje. Para salir de Vim, pulsa Esc, escribe <code>:q!</code> y pulsa Enter. Para salir de nano, pulsa Ctrl + X. Si se abrió el Bloc de notas, ciérralo. Después escribe el commit con su mensaje: <code>git commit -m \"Tu mensaje\"</code>."
+      },
+      {
+        "titulo": "No puedo pegar texto en la terminal",
+        "texto": "En Git Bash, haz clic derecho y elige «Paste», o pulsa Mayús + Insert. En Terminal de macOS usa Cmd + V. En Linux, Ctrl + Mayús + V. Copia los comandos sin el signo <code>$</code>."
+      },
+      {
+        "titulo": "La terminal no me deja escribir",
+        "texto": "Si abajo aparece <code>:</code> o <code>(END)</code>, pulsa <code>q</code>. Si aparece <code>&gt;</code>, faltó cerrar unas comillas: pulsa Ctrl + C y escribe el comando otra vez."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "Copia lo que respondió la terminal y pégalo aquí. No pegues tu correo.",
+    "campos": [
+      {
+        "id": "version",
+        "etiqueta": "Salida de <code>git --version</code>",
+        "ayuda": "Si usaste el simulador, pega lo que respondió.",
+        "tipo": "codigo"
+      },
+      {
+        "id": "nombre",
+        "etiqueta": "Salida de <code>git config user.name</code>",
+        "ayuda": "Es el nombre que saldrá en tus commits.",
+        "tipo": "codigo"
+      }
+    ]
+  }
+}

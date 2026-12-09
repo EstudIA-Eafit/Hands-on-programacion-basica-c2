@@ -79,6 +79,16 @@
       <!-- El editor, la vista previa y las descargas -->
       <div id="area-trabajo">
 
+        <!-- Solo en laboratorios con "sistemas" en lab.json (lab 17).
+             La elección cambia el texto de las tareas que son distintas. -->
+        <form class="sistemas" id="seccion-sistemas" hidden>
+          <fieldset>
+            <legend>¿Qué sistema operativo tiene tu computador?</legend>
+            <p id="instrucciones-sistemas"></p>
+            <div class="opciones-sistema" id="opciones-sistema"></div>
+          </fieldset>
+        </form>
+
         <div class="lab-cuerpo">
 
           <!-- El botón con la flecha cierra este panel para dar más espacio
@@ -97,6 +107,7 @@
               </button>
             </div>
             <p class="avance" id="avance" aria-live="polite"></p>
+            <p class="sistema-actual" id="sistema-actual" aria-live="polite" hidden></p>
             <div id="contenido-tareas">
               <!-- laboratorio.js crea aquí una tarea por cada elemento de "tareas" en lab.json -->
               <ol class="lista-tareas" id="lista-tareas"></ol>
@@ -104,34 +115,56 @@
             </div>
           </section>
 
-          <!-- Solo en laboratorios con "pagina" en lab.json (labs 11 a 15).
-               En vez del editor, la página se abre como un sitio de verdad
-               y la carpeta se descarga para corregirla en otro editor. -->
-          <section class="pagina-errores" id="seccion-pagina" aria-labelledby="titulo-pagina" hidden>
-            <h2 id="titulo-pagina">La página para depurar</h2>
-            <p id="instrucciones-pagina"></p>
-            <div class="acciones">
-              <a class="boton-enlace" id="enlace-pagina" href="#" target="_blank">Abrir la página con errores<span class="texto-oculto"> (se abre en una pestaña nueva)</span></a>
-              <button type="button" id="boton-zip" class="boton-secundario">Descargar la carpeta (.zip)</button>
-            </div>
-            <p class="nota" id="estado-zip" aria-live="polite"></p>
-            <h3>Para corregirla en tu computador</h3>
-            <ol class="pasos">
-              <li>Descarga la carpeta con el botón de arriba.</li>
-              <li>Busca el archivo <code id="nombre-zip"></code> en tus descargas.
-                Haz clic derecho sobre él y elige <strong>Extraer todo</strong>
-                (en macOS, basta con hacer doble clic).</li>
-              <li>Entra en la carpeta extraída y abre <code>index.html</code> con doble clic.
-                Se abre en el navegador. Usa Chrome.</li>
-              <li>Abre los mismos archivos en tu editor de código, corrige, guarda
-                con Ctrl + S y recarga el navegador con F5.</li>
-            </ol>
-            <p class="nota">
-              Ojo: si abres <code>index.html</code> sin extraer la carpeta, el
-              navegador no encuentra los otros archivos y verás errores que no
-              son los de la práctica.
-            </p>
-          </section>
+          <!-- Solo en laboratorios sin editor: ocupa su lugar y el del resultado -->
+          <div class="columna-pagina" id="columna-pagina" hidden>
+
+            <!-- Solo en laboratorios con "pagina" en lab.json (labs 11 a 15, 18 y 19).
+                 En vez del editor, la página se abre como un sitio de verdad
+                 y la carpeta se descarga para corregirla en otro editor. -->
+            <section class="pagina-errores" id="seccion-pagina" aria-labelledby="titulo-pagina" hidden>
+              <h2 id="titulo-pagina">La página para depurar</h2>
+              <p id="instrucciones-pagina"></p>
+              <div class="acciones">
+                <a class="boton-enlace" id="enlace-pagina" href="#" target="_blank">Abrir la página con errores<span class="texto-oculto"> (se abre en una pestaña nueva)</span></a>
+                <button type="button" id="boton-zip" class="boton-secundario">Descargar la carpeta (.zip)</button>
+              </div>
+              <p class="nota" id="estado-zip" aria-live="polite"></p>
+              <h3 id="titulo-pasos">Para corregirla en tu computador</h3>
+              <!-- Los labs 18 y 19 cambian estos pasos con "pasos" en lab.json -->
+              <ol class="pasos" id="pasos-pagina">
+                <li>Descarga la carpeta con el botón de arriba.</li>
+                <li>Busca el archivo <code id="nombre-zip"></code> en tus descargas.
+                  Haz clic derecho sobre él y elige <strong>Extraer todo</strong>
+                  (en macOS, basta con hacer doble clic).</li>
+                <li>Entra en la carpeta extraída y abre <code>index.html</code> con doble clic.
+                  Se abre en el navegador. Usa Chrome.</li>
+                <li>Abre los mismos archivos en tu editor de código, corrige, guarda
+                  con Ctrl + S y recarga el navegador con F5.</li>
+              </ol>
+              <p class="nota">
+                Ojo: si abres <code>index.html</code> sin extraer la carpeta, el
+                navegador no encuentra los otros archivos y verás errores que no
+                son los de la práctica.
+              </p>
+            </section>
+
+            <!-- Solo en laboratorios con "simulador" en lab.json (labs 17 a 19) -->
+            <section class="pagina-errores" id="seccion-simulador" aria-labelledby="titulo-simulador" hidden>
+              <h2 id="titulo-simulador">¿No puedes instalar Git?</h2>
+              <p id="instrucciones-simulador"></p>
+              <div class="acciones">
+                <a class="boton-enlace" id="enlace-simulador" href="git/simulador.html">Abrir el simulador de Git</a>
+              </div>
+            </section>
+
+            <!-- Solo en laboratorios con "ayuda" en lab.json (lab 17) -->
+            <section class="pagina-errores" id="seccion-ayuda" aria-labelledby="titulo-ayuda" hidden>
+              <h2 id="titulo-ayuda">Si algo falla</h2>
+              <p id="instrucciones-ayuda"></p>
+              <div class="problemas" id="lista-problemas"></div>
+            </section>
+
+          </div>
 
           <section class="editor" aria-labelledby="titulo-editor">
             <h2 id="titulo-editor">Tu código</h2>
@@ -256,6 +289,20 @@
           </div>
           <p class="nota" id="estado-registro" aria-live="polite">
             El registro se guarda en este navegador. Descárgalo para entregarlo o guardarlo.
+          </p>
+        </section>
+
+        <!-- Solo en laboratorios con "evidencia" en lab.json (labs 17 a 19).
+             laboratorio.js crea un cuadro por cada dato que se pide. -->
+        <section class="bitacora" id="seccion-evidencia" aria-labelledby="titulo-evidencia" hidden>
+          <h2 id="titulo-evidencia">Evidencia</h2>
+          <p id="instrucciones-evidencia"></p>
+          <div class="entrada-bitacora" id="campos-evidencia"></div>
+          <div class="acciones">
+            <button type="button" id="boton-evidencia">Descargar mi trabajo</button>
+          </div>
+          <p class="nota" id="estado-evidencia" aria-live="polite">
+            La evidencia se guarda en este navegador. Descarga tu trabajo para entregarlo o guardarlo.
           </p>
         </section>
 
