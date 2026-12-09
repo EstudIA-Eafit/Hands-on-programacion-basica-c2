@@ -16,6 +16,7 @@ let laboratorio = null;   // el contenido de lab.json
 let carpeta = "";         // por ejemplo "labs/01-html-basico/"
 let carpetaInicio = "";   // carpeta de los archivos de inicio
 let proyecto = null;      // el proyecto elegido, si el lab tiene varios
+let sistema = "";         // "windows", "macos" o "linux", en el lab 17
 let codigoInicial = {};   // nombre de archivo -> código de inicio
 let editores = {};        // nombre de archivo -> su cuadro de texto
 let espera = null;        // temporizador para no actualizar en cada tecla
@@ -127,6 +128,13 @@ function mostrarDatos() {
   document.getElementById("objetivo-lab").textContent = laboratorio.objetivo;
   document.getElementById("duracion-lab").textContent = laboratorio.duracion;
   document.getElementById("nivel-lab").textContent = laboratorio.nivel;
+
+  // Un aviso corto al inicio, solo si lab.json lo trae.
+  if (laboratorio.recuadro) {
+    const recuadro = document.getElementById("recuadro-lab");
+    recuadro.textContent = laboratorio.recuadro;
+    recuadro.hidden = false;
+  }
 }
 
 
@@ -218,7 +226,27 @@ function crearTarea(tarea, numero, hechas) {
     texto.innerHTML = tarea.pista;
     pista.appendChild(resumen);
     pista.appendChild(texto);
+    // Labs 17 a 19: los comandos y lo que responde la terminal, línea por línea.
+    // Se escriben con textContent: un <archivo> se ve tal cual.
+    if (tarea.terminal) {
+      const bloque = document.createElement("pre");
+      bloque.className = "ejemplo-terminal";
+      bloque.tabIndex = 0;
+      const codigo = document.createElement("code");
+      codigo.textContent = tarea.terminal.join("\n");
+      bloque.appendChild(codigo);
+      pista.appendChild(bloque);
+    }
     elemento.appendChild(pista);
+  }
+
+  // Labs 17 a 19: si la tarea se puede hacer igual en el simulador de Git.
+  if (tarea.simulador) {
+    const nota = document.createElement("p");
+    nota.className = "nota nota-simulador";
+    nota.innerHTML = "<strong>En el simulador: " + NIVELES_SIMULADOR[tarea.simulador.nivel] + ".</strong> " +
+      (tarea.simulador.nota || "");
+    elemento.appendChild(nota);
   }
 
   // Lab 15: para quien no tiene acceso a una IA, una propuesta ya escrita.
@@ -249,15 +277,170 @@ function crearTarea(tarea, numero, hechas) {
 
 function mostrarTareas() {
   const lista = document.getElementById("lista-tareas");
+  lista.innerHTML = "";
   const hechas = leerTareasHechas();
   let numero = 1;
   for (const tarea of laboratorio.tareas) {
-    lista.appendChild(crearTarea(tarea, numero, hechas));
+    lista.appendChild(crearTarea(tareaParaSistema(tarea), numero, hechas));
     if (!tarea.reto) {
       numero = numero + 1;
     }
   }
   actualizarAvance();
+}
+
+
+// ---------- Sistema operativo ----------
+// Solo para laboratorios con "sistemas" en lab.json (lab 17). Las tareas
+// son las mismas para todos, pero algunas cambian su texto, su pista o su
+// ejemplo: lo que está en tarea.sistemas.<sistema> reemplaza a lo general.
+
+const NIVELES_SIMULADOR = { igual: "igual", parte: "en parte", no: "no se puede" };
+
+function tareaParaSistema(tarea) {
+  if (!tarea.sistemas || !tarea.sistemas[sistema]) {
+    return tarea;
+  }
+  return Object.assign({}, tarea, tarea.sistemas[sistema]);
+}
+
+function elegirSistema(id) {
+  sistema = id;
+  guardar("sistema", id);
+  const opcion = laboratorio.sistemas.opciones.find(function (una) { return una.id === id; });
+  document.getElementById("sistema-actual").textContent = "Pasos para " + opcion.titulo + ".";
+  mostrarTareas();
+}
+
+// Muestra las opciones con la última elección. La primera vez, la primera.
+function mostrarSistemas() {
+  if (!laboratorio.sistemas) {
+    return;
+  }
+  const opciones = laboratorio.sistemas.opciones;
+  const guardado = leerGuardado("sistema");
+  const elegida = opciones.find(function (una) { return una.id === guardado; }) || opciones[0];
+  document.getElementById("instrucciones-sistemas").innerHTML = laboratorio.sistemas.instrucciones || "";
+  for (const opcion of opciones) {
+    const etiqueta = document.createElement("label");
+    const boton = document.createElement("input");
+    boton.type = "radio";
+    boton.name = "sistema";
+    boton.value = opcion.id;
+    boton.checked = opcion === elegida;
+    boton.addEventListener("change", function () {
+      elegirSistema(opcion.id);
+    });
+    etiqueta.appendChild(boton);
+    etiqueta.appendChild(document.createTextNode(opcion.titulo));
+    document.getElementById("opciones-sistema").appendChild(etiqueta);
+  }
+  document.getElementById("seccion-sistemas").hidden = false;
+  document.getElementById("sistema-actual").hidden = false;
+  elegirSistema(elegida.id);
+}
+
+
+// ---------- Simulador de Git y ayuda ----------
+// Solo para laboratorios con "simulador" o "ayuda" en lab.json (labs 17 a 19).
+
+function mostrarSimulador() {
+  if (!laboratorio.simulador) {
+    return;
+  }
+  document.getElementById("instrucciones-simulador").innerHTML = laboratorio.simulador.instrucciones || "";
+  // El simulador usa ?lab= para saber a qué laboratorio volver.
+  document.getElementById("enlace-simulador").href = "git/simulador.html?lab=" + encodeURIComponent(laboratorio.id);
+  document.getElementById("seccion-simulador").hidden = false;
+  document.querySelector(".lab-cuerpo").classList.add("con-terminal");
+}
+
+function mostrarAyuda() {
+  if (!laboratorio.ayuda) {
+    return;
+  }
+  document.getElementById("instrucciones-ayuda").innerHTML = laboratorio.ayuda.instrucciones || "";
+  for (const problema of laboratorio.ayuda.problemas) {
+    const bloque = document.createElement("details");
+    const resumen = document.createElement("summary");
+    resumen.innerHTML = problema.titulo;
+    const texto = document.createElement("p");
+    texto.innerHTML = problema.texto;
+    bloque.appendChild(resumen);
+    bloque.appendChild(texto);
+    document.getElementById("lista-problemas").appendChild(bloque);
+  }
+  document.getElementById("seccion-ayuda").hidden = false;
+}
+
+
+// ---------- Evidencia ----------
+// Solo para laboratorios con "evidencia" en lab.json (labs 17 a 19). Son
+// cuadros para pegar lo que respondió la terminal. Estos laboratorios no
+// tienen editor: «Descargar mi trabajo» baja un solo archivo con las
+// tareas marcadas y la evidencia.
+// Lo guardado tiene esta forma: { "<id del campo>": "texto" }
+
+function leerEvidencia() {
+  return leerJSONDe(laboratorio.id, "evidencia") || {};
+}
+
+function guardarEvidencia() {
+  const evidencia = {};
+  for (const cuadro of document.querySelectorAll("#campos-evidencia [data-campo]")) {
+    evidencia[cuadro.dataset.campo] = cuadro.value;
+  }
+  document.getElementById("estado-evidencia").textContent = guardar("evidencia", JSON.stringify(evidencia))
+    ? "Evidencia guardada en este navegador."
+    : "No se pudo guardar la evidencia en este navegador. Descarga tu trabajo para no perderla.";
+}
+
+function mostrarEvidencia() {
+  if (!laboratorio.evidencia) {
+    return;
+  }
+  document.getElementById("instrucciones-evidencia").innerHTML = laboratorio.evidencia.instrucciones || "";
+  const guardada = leerEvidencia();
+  for (const campo of laboratorio.evidencia.campos) {
+    const bloque = crearCampoTexto("evidencia-" + campo.id, campo.etiqueta, campo.ayuda || "",
+      guardada[campo.id], guardarEvidencia, campo.tipo);
+    bloque.querySelector("input, textarea").dataset.campo = campo.id;
+    document.getElementById("campos-evidencia").appendChild(bloque);
+  }
+  document.getElementById("seccion-evidencia").hidden = false;
+}
+
+// Quita las etiquetas de un texto de lab.json: deja solo lo que se lee.
+function soloTexto(html) {
+  const plantilla = document.createElement("template");
+  plantilla.innerHTML = html;
+  return plantilla.content.textContent;
+}
+
+function armarArchivoEvidencia() {
+  const hechas = leerTareasHechas();
+  const guardada = leerEvidencia();
+  let cuerpo = "  <h2>Tareas</h2>\n  <ul>\n";
+  for (const original of laboratorio.tareas) {
+    const tarea = tareaParaSistema(original);
+    cuerpo += "    <li><strong>" + (hechas[tarea.id] ? "Hecha" : "Pendiente") + (tarea.reto ? " (reto)" : "") + ".</strong> " +
+      escaparHTML(soloTexto(tarea.texto)) + "</li>\n";
+  }
+  cuerpo += "  </ul>\n  <h2>Evidencia</h2>\n";
+  for (const campo of laboratorio.evidencia.campos) {
+    const texto = guardada[campo.id];
+    cuerpo += "  <h3>" + campo.etiqueta + "</h3>\n" +
+      (texto ? "  <pre>" + escaparHTML(texto) + "</pre>\n" : "  <p><em>(sin escribir)</em></p>\n");
+  }
+  return armarPaginaDescarga("Mi trabajo",
+    "    pre { padding: 12px; border: 1px solid #767676; white-space: pre-wrap; overflow-wrap: anywhere; }\n" +
+    "    li { margin-bottom: 6px; }\n", cuerpo);
+}
+
+function descargarEvidencia() {
+  bajarArchivo(armarArchivoEvidencia(), "text/html;charset=utf-8", nombreDescarga());
+  document.getElementById("estado-evidencia").textContent =
+    "Se descargó " + nombreDescarga() + ". Ábrelo con doble clic para verlo o imprimirlo.";
 }
 
 
@@ -1749,7 +1932,7 @@ function mostrarDescargas() {
 
 
 // ---------- Página para depurar ----------
-// Solo para laboratorios con "pagina" en lab.json (labs 11 a 15).
+// Solo para laboratorios con "pagina" en lab.json (labs 11 a 15, 18 y 19).
 // Esos laboratorios no usan el editor: la página con errores se abre
 // como un sitio de verdad (inicio/index.html, sin cambios) y la carpeta
 // se descarga como .zip para corregirla en el computador.
@@ -1760,9 +1943,18 @@ function tienePagina() {
   return Boolean(laboratorio.pagina);
 }
 
+// El lab 17 no tiene archivos: tampoco hay nada que mostrar en el editor.
+function sinEditor() {
+  return tienePagina() || laboratorio.archivos.length === 0;
+}
+
 // Nombre del .zip y de la carpeta que tiene adentro.
 // Por ejemplo "11-errores-de-sintaxis" o "13-depurar-el-proyecto-eventos".
+// Los labs 18 y 19 le ponen otro nombre con "carpeta" en "pagina".
 function nombreZip() {
+  if (laboratorio.pagina.carpeta) {
+    return laboratorio.pagina.carpeta;
+  }
   return laboratorio.id + (proyecto ? "-" + proyecto.id : "");
 }
 
@@ -1774,7 +1966,8 @@ function activarModoPagina() {
   document.querySelector(".lab-cuerpo > .vista").hidden = true;
   document.getElementById("seccion-descargas").hidden = true;
   document.getElementById("nota-editor").hidden = true;
-  document.getElementById("seccion-pagina").hidden = false;
+  document.getElementById("seccion-pagina").hidden = !tienePagina();
+  document.getElementById("columna-pagina").hidden = false;
 }
 
 // Pone el enlace y el nombre del .zip del proyecto elegido.
@@ -1784,7 +1977,17 @@ function mostrarPagina() {
   document.getElementById("enlace-pagina").firstChild.nodeValue = laboratorio.pagina.enlace || "Abrir la página con errores";
   document.getElementById("instrucciones-pagina").innerHTML = laboratorio.pagina.instrucciones || "";
   document.getElementById("enlace-pagina").href = carpetaInicio + archivoPrincipal().nombre;
-  document.getElementById("nombre-zip").textContent = nombreZip() + ".zip";
+  if (laboratorio.pagina.pasos) {
+    document.getElementById("titulo-pasos").textContent = laboratorio.pagina.tituloPasos || "Para trabajar en tu computador";
+    document.getElementById("pasos-pagina").innerHTML = "";
+    for (const paso of laboratorio.pagina.pasos) {
+      const elemento = document.createElement("li");
+      elemento.innerHTML = paso;
+      document.getElementById("pasos-pagina").appendChild(elemento);
+    }
+  } else {
+    document.getElementById("nombre-zip").textContent = nombreZip() + ".zip";
+  }
   document.getElementById("estado-zip").textContent = "";
 }
 
@@ -2026,9 +2229,11 @@ async function cargarArchivos(ruta) {
 
 // Arma el editor, las descargas y la vista previa.
 function prepararTrabajo() {
-  // Sin editor: solo el enlace a la página y el .zip.
-  if (tienePagina()) {
-    mostrarPagina();
+  // Sin editor: solo el enlace a la página y el .zip, si los hay.
+  if (sinEditor()) {
+    if (tienePagina()) {
+      mostrarPagina();
+    }
     return;
   }
   // El cuadro «Resultado» no ejecuta JavaScript: lo avisamos en los labs que lo usan.
@@ -2064,11 +2269,15 @@ async function cargarLaboratorio() {
 
   mostrarDatos();
   mostrarTareas();
+  mostrarSistemas();
+  mostrarSimulador();
+  mostrarAyuda();
+  mostrarEvidencia();
   mostrarCasos();
   mostrarHallazgos();
   mostrarBitacora();
   mostrarRegistro();
-  if (tienePagina()) {
+  if (sinEditor()) {
     activarModoPagina();
   }
 
@@ -2077,6 +2286,7 @@ async function cargarLaboratorio() {
   document.getElementById("boton-agregar-hallazgo").addEventListener("click", agregarHallazgo);
   document.getElementById("boton-hallazgos").addEventListener("click", descargarHallazgos);
   document.getElementById("boton-registro").addEventListener("click", descargarRegistro);
+  document.getElementById("boton-evidencia").addEventListener("click", descargarEvidencia);
   document.getElementById("boton-descargar").addEventListener("click", descargarTrabajo);
   document.getElementById("boton-reiniciar").addEventListener("click", reiniciarCodigo);
   document.getElementById("boton-pestana").addEventListener("click", abrirEnPestana);

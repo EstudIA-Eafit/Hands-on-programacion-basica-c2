@@ -129,6 +129,30 @@
       "duracion": "60 minutos",
       "nivel": "Básico",
       "carpeta": "16-regresion"
+    },
+    {
+      "id": "17-instalar-git",
+      "titulo": "Instalar y configurar Git",
+      "descripcion": "Instala Git en Windows, macOS o Linux, configura tu nombre y tu correo, y aprende a moverte en la terminal.",
+      "duracion": "60 minutos",
+      "nivel": "Básico",
+      "carpeta": "17-instalar-git"
+    },
+    {
+      "id": "18-registrar-versiones",
+      "titulo": "Registrar versiones",
+      "descripcion": "Guarda versiones de un proyecto con Git, revisa qué cambió y descarta un error. Trae un simulador por si no puedes instalar Git.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "18-registrar-versiones"
+    },
+    {
+      "id": "19-ramas-e-ignorar",
+      "titulo": "Ramas e ignorar archivos",
+      "descripcion": "Prueba un cambio en una rama, intégralo y usa .gitignore para lo que no se debe registrar.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "19-ramas-e-ignorar"
     }
   ]
 }

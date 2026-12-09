@@ -27,10 +27,12 @@ previa que se actualiza mientras la persona escribe.
 13. [Tabla de hallazgos](#tabla-de-hallazgos)
 14. [Registro de IA](#registro-de-ia)
 15. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
-16. [Trabajo final](#trabajo-final)
-17. [Formato de labs/labs.json](#formato-de-labslabsjson)
-18. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
-19. [Límites conocidos](#límites-conocidos)
+16. [Laboratorios de Git (labs 17 a 19)](#laboratorios-de-git-labs-17-a-19)
+17. [Simulador de Git](#simulador-de-git)
+18. [Trabajo final](#trabajo-final)
+19. [Formato de labs/labs.json](#formato-de-labslabsjson)
+20. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
+21. [Límites conocidos](#límites-conocidos)
 
 ---
 
@@ -40,6 +42,7 @@ previa que se actualiza mientras la persona escribe.
 /
 ├── index.html              Portada: muestra la lista de laboratorios
 ├── laboratorio.html        Página de laboratorio, la misma para todos
+├── git/simulador.html       Simulador de Git (enlazado desde los labs 17 a 19)
 ├── trabajo-final/
 │   ├── index.html          Indicaciones del trabajo final (enlazada desde la portada)
 │   └── plantillas/         README.md, PRUEBAS.md, BITACORA.md e IA.md para descargar
@@ -56,7 +59,9 @@ previa que se actualiza mientras la persona escribe.
 │       │                   (busca labs.json desde su propia carpeta)
 │       ├── portada.js      Arma la lista de la portada
 │       ├── resaltado.js    Pinta de colores el código HTML, CSS y JS del editor
-│       └── laboratorio.js  Tareas, editor, vista previa y botones
+│       ├── laboratorio.js  Tareas, editor, vista previa y botones
+│       ├── git-simulado.js   Simulador: los comandos y sus respuestas
+│       └── simulador-git.js  Simulador: terminal, esquema, dibujo y editor
 ├── labs/
 │   ├── labs.json           Catálogo: la lista de laboratorios
 │   ├── _plantilla/         Laboratorio vacío para copiar (con dos proyectos)
@@ -89,7 +94,10 @@ previa que se actualiza mientras la persona escribe.
 │   ├── 13-depurar-el-proyecto/      errores que se abre y se descarga como .zip
 │   ├── 14-validar-html-y-css/       Encuentro 6: validación, IA y regresión.
 │   ├── 15-revisar-sugerencias-de-ia/  El 14 y el 15 sin editor, como el 11 al 13.
-│   └── 16-regresion/                Con editor y la tabla de casos del lab 10
+│   ├── 16-regresion/                Con editor y la tabla de casos del lab 10
+│   ├── 17-instalar-git/             Encuentro 7: Git. Solo lab.json, sin archivos
+│   ├── 18-registrar-versiones/      inicio/ es el repositorio de práctica (.zip)
+│   └── 19-ramas-e-ignorar/          Los mismos archivos, como quedan tras el 18
 └── material/               Plantillas originales de clase
 ```
 
@@ -189,6 +197,12 @@ un programa pequeño que sirve las páginas como lo haría internet.
   10, aparece la columna «Lo que anotaste en el lab 10». El registro de IA es
   el mismo del lab 15. **Descargar mi trabajo** baja también la tabla de
   casos, la de hallazgos y el registro.
+- En el lab 17: al elegir Windows, macOS o Linux cambian los pasos, y la
+  elección sigue ahí al recargar.
+- En los labs 18 y 19: el `.zip` trae la carpeta con cinco archivos.
+- En los labs 17 a 19: la evidencia se guarda y **Descargar mi trabajo** baja
+  un archivo con las tareas y la evidencia. **Abrir el simulador de Git**
+  funciona, y el simulador vuelve al laboratorio.
 - En la portada, el recuadro **Trabajo final** abre `trabajo-final/index.html`.
   Ahí el índice lleva a cada sección, el pie muestra el nombre del curso y
   las cuatro plantillas se descargan.
@@ -481,6 +495,10 @@ JSON no admite comentarios. Por eso el ejemplo de abajo está comentado con
       { "id": "html", "titulo": "Sugerencia 1 · HTML" }
     ]
   },
+
+  // OPCIONALES, para los labs de Git: "sistemas", "simulador", "ayuda" y
+  // "evidencia", y en cada tarea "terminal", "simulador" y "sistemas".
+  // Ver "Laboratorios de Git".
 
   // OPCIONAL. Una bitácora de depuración, con una entrada por error.
   // Ver "Bitácora de depuración".
@@ -1293,6 +1311,145 @@ las pistas de su `lab.json` sigan siendo las mismas.
 
 ---
 
+## Laboratorios de Git (labs 17 a 19)
+
+Los labs del Encuentro 7 se hacen con Git real, en Git Bash (Windows) o
+Terminal (macOS y Linux). Quien no pueda instalarlo usa el
+[simulador](#simulador-de-git). Todo es local: GitHub, `remote`, `push` y los
+pull request son del Encuentro 8.
+
+| Lab | Archivos | Qué tiene |
+|---|---|---|
+| 17 · Instalar y configurar Git | Ninguno (`"archivos": []`) | Pasos por sistema operativo, «Si algo falla» y evidencia |
+| 18 · Registrar versiones | El repositorio de práctica | `.zip`, simulador y evidencia |
+| 19 · Ramas e ignorar archivos | Los mismos, con el cambio del segundo commit del lab 18 | `.zip` (para quien no tenga la carpeta del 18), simulador y evidencia |
+
+### Bloques de lab.json
+
+Todos son opcionales. Los labs que no los tienen no cambian.
+
+```jsonc
+// Los archivos pueden ser [] si el laboratorio no tiene editor ni página.
+"archivos": [],
+
+// Un aviso corto al inicio, como texto sin etiquetas. Lo usa el lab 18.
+"recuadro": "Todo lo que haces hoy queda en tu repositorio local...",
+
+// Opciones al inicio. La elección se guarda en el navegador.
+"sistemas": {
+  "instrucciones": "Elige uno y sigue solo sus pasos.",
+  "opciones": [ { "id": "windows", "titulo": "Windows" } ]
+},
+
+"tareas": [
+  {
+    "id": "instalar",
+    "texto": "Instala Git.",
+    "pista": "...",
+    // Comandos y respuestas, una línea por elemento. Se muestran dentro de
+    // la pista, como texto: aquí < y > se escriben tal cual.
+    "terminal": ["$ git --version", "git version 2.xx.x"],
+    // Si se puede hacer en el simulador: "igual", "parte" o "no".
+    "simulador": { "nivel": "no", "nota": "El simulador no necesita instalación." },
+    // Lo que cambia según el sistema: reemplaza texto, pista o terminal.
+    "sistemas": { "windows": { "texto": "...", "pista": "..." } },
+    "reto": false
+  }
+],
+
+// Un recuadro con el enlace al simulador.
+"simulador": { "instrucciones": "Usa el simulador..." },
+
+// «Si algo falla»: problemas que se despliegan.
+"ayuda": {
+  "instrucciones": "Si el problema sigue...",
+  "problemas": [ { "titulo": "No tengo permisos", "texto": "..." } ]
+},
+
+// Cuadros para pegar la salida de la terminal. "tipo": "codigo" usa letra
+// de código. Solo para laboratorios sin editor.
+"evidencia": {
+  "instrucciones": "Copia lo que respondió la terminal.",
+  "campos": [ { "id": "log", "etiqueta": "Salida de <code>git log</code>", "ayuda": "", "tipo": "codigo" } ]
+},
+
+// En "pagina": el nombre del .zip y de su carpeta, y los pasos propios.
+"pagina": { "carpeta": "lista-de-lectura", "tituloPasos": "Para trabajar en tu computador", "pasos": ["..."] }
+```
+
+- **Guardado:** la evidencia va en `laboratorios:<id del lab>:evidencia` y el
+  sistema elegido en `laboratorios:<id del lab>:sistema`.
+- **Descarga:** **Descargar mi trabajo** baja `<id del lab>-mi-trabajo.html`,
+  con cada tarea (hecha o pendiente) y la evidencia, con el texto escapado.
+- **Revisión:** `revisar_labs.py` revisa estos bloques y los archivos del
+  simulador.
+
+### El repositorio de práctica
+
+Es una lista de lectura: `index.html`, `estilos.css`, `app.js`,
+`config.local.json` (con `CLAVE-DE-EJEMPLO-NO-REAL`) y `notas-personales.txt`.
+Los dos últimos no se registran: en el lab 19 van a `.gitignore`. No trae
+carpeta `.git`, porque la crea cada persona con `git init`.
+
+**Si cambias estos archivos, revisa las pistas:** los labs piden cambiar
+textos exactos, y las salidas cuentan líneas («59 insertions»). Los de
+`labs/19-ramas-e-ignorar/inicio/` deben ser iguales a los del lab 18, salvo la
+línea «Libros que quiero leer este mes.».
+
+### Para el profesor
+
+- **Las salidas de las pistas son reales.** Se hicieron los dos labs con Git
+  en Windows. Los identificadores (como `7cf9f90`) son distintos en cada
+  computador.
+- **El dibujo del lab 19 es una línea recta.** `git merge mejora-boton` es un
+  avance rápido, porque `main` no tiene commits nuevos. La bifurcación se ve
+  en el reto, que agrega un commit en `main` antes de integrar.
+- **`.gitignore` (tarea 8).** Hay que cambiar `ejemplo-secreto.txt` después de
+  ignorarlo: si no cambia, `git status` no lo muestra.
+- **En Windows**, `git add` y `git diff` pueden mostrar avisos sobre LF y
+  CRLF. Son normales.
+- **`git switch` y `git restore`** existen desde Git 2.23, y
+  `init.defaultBranch` desde 2.28. Por eso el lab 17 pide 2.28 o posterior.
+  `git checkout` también cambia de rama; una pista lo menciona.
+- **La instalación** se revisó con las páginas de
+  [git-scm.com](https://git-scm.com/install/) y con los textos del instalador
+  de Git for Windows. Si el instalador cambia, revisa la tarea 3.
+
+---
+
+## Simulador de Git
+
+`git/simulador.html` imita una terminal con pocos comandos, para quien no
+pueda instalar Git. **No es Git real**, y la página lo dice siempre arriba.
+
+- **Comandos:** `pwd`, `ls`, `cd`, `cat`, `git --version`,
+  `git config user.name` y `user.email` (solo lectura, inventados), `git init`,
+  `status`, `add`, `commit -m`, `diff`, `log --oneline` (con o sin `--graph`),
+  `show`, `restore`, `branch`, `switch` y `merge` (con o sin `-m`). Para los
+  demás, explica que no están.
+- **Idioma:** las respuestas de Git van en inglés, como en Git Bash. Lo que
+  agrega el simulador va en español y empieza con «Simulador:».
+- **Archivos:** lee los de `inicio/` de los labs 18 y 19. Si cambian, el
+  simulador cambia solo. Los nombres están en `ARCHIVOS_PRACTICA`.
+- **Dos puntos de partida:** desde el lab 18 (sin repositorio) y desde el
+  lab 19 (con dos commits).
+- **Dos archivos de JavaScript:** `git-simulado.js` ejecuta los comandos y no
+  toca la página. `simulador-git.js` muestra todo.
+- **Guardado:** en el navegador, con la clave `simulador-git:estado`.
+- **Se comparó con Git real:** las mismas órdenes en los dos, primero las de
+  los labs y después miles al azar, con los mismos resultados salvo detalles
+  de mensajes poco comunes.
+
+**Lo que no hace:**
+
+- No abre la página: en esas tareas se usa `cat`.
+- No resuelve conflictos. Si dos ramas cambian el mismo archivo de forma
+  distinta, no integra y lo explica. Git real a veces une esos cambios solo.
+- No borra archivos, no tiene subcarpetas en el repositorio y de
+  `.gitignore` solo entiende nombres, `*` y comentarios.
+
+---
+
 ## Trabajo final
 
 La página `trabajo-final/index.html` tiene las indicaciones del proyecto
@@ -1446,6 +1603,9 @@ menos 4.5 a 1; si cambias un color, revisa que siga así.
 - **El registro de IA del lab 16 es el del lab 15.** Vive en el mismo
   navegador. Si la persona hizo el lab 15 en otro computador, el lab 16
   empieza con el registro vacío. Lo mismo pasa con la referencia del lab 10.
+- **El simulador no es Git.** Solo reconoce algunos comandos (ver
+  «Simulador de Git»). Lo que se hace ahí vive en un solo navegador y no pasa
+  al computador.
 - **El editor no es VS Code.** Pinta colores, muestra números de línea y
   maneja Tab, pero no autocompleta, no cierra etiquetas solo y no marca
   errores. Si el código tiene un error, los colores pueden verse raros; el

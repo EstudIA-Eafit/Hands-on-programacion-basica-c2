@@ -18,7 +18,9 @@
 # - una tabla de hallazgos o un registro de IA mal escritos;
 # - un laboratorio de referencia o compartido que no existe;
 # - una sugerencia preparada sin código;
-# - una página o una plantilla del trabajo final que falta.
+# - una página o una plantilla del trabajo final que falta;
+# - los bloques de los labs de Git (17 a 19) mal escritos, y un
+#   archivo del simulador que falta.
 # No revisa los <link href="..."> a propósito: los labs 12 y 13
 # tienen un href roto como parte de la práctica. Tampoco valida el
 # HTML: los labs 14 y 15 tienen hallazgos puestos a propósito.
@@ -159,6 +161,43 @@ def revisar_registro(ruta, registro):
         revisar_otro_lab(ruta, "compartidoCon", registro["compartidoCon"])
 
 
+def revisar_bloques_git(ruta, lab):
+    """Los labs 17 a 19: sistemas, simulador, ayuda y evidencia."""
+    sistemas = []
+    if "sistemas" in lab:
+        sistemas = [str(opcion.get("id")) for opcion in lab["sistemas"].get("opciones", [])]
+        if not sistemas:
+            errores.append(f'{ruta}: "sistemas" debe tener una lista "opciones" con al menos una.')
+        for opcion in lab["sistemas"].get("opciones", []):
+            revisar_campos(ruta, opcion, ["id", "titulo"])
+    if "ayuda" in lab:
+        for problema in lab["ayuda"].get("problemas", []):
+            revisar_campos(ruta, problema, ["titulo", "texto"])
+        if not lab["ayuda"].get("problemas"):
+            errores.append(f'{ruta}: "ayuda" debe tener una lista "problemas" con al menos uno.')
+    if "evidencia" in lab:
+        campos = lab["evidencia"].get("campos", [])
+        if not campos:
+            errores.append(f'{ruta}: "evidencia" debe tener una lista "campos" con al menos uno.')
+        for campo in campos:
+            revisar_campos(ruta, campo, ["id", "etiqueta"])
+        ids = [str(campo.get("id")) for campo in campos]
+        if len(set(ids)) != len(ids):
+            errores.append(f'{ruta}: hay campos de "evidencia" con el mismo id.')
+        if lab.get("archivos") and "pagina" not in lab:
+            errores.append(f'{ruta}: "evidencia" es solo para laboratorios sin editor (con "pagina" o sin archivos).')
+    for tarea in lab.get("tareas", []):
+        nombre = f'la tarea "{tarea.get("id")}"'
+        if "simulador" in tarea and tarea["simulador"].get("nivel") not in ("igual", "parte", "no"):
+            errores.append(f'{ruta}: {nombre} tiene un "simulador" con un nivel que no es igual, parte o no.')
+        for variante in [tarea, *tarea.get("sistemas", {}).values()]:
+            if not isinstance(variante.get("terminal", []), list):
+                errores.append(f'{ruta}: "terminal" de {nombre} debe ser una lista de líneas.')
+        for sistema in tarea.get("sistemas", {}):
+            if sistema not in sistemas:
+                errores.append(f'{ruta}: {nombre} nombra el sistema "{sistema}", que no está en "sistemas".')
+
+
 def revisar_laboratorio(carpeta):
     # as_posix() escribe la ruta con / también en Windows.
     ruta = (carpeta / "lab.json").as_posix()
@@ -169,7 +208,9 @@ def revisar_laboratorio(carpeta):
     revisar_campos(ruta, lab, ["id", "titulo", "objetivo", "duracion", "nivel", "archivos", "tareas"])
 
     archivos = lab.get("archivos", [])
-    if not archivos:
+    # Solo un laboratorio sin editor ni página, como el 17, puede no tener archivos.
+    sin_archivos = archivos == [] and "evidencia" in lab and "pagina" not in lab
+    if not archivos and not sin_archivos:
         errores.append(f'{ruta}: "archivos" no puede estar vacío.')
 
     # Sin "proyectos", los archivos están en inicio/.
@@ -183,7 +224,9 @@ def revisar_laboratorio(carpeta):
             if not (carpeta / carpeta_inicio / nombre).is_file():
                 errores.append(f"{ruta}: no existe el archivo {carpeta_inicio}/{nombre}.")
     principales = [a for a in archivos if a.get("principal")]
-    if len(principales) != 1:
+    if sin_archivos:
+        pass
+    elif len(principales) != 1:
         errores.append(f'{ruta}: debe haber exactamente un archivo con "principal": true.')
     else:
         revisar_scripts(ruta, carpeta, carpetas_inicio, archivos, principales[0].get("nombre", ""))
@@ -198,6 +241,7 @@ def revisar_laboratorio(carpeta):
         revisar_registro(ruta, lab["registroIA"])
     if "pagina" in lab and not isinstance(lab["pagina"], dict):
         errores.append(f'{ruta}: "pagina" debe ser un bloque {{ "instrucciones": "..." }}.')
+    revisar_bloques_git(ruta, lab)
 
     ids = [tarea.get("id") for tarea in lab.get("tareas", [])]
     for tarea in lab.get("tareas", []):
@@ -228,6 +272,22 @@ def revisar_trabajo_final():
             errores.append(f"{archivo}: el archivo no existe.")
 
 
+# El simulador de Git y los archivos que carga. Los de los labs 18 y 19
+# se revisan con su lab.json.
+ARCHIVOS_SIMULADOR = [
+    "git/simulador.html",
+    "assets/js/git-simulado.js",
+    "assets/js/simulador-git.js",
+    "labs/19-ramas-e-ignorar/extras/ejemplo-secreto.txt",
+]
+
+
+def revisar_simulador():
+    for archivo in ARCHIVOS_SIMULADOR:
+        if not Path(archivo).is_file():
+            errores.append(f"{archivo}: el archivo no existe.")
+
+
 def main():
     catalogo = leer_json("labs/labs.json")
     if catalogo is not None:
@@ -245,6 +305,7 @@ def main():
     revisar_laboratorio(Path("labs/_plantilla"))
 
     revisar_trabajo_final()
+    revisar_simulador()
 
     if errores:
         print("Se encontraron problemas:\n")
