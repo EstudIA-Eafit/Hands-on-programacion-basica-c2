@@ -1332,6 +1332,9 @@ Todos son opcionales. Los labs que no los tienen no cambian.
 // Los archivos pueden ser [] si el laboratorio no tiene editor ni página.
 "archivos": [],
 
+// Un aviso corto al inicio, como texto sin etiquetas. Lo usa el lab 18.
+"recuadro": "Todo lo que haces hoy queda en tu repositorio local...",
+
 // Opciones al inicio. La elección se guarda en el navegador.
 "sistemas": {
   "instrucciones": "Elige uno y sigue solo sus pasos.",

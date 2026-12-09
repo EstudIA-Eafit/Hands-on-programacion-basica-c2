@@ -249,6 +249,15 @@ iframe:focus-visible {
   color: var(--error-texto);
 }
 
+/* Aviso corto al inicio de un laboratorio ("recuadro" en lab.json) */
+.recuadro-inicio {
+  max-width: 45rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 5px solid var(--principal);
+  background-color: var(--fondo-suave);
+}
+
 .pasos li {
   margin-bottom: 0.25rem;
 }

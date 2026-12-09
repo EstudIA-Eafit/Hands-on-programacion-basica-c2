@@ -128,6 +128,13 @@ function mostrarDatos() {
   document.getElementById("objetivo-lab").textContent = laboratorio.objetivo;
   document.getElementById("duracion-lab").textContent = laboratorio.duracion;
   document.getElementById("nivel-lab").textContent = laboratorio.nivel;
+
+  // Un aviso corto al inicio, solo si lab.json lo trae.
+  if (laboratorio.recuadro) {
+    const recuadro = document.getElementById("recuadro-lab");
+    recuadro.textContent = laboratorio.recuadro;
+    recuadro.hidden = false;
+  }
 }
 
 

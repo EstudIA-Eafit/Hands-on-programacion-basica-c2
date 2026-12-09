@@ -4,6 +4,7 @@
   "objetivo": "Guardar versiones de un proyecto con Git: ver qué cambió, elegir qué registrar, escribir un mensaje claro y descartar un error.",
   "duracion": "75 minutos",
   "nivel": "Básico",
+  "recuadro": "Todo lo que haces hoy queda en tu repositorio local, en tu computador. No necesitas internet ni cuenta de GitHub. En el Encuentro 8 conectaremos este repositorio con uno remoto en GitHub.",
   "archivos": [
     {
       "nombre": "index.html",
