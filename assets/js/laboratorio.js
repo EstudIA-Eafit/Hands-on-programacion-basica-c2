@@ -129,12 +129,70 @@ function mostrarDatos() {
   document.getElementById("duracion-lab").textContent = laboratorio.duracion;
   document.getElementById("nivel-lab").textContent = laboratorio.nivel;
 
-  // Un aviso corto al inicio, solo si lab.json lo trae.
+  // Un aviso corto al inicio, solo si lab.json lo trae. Puede ser un
+  // texto o una lista de párrafos, y puede llevar etiquetas como <strong>.
   if (laboratorio.recuadro) {
     const recuadro = document.getElementById("recuadro-lab");
-    recuadro.textContent = laboratorio.recuadro;
+    const parrafos = Array.isArray(laboratorio.recuadro) ? laboratorio.recuadro : [laboratorio.recuadro];
+    for (const texto of parrafos) {
+      const parrafo = document.createElement("p");
+      parrafo.innerHTML = texto;
+      recuadro.appendChild(parrafo);
+    }
     recuadro.hidden = false;
   }
+  mostrarTurnos();
+}
+
+
+// ---------- Turnos (labs 21 y 22) ----------
+// En los labs en pareja, cada tarea dice quién la hace con "papel":
+// "dueno", "colaborador" o "ambos". La tabla muestra el orden de los
+// turnos en dos columnas, con un resumen corto de cada tarea.
+
+const PAPELES = { dueno: "Dueño", colaborador: "Colaborador", ambos: "Los dos" };
+
+function tieneTurnos() {
+  return laboratorio.tareas.some(function (tarea) { return tarea.papel; });
+}
+
+// "resumen" puede ser un texto, o uno para cada papel: { "dueno": ..., "colaborador": ... }.
+function celdaTurno(tarea, papel, numero) {
+  const celda = document.createElement("td");
+  if (tarea.papel === papel || tarea.papel === "ambos") {
+    const enlace = document.createElement("a");
+    enlace.href = "#tarea-" + tarea.id;
+    const resumen = tarea.resumen && typeof tarea.resumen === "object" ? tarea.resumen[papel] : tarea.resumen;
+    enlace.innerHTML = resumen || ("Tarea " + numero);
+    celda.appendChild(enlace);
+  } else {
+    celda.textContent = "Espera";
+    celda.className = "turno-espera";
+  }
+  return celda;
+}
+
+function mostrarTurnos() {
+  if (!tieneTurnos()) {
+    return;
+  }
+  const cuerpo = document.getElementById("cuerpo-turnos");
+  let numero = 1;
+  for (const tarea of laboratorio.tareas) {
+    if (tarea.reto || !tarea.papel) {
+      continue;
+    }
+    const fila = document.createElement("tr");
+    const turno = document.createElement("th");
+    turno.scope = "row";
+    turno.textContent = numero;
+    fila.appendChild(turno);
+    fila.appendChild(celdaTurno(tarea, "dueno", numero));
+    fila.appendChild(celdaTurno(tarea, "colaborador", numero));
+    cuerpo.appendChild(fila);
+    numero = numero + 1;
+  }
+  document.getElementById("seccion-turnos").hidden = false;
 }
 
 
@@ -213,7 +271,9 @@ function crearTarea(tarea, numero, hechas) {
   const etiqueta = document.createElement("label");
   etiqueta.htmlFor = casilla.id;
   const nombre = tarea.reto ? "Reto." : "Tarea " + numero + ".";
-  etiqueta.innerHTML = "<strong>" + nombre + "</strong> " + tarea.texto;
+  // Labs 21 y 22: quién hace la tarea.
+  const papel = tarea.papel ? "<span class=\"papel papel-" + tarea.papel + "\">" + PAPELES[tarea.papel] + "</span> " : "";
+  etiqueta.innerHTML = "<strong>" + nombre + "</strong> " + papel + tarea.texto;
 
   elemento.appendChild(casilla);
   elemento.appendChild(etiqueta);
@@ -226,7 +286,7 @@ function crearTarea(tarea, numero, hechas) {
     texto.innerHTML = tarea.pista;
     pista.appendChild(resumen);
     pista.appendChild(texto);
-    // Labs 17 a 19: los comandos y lo que responde la terminal, línea por línea.
+    // Labs 17 a 22: los comandos y lo que responde la terminal, línea por línea.
     // Se escriben con textContent: un <archivo> se ve tal cual.
     if (tarea.terminal) {
       const bloque = document.createElement("pre");
@@ -240,7 +300,7 @@ function crearTarea(tarea, numero, hechas) {
     elemento.appendChild(pista);
   }
 
-  // Labs 17 a 19: si la tarea se puede hacer igual en el simulador de Git.
+  // Labs 17 a 22: si la tarea se puede hacer igual en el simulador de Git.
   if (tarea.simulador) {
     const nota = document.createElement("p");
     nota.className = "nota nota-simulador";
@@ -342,13 +402,20 @@ function mostrarSistemas() {
 
 
 // ---------- Simulador de Git y ayuda ----------
-// Solo para laboratorios con "simulador" o "ayuda" en lab.json (labs 17 a 19).
+// Solo para laboratorios con "simulador" o "ayuda" en lab.json (labs 17 a 22).
 
 function mostrarSimulador() {
   if (!laboratorio.simulador) {
     return;
   }
   document.getElementById("instrucciones-simulador").innerHTML = laboratorio.simulador.instrucciones || "";
+  // Labs 20 a 22: otro título y otro texto para el enlace.
+  if (laboratorio.simulador.titulo) {
+    document.getElementById("titulo-simulador").textContent = laboratorio.simulador.titulo;
+  }
+  if (laboratorio.simulador.enlace) {
+    document.getElementById("enlace-simulador").textContent = laboratorio.simulador.enlace;
+  }
   // El simulador usa ?lab= para saber a qué laboratorio volver.
   document.getElementById("enlace-simulador").href = "git/simulador.html?lab=" + encodeURIComponent(laboratorio.id);
   document.getElementById("seccion-simulador").hidden = false;
@@ -375,20 +442,67 @@ function mostrarAyuda() {
 
 
 // ---------- Evidencia ----------
-// Solo para laboratorios con "evidencia" en lab.json (labs 17 a 19). Son
+// Solo para laboratorios con "evidencia" en lab.json (labs 17 a 22). Son
 // cuadros para pegar lo que respondió la terminal. Estos laboratorios no
 // tienen editor: «Descargar mi trabajo» baja un solo archivo con las
 // tareas marcadas y la evidencia.
 // Lo guardado tiene esta forma: { "<id del campo>": "texto" }
 
+// Si por algún motivo quedó guardado algo que parece un token, no se usa:
+// ni en los cuadros ni en «Descargar mi trabajo».
 function leerEvidencia() {
-  return leerJSONDe(laboratorio.id, "evidencia") || {};
+  const guardada = leerJSONDe(laboratorio.id, "evidencia") || {};
+  for (const campo in guardada) {
+    if (typeof guardada[campo] !== "string" || PARECE_TOKEN.test(guardada[campo])) {
+      guardada[campo] = "";
+    }
+  }
+  return guardada;
 }
 
-function guardarEvidencia() {
+// Un texto que parece un token de GitHub: empieza con ghp_, gho_, ghu_,
+// ghs_ o ghr_ seguido de muchas letras, o con github_pat_.
+// Un token nunca se guarda: se borra del cuadro y se avisa.
+const PARECE_TOKEN = /\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{10,}|github_pat_/;
+
+function revisarToken(cuadro) {
+  if (!PARECE_TOKEN.test(cuadro.value)) {
+    return false;
+  }
+  cuadro.value = "";
+  const aviso = document.getElementById(cuadro.id + "-alerta");
+  aviso.textContent = "Eso parece un token y no se guardó. Un token es como una contraseña: " +
+    "no lo pegues aquí ni en el chat, Mural o un archivo. Si lo compartiste por error, bórralo en GitHub y crea otro.";
+  aviso.hidden = false;
+  return true;
+}
+
+// Labs 20 a 22: si un enlace no es de GitHub, un aviso suave. Sí se guarda.
+function revisarEnlace(cuadro) {
+  const aviso = document.getElementById(cuadro.id + "-alerta");
+  const valor = cuadro.value.trim();
+  if (valor && !valor.startsWith("https://github.com/")) {
+    aviso.textContent = "Revisa el enlace: debería empezar con https://github.com/. Cópialo de la barra de direcciones del navegador.";
+    aviso.hidden = false;
+  } else {
+    aviso.hidden = true;
+  }
+}
+
+function guardarEvidencia(evento) {
+  const cuadroCambiado = evento && evento.target;
+  if (cuadroCambiado && cuadroCambiado.dataset.campo && !revisarToken(cuadroCambiado)) {
+    if (cuadroCambiado.type === "url") {
+      revisarEnlace(cuadroCambiado);
+    } else if (cuadroCambiado.value) {
+      // Ya escribió otra cosa: se quita el aviso del token.
+      document.getElementById(cuadroCambiado.id + "-alerta").hidden = true;
+    }
+  }
   const evidencia = {};
   for (const cuadro of document.querySelectorAll("#campos-evidencia [data-campo]")) {
-    evidencia[cuadro.dataset.campo] = cuadro.value;
+    // Por si llegó de otra forma: nunca se guarda un token.
+    evidencia[cuadro.dataset.campo] = PARECE_TOKEN.test(cuadro.value) ? "" : cuadro.value;
   }
   document.getElementById("estado-evidencia").textContent = guardar("evidencia", JSON.stringify(evidencia))
     ? "Evidencia guardada en este navegador."
@@ -402,10 +516,22 @@ function mostrarEvidencia() {
   document.getElementById("instrucciones-evidencia").innerHTML = laboratorio.evidencia.instrucciones || "";
   const guardada = leerEvidencia();
   for (const campo of laboratorio.evidencia.campos) {
+    const valor = PARECE_TOKEN.test(guardada[campo.id] || "") ? "" : guardada[campo.id];
     const bloque = crearCampoTexto("evidencia-" + campo.id, campo.etiqueta, campo.ayuda || "",
-      guardada[campo.id], guardarEvidencia, campo.tipo);
-    bloque.querySelector("input, textarea").dataset.campo = campo.id;
+      valor, guardarEvidencia, campo.tipo);
+    const cuadro = bloque.querySelector("input, textarea");
+    cuadro.dataset.campo = campo.id;
+    // Aviso de token o de enlace: se lee en voz alta cuando aparece.
+    const alerta = document.createElement("p");
+    alerta.className = "aviso-campo";
+    alerta.id = cuadro.id + "-alerta";
+    alerta.setAttribute("role", "alert");
+    alerta.hidden = true;
+    bloque.appendChild(alerta);
     document.getElementById("campos-evidencia").appendChild(bloque);
+    if (cuadro.type === "url") {
+      revisarEnlace(cuadro);
+    }
   }
   document.getElementById("seccion-evidencia").hidden = false;
 }
@@ -774,6 +900,13 @@ function crearCampoTexto(idCuadro, etiqueta, ayuda, valor, alCambiar, tipo) {
   if (tipo === "linea") {
     cuadro = document.createElement("input");
     cuadro.type = "text";
+  } else if (tipo === "enlace") {
+    // Labs 20 a 22: la dirección de una página de GitHub.
+    cuadro = document.createElement("input");
+    cuadro.type = "url";
+    cuadro.placeholder = "https://github.com/...";
+    cuadro.autocomplete = "off";
+    cuadro.spellcheck = false;
   } else {
     cuadro = document.createElement("textarea");
     cuadro.rows = tipo === "codigo" ? 5 : 3;

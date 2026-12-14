@@ -19,7 +19,7 @@
 # - un laboratorio de referencia o compartido que no existe;
 # - una sugerencia preparada sin código;
 # - una página o una plantilla del trabajo final que falta;
-# - los bloques de los labs de Git (17 a 19) mal escritos, y un
+# - los bloques de los labs de Git y GitHub (17 a 22) mal escritos, y un
 #   archivo del simulador que falta.
 # No revisa los <link href="..."> a propósito: los labs 12 y 13
 # tienen un href roto como parte de la práctica. Tampoco valida el
@@ -161,8 +161,12 @@ def revisar_registro(ruta, registro):
         revisar_otro_lab(ruta, "compartidoCon", registro["compartidoCon"])
 
 
+# Un texto que parece un token de GitHub (el mismo patrón que laboratorio.js).
+PARECE_TOKEN = re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{10,}|github_pat_")
+
+
 def revisar_bloques_git(ruta, lab):
-    """Los labs 17 a 19: sistemas, simulador, ayuda y evidencia."""
+    """Los labs 17 a 22: sistemas, simulador, ayuda, evidencia, recuadro y turnos."""
     sistemas = []
     if "sistemas" in lab:
         sistemas = [str(opcion.get("id")) for opcion in lab["sistemas"].get("opciones", [])]
@@ -186,8 +190,21 @@ def revisar_bloques_git(ruta, lab):
             errores.append(f'{ruta}: hay campos de "evidencia" con el mismo id.')
         if lab.get("archivos") and "pagina" not in lab:
             errores.append(f'{ruta}: "evidencia" es solo para laboratorios sin editor (con "pagina" o sin archivos).')
+    if "recuadro" in lab and not isinstance(lab["recuadro"], (str, list)):
+        errores.append(f'{ruta}: "recuadro" debe ser un texto o una lista de textos.')
+    for campo in lab.get("evidencia", {}).get("campos", []):
+        if campo.get("tipo", "texto") not in ("texto", "linea", "codigo", "enlace"):
+            errores.append(f'{ruta}: el campo "{campo.get("id")}" de "evidencia" tiene un tipo que no es linea, codigo ni enlace.')
+    # Ningún ejemplo puede mostrar algo parecido a un token de GitHub.
+    if PARECE_TOKEN.search(json.dumps(lab, ensure_ascii=False)):
+        errores.append(f'{ruta}: hay un texto que parece un token de GitHub. Usa TU-TOKEN-AQUI.')
     for tarea in lab.get("tareas", []):
         nombre = f'la tarea "{tarea.get("id")}"'
+        # Labs 21 y 22: quién hace cada tarea.
+        if "papel" in tarea and tarea["papel"] not in ("dueno", "colaborador", "ambos"):
+            errores.append(f'{ruta}: {nombre} tiene un "papel" que no es dueno, colaborador ni ambos.')
+        if isinstance(tarea.get("resumen"), dict) and tarea.get("papel") != "ambos":
+            errores.append(f'{ruta}: {nombre} tiene un "resumen" por papel, pero su papel no es "ambos".')
         if "simulador" in tarea and tarea["simulador"].get("nivel") not in ("igual", "parte", "no"):
             errores.append(f'{ruta}: {nombre} tiene un "simulador" con un nivel que no es igual, parte o no.')
         for variante in [tarea, *tarea.get("sistemas", {}).values()]:
@@ -272,7 +289,7 @@ def revisar_trabajo_final():
             errores.append(f"{archivo}: el archivo no existe.")
 
 
-# El simulador de Git y los archivos que carga. Los de los labs 18 y 19
+# El simulador de Git y GitHub. Los archivos del lab 18, que carga,
 # se revisan con su lab.json.
 ARCHIVOS_SIMULADOR = [
     "git/simulador.html",

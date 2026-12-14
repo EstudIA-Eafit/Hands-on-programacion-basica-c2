@@ -1,0 +1,255 @@
+{
+  "id": "20-cuenta-token-push",
+  "titulo": "Cuenta, token y primer push",
+  "objetivo": "Crear tu cuenta de GitHub, conectar tu repositorio de práctica con un repositorio remoto y subir tus commits.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "recuadro": [
+    "<strong>Hoy tu repositorio sale de tu computador.</strong> Lo subes a GitHub, un sitio que guarda repositorios en internet. Al repositorio de GitHub lo llamamos <em>remoto</em>. Trabajas con la carpeta de los labs 18 y 19.",
+    "<strong>El token es como una contraseña.</strong> GitHub lo muestra una sola vez. Nunca lo pegues en el chat, en Mural, en la evidencia ni en un archivo del repositorio. Si lo compartiste por error, bórralo en GitHub y crea otro. Cuando termine el curso, puedes borrarlo.",
+    "¿No puedes o no quieres crear una cuenta? Haz todo en el simulador: trae un GitHub simulado, sin cuenta y sin token."
+  ],
+  "archivos": [],
+  "sistemas": {
+    "instrucciones": "Elige el sistema de tu computador. Solo cambia la tarea 5, la del primer push.",
+    "opciones": [
+      {
+        "id": "windows",
+        "titulo": "Windows"
+      },
+      {
+        "id": "macos",
+        "titulo": "macOS"
+      },
+      {
+        "id": "linux",
+        "titulo": "Linux"
+      }
+    ]
+  },
+  "tareas": [
+    {
+      "id": "cuenta",
+      "texto": "Crea tu cuenta en <a href=\"https://github.com/signup\" target=\"_blank\" rel=\"noopener\">github.com/signup<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>. Si no puedes o no quieres tener una cuenta, usa el simulador en todo el laboratorio.",
+      "pista": "<strong>Edad:</strong> los términos de GitHub piden tener al menos 13 años; en algunos países, más. Si no cumples la edad de tu país, usa el simulador.<br><br><strong>Nombre de usuario:</strong> es público. Aparece en la dirección de tus repositorios y en todo lo que hagas. Elige uno que no te moleste mostrar. No uses tu número de documento ni tu fecha de nacimiento.<br><br><strong>Correo:</strong> GitHub envía un código para comprobarlo. Si inicias sesión en un equipo nuevo, también puede enviarte un código al correo: vence en una hora.<br><br><strong>Verificación en dos pasos (2FA):</strong> GitHub la pide a quienes suben código. Avisa por correo y da un plazo de 45 días. Si hoy te la pide, sigue sus pasos con una aplicación de autenticación en tu celular y guarda los códigos de recuperación en un lugar seguro. Si no puedes hoy, actívala antes de que termine el plazo.",
+      "simulador": {
+        "nivel": "no",
+        "nota": "El simulador ya tiene una cuenta ficticia: <code>tu-usuario</code>. Si no hiciste el lab 19 ahí, pulsa «Reiniciar desde el lab 20»."
+      },
+      "reto": false
+    },
+    {
+      "id": "repositorio",
+      "texto": "Crea un repositorio <strong>público y vacío</strong> llamado <code>lista-de-lectura</code>: sin README, sin <code>.gitignore</code> y sin licencia.",
+      "pista": "Arriba a la derecha, pulsa <strong>+</strong> y después <strong>New repository</strong>. En «Repository name» escribe <code>lista-de-lectura</code>. Elige <strong>Public</strong>. No agregues README, <code>.gitignore</code> ni licencia: si el remoto trae archivos, tu primer push falla. Pulsa <strong>Create repository</strong>.<br><br><strong>Público</strong> quiere decir que cualquier persona en internet puede ver los archivos y toda la historia, aunque no tenga cuenta. Por eso, en la tarea 7, vas a revisar qué subiste.",
+      "simulador": {
+        "nivel": "igual",
+        "nota": "En «GitHub simulado», pulsa «New repository»."
+      },
+      "reto": false
+    },
+    {
+      "id": "token",
+      "texto": "Crea un token clásico con el permiso <code>public_repo</code> y que venza en 7 días. Cópialo y no lo pegues en ningún lado hasta la tarea 5.",
+      "pista": "1. Arriba a la derecha, pulsa tu foto y elige <strong>Settings</strong>.<br>2. Al final del menú de la izquierda, entra en <strong>Developer settings</strong>.<br>3. Abre <strong>Personal access tokens</strong> y elige <strong>Tokens (classic)</strong>.<br>4. Pulsa <strong>Generate new token</strong> y elige <strong>Generate new token (classic)</strong>. Puede pedirte la contraseña o el código de 2FA.<br>5. En «Note» escribe para qué es, por ejemplo <code>curso-git</code>.<br>6. En «Expiration» elige <strong>7 days</strong>. Si no aparece, elige <strong>Custom</strong> y una fecha dentro de 7 días.<br>7. Marca solo <code>public_repo</code>, dentro del grupo <code>repo</code>.<br>8. Pulsa <strong>Generate token</strong> y cópialo con el botón de copiar.<br><br>Cuando salgas de esa página, no lo vas a poder ver otra vez. Si lo pierdes, no pasa nada: bórralo y crea otro. En los ejemplos lo llamamos <code>TU-TOKEN-AQUI</code>.<br><br>¿Por qué clásico? El otro tipo, «fine-grained», no sirve para subir cambios al repositorio de otra persona cuando eres colaborador, y eso lo haces en el lab 21. Más información en <a href=\"https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens\" target=\"_blank\" rel=\"noopener\">la documentación de GitHub sobre tokens<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>.",
+      "simulador": {
+        "nivel": "no",
+        "nota": "El simulador no usa token. Lee la pista igual: la vas a necesitar con tu propia cuenta."
+      },
+      "reto": false
+    },
+    {
+      "id": "remote",
+      "texto": "En la terminal, dentro de tu carpeta <code>lista-de-lectura</code>, conecta tu repositorio con el remoto: <code>git remote add origin &lt;dirección&gt;</code>. Compruébalo con <code>git remote -v</code>.",
+      "pista": "La dirección está en la página de tu repositorio vacío, en «Quick setup». Elige <strong>HTTPS</strong> y cópiala: termina en <code>.git</code>. <code>origin</code> es el nombre corto que le das al remoto. <code>git remote add</code> no responde nada si funcionó. En los ejemplos, cambia <code>TU-USUARIO</code> por tu nombre de usuario.",
+      "terminal": [
+        "$ git remote add origin https://github.com/TU-USUARIO/lista-de-lectura.git",
+        "$ git remote -v",
+        "origin\thttps://github.com/TU-USUARIO/lista-de-lectura.git (fetch)",
+        "origin\thttps://github.com/TU-USUARIO/lista-de-lectura.git (push)"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Usa <code>https://github.com/tu-usuario/lista-de-lectura.git</code>. Está en el botón «Copiar dirección»."
+      },
+      "reto": false
+    },
+    {
+      "id": "push",
+      "texto": "Sube tus commits con <code>git push -u origin main</code>. Cuando Git pida tu identidad, el usuario es el de GitHub y la contraseña es tu token.",
+      "pista": "",
+      "sistemas": {
+        "windows": {
+          "pista": "Git for Windows abre una ventana llamada <strong>Connect to GitHub</strong>. Elige la pestaña <strong>Token</strong>, pega tu token en el cuadro «Personal access token» y pulsa <strong>Sign in</strong>. Otra opción es <strong>Sign in with your browser</strong>: abre el navegador para que autorices. También sirve.<br><br>Si la ventana no aparece y la terminal muestra una lista con «Personal access token», escribe su número, pulsa Enter y pega el token. Mientras lo pegas no se ve nada: es normal. Pulsa Enter.<br><br>Windows guarda la credencial y no la vuelve a pedir. Si pegaste algo mal, mira «Si algo falla».<br><br><code>-u</code> deja <code>main</code> conectada con <code>origin/main</code>: desde ahora basta con <code>git push</code> y <code>git pull</code>.",
+          "terminal": [
+            "$ git push -u origin main",
+            "(se abre la ventana Connect to GitHub)",
+            "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+            "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+            " * [new branch]      main -> main",
+            "branch 'main' set up to track 'origin/main'."
+          ]
+        },
+        "macos": {
+          "pista": "En «Username» escribe tu usuario de GitHub y pulsa Enter. En «Password» pega tu token con Cmd + V. <strong>Mientras lo pegas no se ve nada, ni siquiera asteriscos.</strong> Es normal: pega una sola vez y pulsa Enter.<br><br>macOS guarda la credencial en el Llavero y no la vuelve a pedir. Si pegaste algo mal, mira «Si algo falla».<br><br><code>-u</code> deja <code>main</code> conectada con <code>origin/main</code>: desde ahora basta con <code>git push</code> y <code>git pull</code>.",
+          "terminal": [
+            "$ git push -u origin main",
+            "Username for 'https://github.com': TU-USUARIO",
+            "Password for 'https://TU-USUARIO@github.com':",
+            "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+            "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+            " * [new branch]      main -> main",
+            "branch 'main' set up to track 'origin/main'."
+          ]
+        },
+        "linux": {
+          "pista": "En «Username» escribe tu usuario de GitHub y pulsa Enter. En «Password» pega tu token con Ctrl + Mayús + V. <strong>Mientras lo pegas no se ve nada, ni siquiera asteriscos.</strong> Es normal: pega una sola vez y pulsa Enter.<br><br>En Linux, Git vuelve a pedirlo en cada push. Para que lo recuerde 15 minutos, solo en la memoria, escribe una vez <code>git config --global credential.helper cache</code>.<br><br><code>-u</code> deja <code>main</code> conectada con <code>origin/main</code>: desde ahora basta con <code>git push</code> y <code>git pull</code>.",
+          "terminal": [
+            "$ git push -u origin main",
+            "Username for 'https://github.com': TU-USUARIO",
+            "Password for 'https://TU-USUARIO@github.com':",
+            "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+            "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+            " * [new branch]      main -> main",
+            "branch 'main' set up to track 'origin/main'."
+          ]
+        }
+      },
+      "simulador": {
+        "nivel": "parte",
+        "nota": "No pide usuario ni token: en tu computador, sí."
+      },
+      "reto": false
+    },
+    {
+      "id": "ver-github",
+      "texto": "Sube también la rama del lab 19 con <code>git push origin mejora-boton</code>. Recarga la página de tu repositorio y mira los commits y las ramas.",
+      "pista": "En la página del repositorio, pulsa el reloj con «Commits» para ver la historia: son los mismos mensajes que muestra <code>git log --oneline</code>. En el selector que dice <code>main</code> verás las dos ramas. Las líneas que empiezan con <code>remote:</code> las escribe GitHub: ofrecen abrir un pull request, que verás en el lab 21. Ahora tu log muestra <code>origin/main</code>: es dónde está <code>main</code> en GitHub. Tus códigos de commit serán otros.",
+      "terminal": [
+        "$ git push origin mejora-boton",
+        "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+        "remote:",
+        "remote: Create a pull request for 'mejora-boton' on GitHub by visiting:",
+        "remote:      https://github.com/TU-USUARIO/lista-de-lectura/pull/new/mejora-boton",
+        "remote:",
+        "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+        " * [new branch]      mejora-boton -> mejora-boton",
+        "$ git log --oneline",
+        "75091ce (HEAD -> main, origin/main) Ignora el archivo de ejemplo",
+        "e3cef3a Agrega un archivo de ejemplo",
+        "76e71fd Ignora los archivos locales",
+        "6cb1c20 (origin/mejora-boton, mejora-boton) Cambia el color del botón",
+        "dbf5d1f Aclara el texto de introducción",
+        "c1dbdc1 Crea la página de la lista de lectura"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "En GitHub simulado, mira las pestañas «Commits» y «Branches»."
+      },
+      "reto": false
+    },
+    {
+      "id": "revisar-subido",
+      "texto": "En la página del repositorio, comprueba que <code>config.local.json</code> y <code>notas-personales.txt</code> no están, y que <code>ejemplo-secreto.txt</code> sí está.",
+      "pista": "Los dos primeros nunca se registraron, porque <code>.gitignore</code> los ignoró desde el comienzo: se quedaron en tu computador. <code>ejemplo-secreto.txt</code> sí se registró en el lab 19, antes de agregarlo a <code>.gitignore</code>. Ábrelo en GitHub: ahí está la clave de ejemplo, a la vista de cualquiera.<br><br><strong>Lo que se registró viaja con la historia.</strong> Aunque después lo borres o lo ignores, el push sube todos los commits, y cualquiera puede ver las versiones anteriores. Si fuera una clave real, habría que cambiarla por una nueva. Esta es ficticia: puedes dejarla.",
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Mira la lista de archivos en la pestaña «Code»."
+      },
+      "reto": false
+    },
+    {
+      "id": "cambio-push",
+      "texto": "Haz un cambio pequeño: en <code>estilos.css</code>, antes de <code>/* Componentes */</code>, agrega una regla que pinte el título de azul. Regístralo con el mensaje «Da color al título» y súbelo con <code>git push</code>.",
+      "pista": "La regla es <code>h1 { color: #0b4f8a; }</code>, en tres líneas como las demás. Recarga la página en el navegador para verla. Antes del push, <code>git status</code> avisa que tienes un commit que GitHub no tiene. Después del push, recarga la página de GitHub: verás el commit nuevo y el archivo cambiado.",
+      "terminal": [
+        "$ git add estilos.css",
+        "$ git commit -m \"Da color al título\"",
+        "[main 2ce2568] Da color al título",
+        " 1 file changed, 4 insertions(+)",
+        "$ git status",
+        "On branch main",
+        "Your branch is ahead of 'origin/main' by 1 commit.",
+        "  (use \"git push\" to publish your local commits)",
+        "",
+        "nothing to commit, working tree clean",
+        "$ git push",
+        "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+        "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+        "   75091ce..2ce2568  main -> main"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Cambia el archivo en el editor del simulador."
+      },
+      "reto": false
+    }
+  ],
+  "simulador": {
+    "titulo": "¿Sin cuenta de GitHub?",
+    "enlace": "Abrir el simulador de Git y GitHub",
+    "instrucciones": "Haz las mismas tareas en el simulador. Tiene un GitHub simulado con una cuenta ficticia, <code>tu-usuario</code>. No pide token y no se conecta a internet. Si no hiciste el lab 19 ahí, pulsa «Reiniciar desde el lab 20»."
+  },
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: continúa con el simulador y avisa en el parqueadero de Mural. Nunca pegues tu token para pedir ayuda.",
+    "problemas": [
+      {
+        "titulo": "Git responde <code>Authentication failed</code>",
+        "texto": "La contraseña no fue aceptada. Revisa tres cosas: que el usuario sea el de GitHub, no tu correo; que pegaste el token y no tu contraseña de GitHub; y que lo pegaste una sola vez. Repite el push. Si Git no vuelve a preguntar, mira el problema siguiente."
+      },
+      {
+        "titulo": "Git no me pide el token otra vez",
+        "texto": "Tu sistema guardó una credencial. <strong>Windows:</strong> abre el Panel de control, «Cuentas de usuario», «Administrador de credenciales», «Credenciales de Windows», y quita la que dice <code>git:https://github.com</code>. <strong>macOS:</strong> abre «Acceso a Llaveros», busca <code>github.com</code> y borra esa entrada. Después repite el push."
+      },
+      {
+        "titulo": "El token venció o lo perdí",
+        "texto": "Crea uno nuevo como en la tarea 3 y borra el viejo en la misma página. Si Git sigue usando el viejo, quítalo como en el problema anterior."
+      },
+      {
+        "titulo": "Git responde <code>Repository not found</code>",
+        "texto": "La dirección tiene un error, o el repositorio no existe con ese nombre. Compárala con <code>git remote -v</code>. Para corregirla: <code>git remote set-url origin &lt;dirección correcta&gt;</code>."
+      },
+      {
+        "titulo": "Git responde <code>remote origin already exists</code>",
+        "texto": "Ya agregaste el remoto. Revisa con <code>git remote -v</code>. Si la dirección está mal, cámbiala con <code>git remote set-url origin &lt;dirección&gt;</code>."
+      },
+      {
+        "titulo": "Git responde <code>src refspec main does not match any</code>",
+        "texto": "Tu rama no se llama <code>main</code>. Mira su nombre con <code>git branch</code>. Si se llama <code>master</code>, usa ese nombre: <code>git push -u origin master</code>. Pasa si se creó el repositorio sin el ajuste del lab 17."
+      },
+      {
+        "titulo": "Git responde <code>rejected</code> y <code>fetch first</code>",
+        "texto": "El remoto tiene algo que tu repositorio no tiene: seguramente lo creaste con README. Como está casi vacío, lo más simple es borrarlo (Settings, al final, «Delete this repository») y crearlo otra vez, vacío. Después repite el push."
+      },
+      {
+        "titulo": "Git responde <code>GH007</code> y habla de un correo privado",
+        "texto": "Tu cuenta tiene activada la opción «Block command line pushes that expose my email», y tu último commit usa tu correo. En GitHub, en Settings, «Emails», copia la dirección que termina en <code>@users.noreply.github.com</code>. Configúrala con <code>git config --global user.email \"&lt;esa dirección&gt;\"</code>, haz un commit nuevo y repite el push. GitHub solo revisa el último commit."
+      },
+      {
+        "titulo": "Git responde <code>403</code>",
+        "texto": "El token no tiene permiso. Revisa que sea clásico y que tenga marcado <code>public_repo</code>. Si no, crea otro y quita el guardado."
+      },
+      {
+        "titulo": "GitHub me pide la verificación en dos pasos",
+        "texto": "Síguela con una aplicación de autenticación en tu celular. Guarda los códigos de recuperación: sin ellos, si pierdes el celular, puedes perder la cuenta. Si hoy no puedes, sigue en el simulador."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "Pega solo la dirección pública de tu repositorio. <strong>Nunca el token.</strong>",
+    "campos": [
+      {
+        "id": "repositorio",
+        "etiqueta": "Dirección de tu repositorio en GitHub",
+        "ayuda": "Cópiala de la barra del navegador. Por ejemplo: https://github.com/TU-USUARIO/lista-de-lectura. Si usaste el simulador, escribe «simulador».",
+        "tipo": "enlace"
+      },
+      {
+        "id": "push",
+        "etiqueta": "Salida de tu último <code>git push</code>",
+        "ayuda": "Desde la línea que empieza con To.",
+        "tipo": "codigo"
+      }
+    ]
+  }
+}

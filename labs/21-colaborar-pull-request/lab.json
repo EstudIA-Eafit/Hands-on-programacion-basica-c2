@@ -1,0 +1,224 @@
+{
+  "id": "21-colaborar-pull-request",
+  "titulo": "Colaborador, pull request y revisión",
+  "objetivo": "Trabajar en pareja sobre un mismo repositorio: proponer un cambio en una rama, revisarlo con criterios e integrarlo con un pull request.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "recuadro": [
+    "<strong>Trabajan en pareja, en el repositorio de una de las dos personas.</strong> Quien es dueño del repositorio invita, revisa e integra. Quien colabora propone el cambio. Elijan ahora quién es quién. Si sobra tiempo, cambien de papel con el otro repositorio.",
+    "Un <strong>pull request</strong> es una propuesta: «tengo estos commits en una rama; revísalos y, si están bien, intégralos en <code>main</code>».",
+    "Sin cuenta de GitHub: haz el laboratorio en el simulador, con el compañero simulado. Ahí haces los dos papeles."
+  ],
+  "archivos": [],
+  "tareas": [
+    {
+      "id": "invitar",
+      "papel": "dueno",
+      "resumen": "Invita a tu pareja",
+      "texto": "Invita a tu pareja como colaboradora: en tu repositorio, <strong>Settings</strong>, <strong>Collaborators</strong>, <strong>Add people</strong>.",
+      "pista": "Escribe el nombre de usuario de tu pareja, elígelo en la lista y confirma. GitHub puede pedirte la contraseña o el código de 2FA. La invitación queda pendiente hasta que tu pareja la acepte. Sin ella, tu pareja puede ver el repositorio, porque es público, pero no puede subir cambios.",
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Invita a <code>companero-simulado</code> en Settings, Collaborators. Acepta solo."
+      },
+      "reto": false
+    },
+    {
+      "id": "clonar",
+      "papel": "colaborador",
+      "resumen": "Acepta y clona",
+      "texto": "Acepta la invitación. Después sal de tu carpeta con <code>cd ..</code> y clona el repositorio de tu pareja en otra carpeta: <code>git clone &lt;dirección&gt; lista-de-mi-pareja</code>.",
+      "pista": "La invitación llega a tu correo; también puedes abrir el repositorio de tu pareja y aceptarla en el aviso de arriba. Usa otra carpeta porque tu propio repositorio ya se llama <code>lista-de-lectura</code>. <code>git clone</code> baja el repositorio completo, con toda su historia, y deja el remoto <code>origin</code> configurado. Entra en la carpeta nueva con <code>cd lista-de-mi-pareja</code>. Si Git pide usuario y token, son los tuyos.",
+      "terminal": [
+        "$ cd ..",
+        "$ git clone https://github.com/USUARIO-DE-TU-PAREJA/lista-de-lectura.git lista-de-mi-pareja",
+        "Cloning into 'lista-de-mi-pareja'...",
+        "(líneas de avance: Receiving objects, Resolving deltas…)",
+        "$ cd lista-de-mi-pareja",
+        "$ git log --oneline",
+        "2ce2568 (HEAD -> main, origin/main, origin/HEAD) Da color al título",
+        "75091ce Ignora el archivo de ejemplo",
+        "..."
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Pulsa «Te invita a su repositorio» en el compañero simulado, después «Accept invitation». Clona <code>https://github.com/companero-simulado/lista-de-lectura.git</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "rama",
+      "papel": "colaborador",
+      "resumen": "Crea una rama, agrega un libro y súbela",
+      "texto": "En el clon, crea la rama <code>agrega-libro</code> y cámbiate a ella. En <code>app.js</code>, agrega <code>\"Diario de una semilla\"</code> al final de la lista <code>libros</code>. Registra el cambio y súbelo con <code>git push -u origin agrega-libro</code>.",
+      "pista": "No olvides la coma antes del libro nuevo. Abre <code>index.html</code> en el navegador y pulsa «Contar libros» antes de registrar. La rama nueva queda en GitHub, y GitHub ofrece abrir un pull request.",
+      "terminal": [
+        "$ git branch agrega-libro",
+        "$ git switch agrega-libro",
+        "Switched to branch 'agrega-libro'",
+        "(cambia app.js)",
+        "$ git add app.js",
+        "$ git commit -m \"Agrega un libro a la lista\"",
+        "[agrega-libro c1b8bd6] Agrega un libro a la lista",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git push -u origin agrega-libro",
+        "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+        "remote:",
+        "remote: Create a pull request for 'agrega-libro' on GitHub by visiting:",
+        "remote:      https://github.com/USUARIO-DE-TU-PAREJA/lista-de-lectura/pull/new/agrega-libro",
+        "remote:",
+        "To https://github.com/USUARIO-DE-TU-PAREJA/lista-de-lectura.git",
+        " * [new branch]      agrega-libro -> agrega-libro",
+        "branch 'agrega-libro' set up to track 'origin/agrega-libro'."
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Si practicas como dueño, pulsa «Abre un pull request en tu repositorio»: el compañero hace esta tarea y la siguiente."
+      },
+      "reto": false
+    },
+    {
+      "id": "abrir-pr",
+      "papel": "colaborador",
+      "resumen": "Abre el pull request",
+      "texto": "Abre el pull request en GitHub, desde <code>agrega-libro</code> hacia <code>main</code>. En la descripción, escribe qué cambió, por qué y cómo lo probaste.",
+      "pista": "En la página del repositorio aparece un aviso amarillo con <strong>Compare &amp; pull request</strong>. Si no está, entra en <strong>Pull requests</strong>, <strong>New pull request</strong>, y elige <code>base: main</code> y <code>compare: agrega-libro</code>. Ejemplo de descripción:<br><br><em>Qué cambió:</em> agregué «Diario de una semilla» a la lista de <code>app.js</code>.<br><em>Por qué:</em> es un libro que quiero recomendar.<br><em>Cómo lo probé:</em> abrí la página, pulsé «Contar libros» y dijo que hay un libro más.<br><br>Pulsa <strong>Create pull request</strong> y avisa a tu pareja.",
+      "simulador": {
+        "nivel": "igual",
+        "nota": "En el repositorio del compañero, usa «Compare &amp; pull request»."
+      },
+      "reto": false
+    },
+    {
+      "id": "revisar",
+      "papel": "dueno",
+      "resumen": "Revisa con los criterios y comenta una línea",
+      "texto": "Revisa el pull request con los criterios de la pista. Prueba la rama en tu computador. Deja un comentario en una línea concreta, en <strong>Files changed</strong>.",
+      "pista": "<strong>Criterios de revisión:</strong><br>1. El cambio hace solo lo que dice la descripción.<br>2. Los mensajes de commit son claros.<br>3. La página carga y lo que funcionaba sigue funcionando.<br>4. No hay archivos que deberían estar ignorados.<br><br>Para probar: trae la rama con <code>git pull</code>, cámbiate con <code>git switch agrega-libro</code>, abre la página y vuelve con <code>git switch main</code>.<br><br>Para comentar: en <strong>Files changed</strong>, pasa el mouse por la línea y pulsa el <strong>+</strong> azul. Escribe una petición concreta, por ejemplo «¿Puedes agregar otro libro?», y pulsa <strong>Comment</strong> (en algunas versiones, «Add single comment»). Un buen comentario habla del código, no de la persona.",
+      "terminal": [
+        "$ git pull",
+        "From https://github.com/TU-USUARIO/lista-de-lectura",
+        " * [new branch]      agrega-libro -> origin/agrega-libro",
+        "Already up to date.",
+        "$ git switch agrega-libro",
+        "Switched to a new branch 'agrega-libro'",
+        "branch 'agrega-libro' set up to track 'origin/agrega-libro'.",
+        "(abre la página y prueba)",
+        "$ git switch main",
+        "Switched to branch 'main'",
+        "Your branch is up to date with 'origin/main'."
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Como dueño, revisa el pull request del compañero. Como colaborador, pulsa «Revisa tu pull request»: el compañero deja el comentario."
+      },
+      "reto": false
+    },
+    {
+      "id": "responder",
+      "papel": "colaborador",
+      "resumen": "Responde con un commit nuevo",
+      "texto": "Haz el ajuste en la misma rama, regístralo y súbelo con <code>git push</code>. Después responde al comentario en GitHub.",
+      "pista": "No abras otro pull request: el commit nuevo aparece solo en el mismo, porque está en la misma rama. Responde en <strong>Reply</strong>, debajo del comentario, por ejemplo: «Listo, agregué otro libro en un commit nuevo».",
+      "terminal": [
+        "(cambia app.js)",
+        "$ git add app.js",
+        "$ git commit -m \"Agrega otro libro, como pidió la revisión\"",
+        "[agrega-libro c035894] Agrega otro libro, como pidió la revisión",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git push",
+        "(líneas de avance: Enumerating objects, Counting objects, Writing objects…)",
+        "To https://github.com/USUARIO-DE-TU-PAREJA/lista-de-lectura.git",
+        "   c1b8bd6..c035894  agrega-libro -> agrega-libro"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Como dueño, pulsa «Responde a tu comentario»: el compañero sube el commit."
+      },
+      "reto": false
+    },
+    {
+      "id": "integrar",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Aprueba, integra y trae los cambios",
+        "colaborador": "Trae los cambios a tu clon"
+      },
+      "texto": "Dueño: aprueba el pull request, intégralo con <strong>Merge pull request</strong> y trae el resultado con <code>git switch main</code> y <code>git pull</code>. Abre la página. Colaborador: en tu clon, haz lo mismo, <code>git switch main</code> y <code>git pull</code>.",
+      "pista": "Para aprobar: en <strong>Files changed</strong>, pulsa <strong>Review changes</strong>, elige <strong>Approve</strong> y <strong>Submit review</strong>. Quien abrió el pull request no puede aprobarlo. Después, en <strong>Conversation</strong>, pulsa <strong>Merge pull request</strong> y <strong>Confirm merge</strong>. GitHub crea un commit que une la rama con <code>main</code>. El gráfico muestra la rama que se separó y volvió a unirse.",
+      "terminal": [
+        "$ git switch main",
+        "$ git pull",
+        "From https://github.com/TU-USUARIO/lista-de-lectura",
+        "   2ce2568..f449583  main         -> origin/main",
+        "   c1b8bd6..c035894  agrega-libro -> origin/agrega-libro",
+        "Updating 2ce2568..f449583",
+        "Fast-forward",
+        " app.js | 2 +-",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git log --oneline --graph",
+        "*   f449583 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #1 from TU-USUARIO/agrega-libro",
+        "|\\",
+        "| * c035894 (origin/agrega-libro) Agrega otro libro, como pidió la revisión",
+        "| * c1b8bd6 (agrega-libro) Agrega un libro a la lista",
+        "|/",
+        "* 2ce2568 Da color al título",
+        "..."
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Como colaborador, pulsa otra vez «Revisa tu pull request»: el compañero aprueba e integra. El dibujo del simulador puede variar un poco del de Git real."
+      },
+      "reto": false
+    }
+  ],
+  "simulador": {
+    "titulo": "¿Sin cuenta de GitHub?",
+    "enlace": "Abrir el simulador de Git y GitHub",
+    "instrucciones": "Haz el laboratorio en el simulador, con el compañero simulado. Primero como dueño, en tu repositorio. Después como colaborador, en el del compañero. Si no hiciste el lab 20 ahí, pulsa «Reiniciar desde el lab 21»."
+  },
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: continúen en el simulador y avisen en el parqueadero de Mural.",
+    "problemas": [
+      {
+        "titulo": "No encuentro a mi pareja al invitarla",
+        "texto": "Escribe su nombre de usuario exacto, no su nombre real ni su correo. Pídele que te lo dicte o que lo copie de la dirección de su perfil."
+      },
+      {
+        "titulo": "Git responde <code>destination path ... already exists</code>",
+        "texto": "Ya hay una carpeta con ese nombre. Pon otro nombre al final del <code>git clone</code>, por ejemplo <code>lista-de-mi-pareja</code>, o sal con <code>cd ..</code> a otra carpeta."
+      },
+      {
+        "titulo": "Git responde <code>403</code> o <code>Permission ... denied</code>",
+        "texto": "Todavía no eres colaborador: acepta la invitación. Si ya la aceptaste, revisa que tu token sea clásico y tenga <code>public_repo</code>."
+      },
+      {
+        "titulo": "Git responde <code>Repository not found</code>",
+        "texto": "La dirección tiene un error. Cópiala de la página del repositorio, en el botón verde <strong>Code</strong>, pestaña HTTPS."
+      },
+      {
+        "titulo": "No aparece «Compare &amp; pull request»",
+        "texto": "El aviso solo dura un rato. Entra en <strong>Pull requests</strong>, <strong>New pull request</strong>, y elige las ramas. Si tu rama no aparece, falta el <code>git push</code>."
+      },
+      {
+        "titulo": "No puedo aprobar el pull request",
+        "texto": "Quien abre un pull request no puede aprobarlo. Lo aprueba quien es dueño del repositorio."
+      },
+      {
+        "titulo": "Se abrió una pantalla extraña al hacer pull",
+        "texto": "Es un editor de texto: Git pide un mensaje para unir los cambios. Deja el que propone. En Vim, escribe <code>:wq</code> y pulsa Enter. En nano, pulsa Ctrl + O, Enter y Ctrl + X. Si es el Bloc de notas, guarda y ciérralo."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "Pega la dirección del pull request. Cada persona pega la misma. <strong>Nunca el token.</strong>",
+    "campos": [
+      {
+        "id": "pr",
+        "etiqueta": "Dirección del pull request",
+        "ayuda": "Por ejemplo: https://github.com/USUARIO/lista-de-lectura/pull/1. Si usaste el simulador, escribe «simulador».",
+        "tipo": "enlace"
+      }
+    ]
+  }
+}

@@ -28,11 +28,12 @@ previa que se actualiza mientras la persona escribe.
 14. [Registro de IA](#registro-de-ia)
 15. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
 16. [Laboratorios de Git (labs 17 a 19)](#laboratorios-de-git-labs-17-a-19)
-17. [Simulador de Git](#simulador-de-git)
-18. [Trabajo final](#trabajo-final)
-19. [Formato de labs/labs.json](#formato-de-labslabsjson)
-20. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
-21. [Límites conocidos](#límites-conocidos)
+17. [Laboratorios de GitHub (labs 20 a 22)](#laboratorios-de-github-labs-20-a-22)
+18. [Simulador de Git y GitHub](#simulador-de-git-y-github)
+19. [Trabajo final](#trabajo-final)
+20. [Formato de labs/labs.json](#formato-de-labslabsjson)
+21. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
+22. [Límites conocidos](#límites-conocidos)
 
 ---
 
@@ -42,7 +43,7 @@ previa que se actualiza mientras la persona escribe.
 /
 ├── index.html              Portada: muestra la lista de laboratorios
 ├── laboratorio.html        Página de laboratorio, la misma para todos
-├── git/simulador.html       Simulador de Git (enlazado desde los labs 17 a 19)
+├── git/simulador.html       Simulador de Git y GitHub (enlazado desde los labs 17 a 22)
 ├── trabajo-final/
 │   ├── index.html          Indicaciones del trabajo final (enlazada desde la portada)
 │   └── plantillas/         README.md, PRUEBAS.md, BITACORA.md e IA.md para descargar
@@ -97,7 +98,10 @@ previa que se actualiza mientras la persona escribe.
 │   ├── 16-regresion/                Con editor y la tabla de casos del lab 10
 │   ├── 17-instalar-git/             Encuentro 7: Git. Solo lab.json, sin archivos
 │   ├── 18-registrar-versiones/      inicio/ es el repositorio de práctica (.zip)
-│   └── 19-ramas-e-ignorar/          Los mismos archivos, como quedan tras el 18
+│   ├── 19-ramas-e-ignorar/          Los mismos archivos, como quedan tras el 18
+│   ├── 20-cuenta-token-push/        Encuentro 8: GitHub. Solo lab.json, sin archivos
+│   ├── 21-colaborar-pull-request/   En pareja: tabla de turnos
+│   └── 22-conflictos/               En pareja: el conflicto y el fork
 └── material/               Plantillas originales de clase
 ```
 
@@ -200,9 +204,12 @@ un programa pequeño que sirve las páginas como lo haría internet.
 - En el lab 17: al elegir Windows, macOS o Linux cambian los pasos, y la
   elección sigue ahí al recargar.
 - En los labs 18 y 19: el `.zip` trae la carpeta con cinco archivos.
-- En los labs 17 a 19: la evidencia se guarda y **Descargar mi trabajo** baja
-  un archivo con las tareas y la evidencia. **Abrir el simulador de Git**
-  funciona, y el simulador vuelve al laboratorio.
+- En los labs 17 a 22: la evidencia se guarda y **Descargar mi trabajo** baja
+  un archivo con las tareas y la evidencia. **Abrir el simulador** funciona, y
+  el simulador vuelve al laboratorio.
+- En los labs 20 a 22: si pegas en la evidencia algo que empieza con `ghp_`
+  seguido de muchas letras, el cuadro se borra y sale un aviso. En los labs 21
+  y 22, la tabla «Quién hace qué» lleva a cada tarea.
 - En la portada, el recuadro **Trabajo final** abre `trabajo-final/index.html`.
   Ahí el índice lleva a cada sección, el pie muestra el nombre del curso y
   las cuatro plantillas se descargan.
@@ -496,9 +503,10 @@ JSON no admite comentarios. Por eso el ejemplo de abajo está comentado con
     ]
   },
 
-  // OPCIONALES, para los labs de Git: "sistemas", "simulador", "ayuda" y
-  // "evidencia", y en cada tarea "terminal", "simulador" y "sistemas".
-  // Ver "Laboratorios de Git".
+  // OPCIONALES, para los labs de Git: "recuadro", "sistemas", "simulador",
+  // "ayuda" y "evidencia", y en cada tarea "terminal", "simulador",
+  // "sistemas", "papel" y "resumen". Ver "Laboratorios de Git" y
+  // "Laboratorios de GitHub".
 
   // OPCIONAL. Una bitácora de depuración, con una entrada por error.
   // Ver "Bitácora de depuración".
@@ -1315,8 +1323,8 @@ las pistas de su `lab.json` sigan siendo las mismas.
 
 Los labs del Encuentro 7 se hacen con Git real, en Git Bash (Windows) o
 Terminal (macOS y Linux). Quien no pueda instalarlo usa el
-[simulador](#simulador-de-git). Todo es local: GitHub, `remote`, `push` y los
-pull request son del Encuentro 8.
+[simulador](#simulador-de-git-y-github). Todo es local: GitHub, `remote`, `push`
+y los pull request son del Encuentro 8.
 
 | Lab | Archivos | Qué tiene |
 |---|---|---|
@@ -1332,7 +1340,8 @@ Todos son opcionales. Los labs que no los tienen no cambian.
 // Los archivos pueden ser [] si el laboratorio no tiene editor ni página.
 "archivos": [],
 
-// Un aviso corto al inicio, como texto sin etiquetas. Lo usa el lab 18.
+// Un aviso corto al inicio. Un texto o una lista de párrafos; puede llevar
+// etiquetas como <strong>. Lo usan los labs 18 y 20 a 22.
 "recuadro": "Todo lo que haces hoy queda en tu repositorio local...",
 
 // Opciones al inicio. La elección se guarda en el navegador.
@@ -1357,8 +1366,9 @@ Todos son opcionales. Los labs que no los tienen no cambian.
   }
 ],
 
-// Un recuadro con el enlace al simulador.
-"simulador": { "instrucciones": "Usa el simulador..." },
+// Un recuadro con el enlace al simulador. "titulo" y "enlace" son
+// opcionales: cambian el título del recuadro y el texto del botón.
+"simulador": { "instrucciones": "Usa el simulador...", "titulo": "¿Sin cuenta de GitHub?" },
 
 // «Si algo falla»: problemas que se despliegan.
 "ayuda": {
@@ -1367,7 +1377,8 @@ Todos son opcionales. Los labs que no los tienen no cambian.
 },
 
 // Cuadros para pegar la salida de la terminal. "tipo": "codigo" usa letra
-// de código. Solo para laboratorios sin editor.
+// de código; "linea", una sola línea; "enlace", una dirección (avisa si no
+// empieza con https://github.com/). Solo para laboratorios sin editor.
 "evidencia": {
   "instrucciones": "Copia lo que respondió la terminal.",
   "campos": [ { "id": "log", "etiqueta": "Salida de <code>git log</code>", "ayuda": "", "tipo": "codigo" } ]
@@ -1381,8 +1392,11 @@ Todos son opcionales. Los labs que no los tienen no cambian.
   sistema elegido en `laboratorios:<id del lab>:sistema`.
 - **Descarga:** **Descargar mi trabajo** baja `<id del lab>-mi-trabajo.html`,
   con cada tarea (hecha o pendiente) y la evidencia, con el texto escapado.
+- **Tokens:** ningún cuadro de evidencia guarda un texto que parezca un
+  token de GitHub (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_` con 10 letras o más,
+  o `github_pat_`). Se borra, sale un aviso y tampoco va en la descarga.
 - **Revisión:** `revisar_labs.py` revisa estos bloques y los archivos del
-  simulador.
+  simulador, y falla si algún lab.json tiene un texto que parezca un token.
 
 ### El repositorio de práctica
 
@@ -1417,34 +1431,141 @@ línea «Libros que quiero leer este mes.».
 
 ---
 
-## Simulador de Git
+## Laboratorios de GitHub (labs 20 a 22)
 
-`git/simulador.html` imita una terminal con pocos comandos, para quien no
-pueda instalar Git. **No es Git real**, y la página lo dice siempre arriba.
+Los labs del Encuentro 8 suben el repositorio de práctica de los labs 18 y 19
+a GitHub. Se hacen con Git real y una cuenta de GitHub. Quien no pueda o no
+quiera crear una cuenta hace todo en el
+[simulador](#simulador-de-git-y-github), que no pide cuenta ni token.
+
+| Lab | Cómo se trabaja | Qué tiene |
+|---|---|---|
+| 20 · Cuenta, token y primer push | Individual | Pasos del push por sistema operativo, «Si algo falla» y evidencia (enlace al repositorio) |
+| 21 · Colaborador, pull request y revisión | En pareja | Tabla de turnos, criterios de revisión y evidencia (enlace al pull request) |
+| 22 · Conflicto entre compañeros | En pareja | Tabla de turnos, dos retos (cambiar de papel y fork) y evidencia (enlace y texto) |
+
+Los tres tienen `"archivos": []`: no traen editor ni `.zip`.
+
+### Bloques nuevos de lab.json
+
+```jsonc
+"tareas": [
+  {
+    "id": "invitar",
+    // Quién hace la tarea: "dueno", "colaborador" o "ambos". La tarea
+    // muestra una etiqueta, y aparece la tabla «Quién hace qué».
+    "papel": "dueno",
+    // El texto corto de la tabla. Con "ambos" puede ser uno por papel:
+    // { "dueno": "Aprueba e integra", "colaborador": "Trae los cambios" }
+    "resumen": "Invita a tu pareja",
+    "texto": "...",
+    "reto": false
+  }
+],
+"evidencia": {
+  "campos": [ { "id": "pr", "etiqueta": "Dirección del pull request", "tipo": "enlace" } ]
+}
+```
+
+- **La tabla de turnos** tiene una fila por tarea con `papel` (sin los retos).
+  Quien no hace la tarea ve «Espera». Si son tres, cada persona es dueña de
+  su repositorio y colaboradora en el de la siguiente.
+- **Los marcadores de los ejemplos:** `TU-TOKEN-AQUI`, `TU-USUARIO` y
+  `USUARIO-DE-TU-PAREJA`. Ningún ejemplo muestra un token, ni uno parecido.
+- **El sitio no se conecta a GitHub** ni guarda tokens. La evidencia guarda
+  solo direcciones públicas y texto.
+
+### Para el profesor
+
+- **El token es clásico, con `public_repo` y 7 días.** El de grano fino
+  (*fine-grained*) no sirve para subir a un repositorio de otra persona
+  cuando eres colaborador, y eso pide el lab 21. Si «7 days» no aparece, la
+  pista dice que se elija *Custom*.
+- **Las salidas de las pistas son reales**, de Git 2.56, con un remoto local
+  (`git init --bare`) en lugar de GitHub y dos carpetas: dueño y
+  colaborador. La dirección se cambió por la de GitHub. Las líneas que
+  empiezan con `remote:` y las ventanas para pedir el token son de GitHub y
+  de Git Credential Manager: no se pudieron reproducir sin cuenta, y se
+  escribieron según su documentación. En una terminal de verdad también salen
+  líneas de avance («Enumerating objects…»); las pistas las resumen.
+- **`git config --global pull.rebase false` (lab 22).** Sin ese ajuste, las
+  versiones recientes de Git se niegan a hacer un pull cuando las dos ramas
+  avanzaron.
+  Git for Windows ya lo trae. El lab lo pide igual, para que todos vean lo
+  mismo.
+- **El marcador de `git pull`** termina con el identificador completo del
+  commit (40 caracteres). El de `git merge` termina con el nombre de la rama.
+- **En Windows**, Git Credential Manager abre la ventana «Connect to GitHub».
+  Las pistas piden la pestaña «Token»; entrar con el navegador también sirve.
+  Las credenciales guardadas se borran en el Administrador de credenciales de
+  Windows o en el Llavero de macOS (lo explica «Si algo falla»).
+- **Lo que depende de github.com** (menús, botones, plazos de la verificación
+  en dos pasos, edad mínima) se revisó con la documentación oficial en
+  diciembre de 2026. Si GitHub cambia sus pantallas, revisa las pistas.
+
+---
+
+## Simulador de Git y GitHub
+
+`git/simulador.html` imita una terminal con pocos comandos y un GitHub
+simulado, para quien no pueda instalar Git o no quiera crear una cuenta.
+**No es Git ni GitHub reales**, y la página lo dice siempre arriba. No se
+conecta a internet y no pide cuenta ni token.
 
 - **Comandos:** `pwd`, `ls`, `cd`, `cat`, `git --version`,
   `git config user.name` y `user.email` (solo lectura, inventados), `git init`,
   `status`, `add`, `commit -m`, `diff`, `log --oneline` (con o sin `--graph`),
-  `show`, `restore`, `branch`, `switch` y `merge` (con o sin `-m`). Para los
-  demás, explica que no están.
+  `show`, `restore`, `branch`, `switch` (también `-c`), `merge` (con o sin
+  `-m`, y `--abort`), `remote` (`add`, `-v`, `set-url`), `push` (con o sin
+  `-u`), `pull` (con o sin `origin <rama>`), `clone` y
+  `git config --global pull.rebase false`. Para los demás, explica que no
+  están. Si se pega algo que parece un token, avisa.
 - **Idioma:** las respuestas de Git van en inglés, como en Git Bash. Lo que
   agrega el simulador va en español y empieza con «Simulador:».
-- **Archivos:** lee los de `inicio/` de los labs 18 y 19. Si cambian, el
-  simulador cambia solo. Los nombres están en `ARCHIVOS_PRACTICA`.
-- **Dos puntos de partida:** desde el lab 18 (sin repositorio) y desde el
-  lab 19 (con dos commits).
+- **Archivos:** lee los de `inicio/` del lab 18. Si cambian, el simulador
+  cambia solo. Los nombres están en `ARCHIVOS_PRACTICA`. Los demás puntos de
+  partida se arman con los mismos comandos de los labs.
+- **Cuatro puntos de partida:** desde el lab 18 (sin repositorio), el lab 19
+  (con dos commits), el lab 20 (con el lab 19 hecho) y el lab 21 (con el
+  repositorio ya subido a GitHub).
+- **GitHub simulado:** la cuenta ficticia es `tu-usuario`. Se puede crear un
+  repositorio (público), ver sus archivos, commits y ramas, invitar
+  colaboradores, borrar el repositorio y hacer fork. Los pull request tienen
+  descripción, conversación, «Files changed» con comentarios por línea,
+  revisión (Comment, Approve, Request changes) y merge con confirmación. Los
+  botones están en inglés, como en github.com.
+- **Compañero simulado:** la cuenta `companero-simulado`, marcada siempre como
+  «No es una persona». Cinco botones hacen lo que haría la pareja: invitar,
+  abrir un pull request en tu repositorio, responder a tu comentario, revisar
+  tu pull request (pide un ajuste una vez, avisa si hay conflictos, aprueba e
+  integra) y cambiar el título en su `main` para provocar el conflicto del
+  lab 22.
+- **Conflictos:** `merge` y `pull` unen línea por línea, como Git. Si las dos
+  ramas cambian la misma línea, el archivo queda con los marcadores
+  `<<<<<<<`, `=======` y `>>>>>>>`, el editor lo avisa y el prompt dice
+  `MERGING`.
 - **Dos archivos de JavaScript:** `git-simulado.js` ejecuta los comandos y no
   toca la página. `simulador-git.js` muestra todo.
 - **Guardado:** en el navegador, con la clave `simulador-git:estado`.
 - **Se comparó con Git real:** las mismas órdenes en los dos, primero las de
   los labs y después miles al azar, con los mismos resultados salvo detalles
-  de mensajes poco comunes.
+  de mensajes poco comunes. Para los labs 20 a 22, con un dueño, un
+  colaborador y un remoto local: push, pull, clone, conflictos, status y
+  merge `--abort` dan lo mismo.
 
 **Lo que no hace:**
 
 - No abre la página: en esas tareas se usa `cat`.
-- No resuelve conflictos. Si dos ramas cambian el mismo archivo de forma
-  distinta, no integra y lo explica. Git real a veces une esos cambios solo.
+- **`git add` no acepta un archivo que todavía tiene marcadores de
+  conflicto.** Git real sí lo acepta; el simulador lo frena para que la
+  página no quede rota, y lo explica.
+- **El dibujo de `git log --graph`** puede ser distinto del de Git real
+  cuando las ramas se cruzan varias veces (por ejemplo, `* |` en vez de
+  `* /`). Los commits y su orden son los mismos. Por eso el lab 22 usa
+  `git log --oneline`.
+- No hay `rebase`, `stash`, `fetch` suelto, SSH ni repositorios privados. El
+  GitHub simulado no tiene Actions, Pages ni el botón para resolver
+  conflictos en el navegador.
 - No borra archivos, no tiene subcarpetas en el repositorio y de
   `.gitignore` solo entiende nombres, `*` y comentarios.
 
@@ -1603,9 +1724,9 @@ menos 4.5 a 1; si cambias un color, revisa que siga así.
 - **El registro de IA del lab 16 es el del lab 15.** Vive en el mismo
   navegador. Si la persona hizo el lab 15 en otro computador, el lab 16
   empieza con el registro vacío. Lo mismo pasa con la referencia del lab 10.
-- **El simulador no es Git.** Solo reconoce algunos comandos (ver
-  «Simulador de Git»). Lo que se hace ahí vive en un solo navegador y no pasa
-  al computador.
+- **El simulador no es Git ni GitHub.** Solo reconoce algunos comandos (ver
+  «Simulador de Git y GitHub»). Lo que se hace ahí vive en un solo
+  navegador y no pasa al computador.
 - **El editor no es VS Code.** Pinta colores, muestra números de línea y
   maneja Tab, pero no autocompleta, no cierra etiquetas solo y no marca
   errores. Si el código tiene un error, los colores pueden verse raros; el
