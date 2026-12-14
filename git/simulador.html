@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulador de Git · Laboratorios prácticos</title>
+  <title>Simulador de Git y GitHub · Laboratorios prácticos</title>
   <!-- Esta página está en una subcarpeta: por eso las rutas empiezan con ../ -->
   <link rel="stylesheet" href="../assets/css/sitio.css">
   <!-- Va aquí, y no al final, para aplicar el tema claro u oscuro antes de mostrar la página -->
@@ -24,15 +24,16 @@
 
   <!-- Siempre visible: se queda arriba al bajar por la página -->
   <p class="aviso-simulador">
-    <strong>Simulador de práctica.</strong> No es Git real; solo reconoce algunos comandos.
+    <strong>Simulador de práctica. No es Git ni GitHub reales.</strong> Solo reconoce algunos comandos y no se conecta a internet.
   </p>
 
   <main id="contenido" class="contenedor-ancho simulador">
 
-    <h1>Simulador de Git</h1>
+    <h1>Simulador de Git y GitHub</h1>
     <p>
-      Sirve para practicar los labs 18 y 19 si no puedes instalar Git. Trae los mismos
-      archivos del repositorio de práctica. Lo que haces se guarda solo en este navegador.
+      Sirve para practicar los labs 18 a 22 si no puedes instalar Git o no quieres crear una
+      cuenta de GitHub. Trae los mismos archivos del repositorio de práctica. No pide cuenta,
+      contraseña ni token. Lo que haces se guarda solo en este navegador.
     </p>
 
     <!-- Mensaje que solo aparece si los archivos no se pueden cargar -->
@@ -63,6 +64,7 @@
 
       <section class="simulador-zonas" aria-labelledby="titulo-zonas">
         <h2 id="titulo-zonas">Las tres zonas</h2>
+        <p class="nota" id="carpeta-actual"></p>
         <div class="zonas">
           <section class="zona" aria-labelledby="titulo-zona-carpeta">
             <h3 id="titulo-zona-carpeta">1. Carpeta de trabajo</h3>
@@ -91,12 +93,18 @@
 
       <section class="simulador-editor" aria-labelledby="titulo-archivos">
         <h2 id="titulo-archivos">Editor de archivos</h2>
+        <p class="nota" id="carpeta-editor"></p>
         <div class="campo-archivo">
           <label for="elegir-archivo">Archivo</label>
           <select id="elegir-archivo"></select>
         </div>
         <label for="cuadro-archivo">Contenido</label>
-        <textarea id="cuadro-archivo" class="cuadro-codigo" rows="12" spellcheck="false" autocapitalize="off"></textarea>
+        <textarea id="cuadro-archivo" class="cuadro-codigo" rows="12" spellcheck="false" autocapitalize="off" aria-describedby="aviso-marcadores"></textarea>
+        <p class="aviso-marcadores" id="aviso-marcadores" hidden>
+          Este archivo tiene marcadores de conflicto. Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> y
+          <code>=======</code> está tu versión; entre <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>,
+          la otra. Deja el texto acordado y borra las tres líneas de marcadores.
+        </p>
         <div class="acciones">
           <button type="button" id="boton-guardar-archivo">Guardar archivo</button>
         </div>
@@ -108,12 +116,46 @@
         </form>
       </section>
 
+      <section class="simulador-github" aria-labelledby="titulo-github">
+        <h2 id="titulo-github">GitHub simulado</h2>
+        <p class="nota">
+          Imita lo esencial de github.com, con sus botones en inglés. Tu cuenta ficticia es
+          <strong>tu-usuario</strong>. Aquí no hay contraseña ni token, y nada sale de este navegador.
+        </p>
+        <p class="nota" id="estado-github" aria-live="polite"></p>
+        <!-- simulador-git.js dibuja aquí los repositorios y los pull requests -->
+        <div id="vista-github"></div>
+      </section>
+
+      <section class="simulador-companero" aria-labelledby="titulo-companero">
+        <h2 id="titulo-companero">Compañero simulado</h2>
+        <p>
+          <strong>No es una persona.</strong> Su cuenta es <code>companero-simulado</code> y hace lo que
+          haría tu pareja en los labs 21 y 22. Pulsa un botón cuando el laboratorio lo pida.
+        </p>
+        <dl class="acciones-companero">
+          <dt><button type="button" class="boton-secundario" data-accion="invita">Te invita a su repositorio</button></dt>
+          <dd>Lab 21, como colaborador: crea su repositorio y te invita.</dd>
+          <dt><button type="button" class="boton-secundario" data-accion="abrePR">Abre un pull request en tu repositorio</button></dt>
+          <dd>Lab 21, como dueño: agrega un libro en una rama. Antes, invítalo en Settings.</dd>
+          <dt><button type="button" class="boton-secundario" data-accion="responde">Responde a tu comentario</button></dt>
+          <dd>Lab 21, como dueño: sube un commit con el ajuste que pediste.</dd>
+          <dt><button type="button" class="boton-secundario" data-accion="revisa">Revisa tu pull request</button></dt>
+          <dd>Labs 21 y 22, como colaborador: comenta, aprueba o avisa si hay conflictos.</dd>
+          <dt><button type="button" class="boton-secundario" data-accion="titulo">Cambia el título en su main</button></dt>
+          <dd>Lab 22: cambia la misma línea que vas a cambiar tú, para provocar el conflicto.</dd>
+        </dl>
+        <p class="nota" id="estado-companero" aria-live="polite"></p>
+      </section>
+
       <section class="simulador-reinicio" aria-labelledby="titulo-reinicio">
         <h2 id="titulo-reinicio">Empezar de nuevo</h2>
         <p>Borra lo que hiciste en el simulador y vuelve a un punto de partida.</p>
         <div class="acciones">
           <button type="button" id="boton-reinicio-18" class="boton-secundario">Reiniciar desde el lab 18 (sin repositorio)</button>
           <button type="button" id="boton-reinicio-19" class="boton-secundario">Reiniciar desde el lab 19 (con dos commits)</button>
+          <button type="button" id="boton-reinicio-20" class="boton-secundario">Reiniciar desde el lab 20 (con el lab 19 hecho)</button>
+          <button type="button" id="boton-reinicio-21" class="boton-secundario">Reiniciar desde el lab 21 (ya conectado con GitHub)</button>
         </div>
         <p class="nota" id="estado-reinicio" aria-live="polite"></p>
       </section>

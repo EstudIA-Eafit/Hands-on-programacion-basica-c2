@@ -1,0 +1,289 @@
+{
+  "id": "22-conflictos",
+  "titulo": "Conflicto entre compañeros",
+  "objetivo": "Provocar un conflicto a propósito, leer sus marcadores, acordar una solución con tu pareja y terminar el pull request.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "recuadro": [
+    "<strong>Un conflicto no es un error.</strong> Pasa cuando dos personas cambian la misma línea. Git no sabe cuál dejar y pregunta. La respuesta la deciden ustedes, conversando.",
+    "Sigan con los mismos papeles y el mismo repositorio del lab 21. Sin cuenta de GitHub: en el simulador eres colaborador, y el compañero simulado hace lo del dueño."
+  ],
+  "archivos": [],
+  "tareas": [
+    {
+      "id": "titulo-dueno",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Trae main, cambia el título y súbelo",
+        "colaborador": "Trae main, antes que el dueño"
+      },
+      "texto": "Los dos: <code>git switch main</code> y <code>git pull</code>. Después, el dueño cambia el <code>&lt;h1&gt;</code> de <code>index.html</code> por «Lecturas de diciembre», lo registra y hace <code>git push</code>.",
+      "pista": "Primero los dos se ponen al día con el merge del lab 21. El colaborador hace su pull antes de que el dueño suba el cambio. Después, el colaborador no vuelve a hacer pull: así sus versiones se separan.",
+      "terminal": [
+        "Dueño:",
+        "$ git switch main",
+        "$ git pull",
+        "Already up to date.",
+        "(cambia index.html)",
+        "$ git add index.html",
+        "$ git commit -m \"Cambia el título de la página\"",
+        "[main 8324c2d] Cambia el título de la página",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git push",
+        "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+        "   f449583..8324c2d  main -> main"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "En tu clon, <code>git switch main</code> y <code>git pull</code>. Después pulsa «Cambia el título en su main»."
+      },
+      "reto": false
+    },
+    {
+      "id": "titulo-colaborador",
+      "papel": "colaborador",
+      "resumen": "Sin pull: rama, otro título y pull request",
+      "texto": "Sin hacer pull, crea la rama <code>otro-titulo</code>. Cambia la misma línea por «Mis libros favoritos», regístrala, súbela con <code>git push -u origin otro-titulo</code> y abre un pull request.",
+      "pista": "Tu rama sale de tu <code>main</code>, que todavía tiene el título viejo. En la descripción del pull request, cuenta qué título propones y por qué.",
+      "terminal": [
+        "$ git branch otro-titulo",
+        "$ git switch otro-titulo",
+        "Switched to branch 'otro-titulo'",
+        "(cambia index.html)",
+        "$ git add index.html",
+        "$ git commit -m \"Propone otro título\"",
+        "[otro-titulo 55b7b20] Propone otro título",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git push -u origin otro-titulo",
+        "...",
+        " * [new branch]      otro-titulo -> otro-titulo",
+        "branch 'otro-titulo' set up to track 'origin/otro-titulo'."
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "En la carpeta <code>lista-de-mi-pareja</code>. Abre el pull request en el repositorio del compañero."
+      },
+      "reto": false
+    },
+    {
+      "id": "ver-conflicto",
+      "papel": "ambos",
+      "resumen": "Miren el aviso de conflicto",
+      "texto": "Miren el pull request en GitHub. Abajo dice que la rama tiene conflictos y no deja integrar.",
+      "pista": "El aviso dice <em>This branch has conflicts that must be resolved</em> y nombra <code>index.html</code>. GitHub ofrece un botón para resolverlo en el navegador: hoy no lo usen. Lo resuelve el colaborador en su computador, para ver cómo funciona.",
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Pulsa «Revisa tu pull request»: el compañero ve el conflicto y deja un comentario."
+      },
+      "reto": false
+    },
+    {
+      "id": "pull-main",
+      "papel": "colaborador",
+      "resumen": "Trae main a tu rama",
+      "texto": "En tu rama <code>otro-titulo</code>, escribe una vez <code>git config --global pull.rebase false</code>. Después trae los cambios con <code>git pull origin main</code>.",
+      "pista": "<code>pull.rebase false</code> le dice a Git que una los cambios con un merge, como en el lab 19. Git for Windows ya viene así; en macOS y Linux, sin ese ajuste, Git se niega con <code>Need to specify how to reconcile divergent branches</code>. <code>git pull origin main</code> trae el <code>main</code> de GitHub y trata de unirlo con tu rama. Como los dos cambiaron la misma línea, se detiene.",
+      "terminal": [
+        "$ git config --global pull.rebase false",
+        "$ git pull origin main",
+        "From https://github.com/USUARIO-DE-TU-PAREJA/lista-de-lectura",
+        " * branch            main       -> FETCH_HEAD",
+        "   f449583..8324c2d  main       -> origin/main",
+        "Auto-merging index.html",
+        "CONFLICT (content): Merge conflict in index.html",
+        "Automatic merge failed; fix conflicts and then commit the result.",
+        "$ git status",
+        "On branch otro-titulo",
+        "Your branch is up to date with 'origin/otro-titulo'.",
+        "",
+        "You have unmerged paths.",
+        "  (fix conflicts and run \"git commit\")",
+        "  (use \"git merge --abort\" to abort the merge)",
+        "",
+        "Unmerged paths:",
+        "  (use \"git add <file>...\" to mark resolution)",
+        "\tboth modified:   index.html",
+        "",
+        "no changes added to commit (use \"git add\" and/or \"git commit -a\")"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "marcadores",
+      "papel": "colaborador",
+      "resumen": "Reconoce los marcadores",
+      "texto": "Abre <code>index.html</code> en tu editor y busca los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.",
+      "pista": "Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> y <code>=======</code> está tu versión: la de tu rama. Entre <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> está la que llegó de <code>main</code>. El código largo del final identifica ese commit: el tuyo será otro. El resto del archivo no cambió.",
+      "terminal": [
+        "  <main>",
+        "<<<<<<< HEAD",
+        "    <h1>Mis libros favoritos</h1>",
+        "=======",
+        "    <h1>Lecturas de diciembre</h1>",
+        ">>>>>>> 8324c2da7e82d81f1edc7a5cfef64845d258c8f5",
+        "    <p>Libros que quiero leer este mes.</p>"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "El editor del simulador avisa cuando un archivo tiene marcadores."
+      },
+      "reto": false
+    },
+    {
+      "id": "acordar",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Acuerda el título con tu pareja",
+        "colaborador": "Acuerda el título y edita el archivo"
+      },
+      "texto": "Conversen y acuerden el título. El colaborador deja una sola línea <code>&lt;h1&gt;</code> con ese título, borra las tres líneas de marcadores y guarda.",
+      "pista": "Pueden elegir uno de los dos o escribir uno nuevo, por ejemplo «Mis libros favoritos de diciembre». Borra las líneas completas de <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Si queda un marcador, Git lo acepta igual y la página lo muestra como texto.",
+      "simulador": {
+        "nivel": "parte",
+        "nota": "No hay con quién conversar: elige tú el título. Si dejas un marcador, el simulador no acepta el <code>git add</code>; Git real sí lo aceptaría."
+      },
+      "reto": false
+    },
+    {
+      "id": "probar",
+      "papel": "colaborador",
+      "resumen": "Abre la página y revísala",
+      "texto": "Abre <code>index.html</code> en el navegador y comprueba que el título es el acordado y que no se ven marcadores.",
+      "pista": "Revisa también que aparezcan los libros y que «Contar libros» funcione. Si ves <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> en la página, falta borrar un marcador.",
+      "simulador": {
+        "nivel": "parte",
+        "nota": "No abre la página. Escribe <code>cat index.html</code> y revisa el título."
+      },
+      "reto": false
+    },
+    {
+      "id": "terminar",
+      "papel": "colaborador",
+      "resumen": "Registra y sube la solución",
+      "texto": "Registra la solución con <code>git add index.html</code> y <code>git commit</code>, y súbela con <code>git push</code>. En GitHub, el pull request ya no tiene conflictos.",
+      "pista": "<code>git add</code> le dice a Git que el conflicto está resuelto. El commit une las dos historias: por eso tiene dos padres. Recarga el pull request: ahora dice que se puede integrar.",
+      "terminal": [
+        "$ git add index.html",
+        "$ git status",
+        "On branch otro-titulo",
+        "Your branch is up to date with 'origin/otro-titulo'.",
+        "",
+        "All conflicts fixed but you are still merging.",
+        "  (use \"git commit\" to conclude merge)",
+        "",
+        "Changes to be committed:",
+        "\tmodified:   index.html",
+        "$ git commit -m \"Acuerda el título con mi pareja\"",
+        "[otro-titulo 8e6a7f8] Acuerda el título con mi pareja",
+        "$ git push",
+        "...",
+        "To https://github.com/USUARIO-DE-TU-PAREJA/lista-de-lectura.git",
+        "   55b7b20..8e6a7f8  otro-titulo -> otro-titulo"
+      ],
+      "simulador": {
+        "nivel": "igual"
+      },
+      "reto": false
+    },
+    {
+      "id": "integrar",
+      "papel": "dueno",
+      "resumen": "Revisa, integra y trae los cambios",
+      "texto": "Revisa el pull request con los criterios del lab 21, apruébalo, intégralo y trae el resultado con <code>git pull</code>.",
+      "pista": "<strong>Criterios de revisión:</strong><br>1. El cambio hace solo lo que dice la descripción.<br>2. Los mensajes de commit son claros.<br>3. La página carga y lo que funcionaba sigue funcionando.<br>4. No hay archivos que deberían estar ignorados.<br><br>Después del pull, abre la página: tiene el título acordado. El colaborador también puede hacer <code>git switch main</code> y <code>git pull</code> en su clon.",
+      "terminal": [
+        "$ git pull",
+        "From https://github.com/TU-USUARIO/lista-de-lectura",
+        "   8324c2d..37af8b4  main        -> origin/main",
+        " * [new branch]      otro-titulo -> origin/otro-titulo",
+        "Updating 8324c2d..37af8b4",
+        "Fast-forward",
+        " index.html | 2 +-",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)"
+      ],
+      "simulador": {
+        "nivel": "igual",
+        "nota": "Pulsa «Revisa tu pull request»: el compañero aprueba e integra. Después, <code>git switch main</code> y <code>git pull</code>."
+      },
+      "reto": false
+    },
+    {
+      "id": "cambiar-papel",
+      "papel": "ambos",
+      "texto": "Si hay tiempo, cambien de papel y repitan el conflicto en el repositorio de la otra persona.",
+      "pista": "Quien era colaborador ahora es dueño: invita a su pareja como en el lab 21, tarea 1, y siguen desde la tarea 1 de este laboratorio.",
+      "simulador": {
+        "nivel": "no",
+        "nota": "En el simulador solo eres colaborador en este laboratorio."
+      },
+      "reto": true
+    },
+    {
+      "id": "fork",
+      "texto": "Haz un fork del repositorio de alguien del grupo que no sea tu pareja, cambia algo en tu copia y abre un pull request al original.",
+      "pista": "Un fork es una copia del repositorio en tu cuenta. Sirve para proponer cambios cuando no eres colaborador. En el repositorio de esa persona, pulsa <strong>Fork</strong> y <strong>Create fork</strong>. Clona tu fork en otra carpeta, crea una rama, registra y haz push. Después abre el pull request: GitHub muestra <strong>compare across forks</strong>, con el repositorio original como base. La otra persona lo revisa con los criterios del lab 21.",
+      "simulador": {
+        "nivel": "igual",
+        "nota": "En el repositorio del compañero, pulsa «Fork»."
+      },
+      "reto": true
+    }
+  ],
+  "simulador": {
+    "titulo": "¿Sin cuenta de GitHub?",
+    "enlace": "Abrir el simulador de Git y GitHub",
+    "instrucciones": "En el simulador eres colaborador en el repositorio del compañero simulado, que hace lo del dueño. Si no hiciste el lab 21 ahí, pulsa «Reiniciar desde el lab 21», acepta la invitación del compañero y clona su repositorio."
+  },
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: continúen en el simulador y avisen en el parqueadero de Mural.",
+    "problemas": [
+      {
+        "titulo": "Git responde <code>Need to specify how to reconcile divergent branches</code>",
+        "texto": "Falta el ajuste de la tarea 4. Escribe <code>git config --global pull.rebase false</code> y repite <code>git pull origin main</code>."
+      },
+      {
+        "titulo": "Quiero empezar el merge otra vez",
+        "texto": "Escribe <code>git merge --abort</code>. Tu rama vuelve a como estaba antes del pull, sin marcadores. Después repite <code>git pull origin main</code>."
+      },
+      {
+        "titulo": "Git responde <code>You have not concluded your merge</code>",
+        "texto": "Todavía estás en medio del merge. Termina con <code>git add index.html</code> y <code>git commit</code>, o cancélalo con <code>git merge --abort</code>."
+      },
+      {
+        "titulo": "No hubo conflicto",
+        "texto": "Seguramente el colaborador hizo pull después del cambio del dueño, o cambiaron líneas distintas. Revisen que los dos cambiaran la misma línea del <code>&lt;h1&gt;</code> y repitan con otro título."
+      },
+      {
+        "titulo": "Git responde <code>rejected</code> y <code>fetch first</code>",
+        "texto": "GitHub tiene commits que tú no tienes. Haz <code>git pull</code> y después repite el <code>git push</code>."
+      },
+      {
+        "titulo": "GitHub sigue diciendo que hay conflictos",
+        "texto": "Falta el <code>git push</code> de la solución, o lo hiciste en otra rama. Revisa con <code>git status</code> que estás en <code>otro-titulo</code>."
+      },
+      {
+        "titulo": "Se abrió una pantalla extraña al hacer commit o pull",
+        "texto": "Es un editor de texto: Git pide un mensaje. Deja el que propone. En Vim, escribe <code>:wq</code> y pulsa Enter. En nano, pulsa Ctrl + O, Enter y Ctrl + X. Si es el Bloc de notas, guarda y ciérralo."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "Pega la dirección del pull request y cuenta qué título quedó. <strong>Nunca el token.</strong>",
+    "campos": [
+      {
+        "id": "pr",
+        "etiqueta": "Dirección del pull request con el conflicto resuelto",
+        "ayuda": "Si usaste el simulador, escribe «simulador».",
+        "tipo": "enlace"
+      },
+      {
+        "id": "titulo",
+        "etiqueta": "Qué título quedó y por qué",
+        "ayuda": "Cómo lo acordaron con tu pareja."
+      }
+    ]
+  }
+}

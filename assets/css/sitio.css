@@ -258,6 +258,82 @@ iframe:focus-visible {
   background-color: var(--fondo-suave);
 }
 
+.recuadro-inicio p {
+  margin: 0;
+}
+
+.recuadro-inicio p + p {
+  margin-top: 0.5rem;
+}
+
+/* Labs 21 y 22: quién hace cada tarea */
+.turnos {
+  max-width: 45rem;
+  margin-bottom: 1.5rem;
+}
+
+.turnos h2 {
+  font-size: 1.2rem;
+}
+
+.tabla-turnos {
+  overflow-x: auto;
+}
+
+.tabla-turnos table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-turnos th,
+.tabla-turnos td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--linea);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-turnos thead th {
+  background-color: var(--fondo-suave);
+}
+
+.tabla-turnos th[scope="row"] {
+  width: 3.5rem;
+  text-align: center;
+}
+
+.turno-espera {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* El papel de cada tarea: dueño, colaborador o los dos */
+.papel {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.papel-dueno {
+  color: var(--principal);
+}
+
+.papel-colaborador {
+  color: var(--reto);
+}
+
+/* Aviso bajo un campo de la evidencia: token o enlace dudoso */
+.aviso-campo {
+  margin: 0.4rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 5px solid var(--error-texto);
+  background-color: var(--error-fondo);
+  color: var(--error-texto);
+}
+
 .pasos li {
   margin-bottom: 0.25rem;
 }
@@ -1110,7 +1186,7 @@ h2:focus-visible {
 }
 
 
-/* ---------- Labs de Git (17 a 19) ---------- */
+/* ---------- Labs de Git y GitHub (17 a 22) ---------- */
 
 /* Elegir el sistema operativo: botones de opción que parecen pestañas */
 .sistemas fieldset {
@@ -1244,7 +1320,7 @@ html:has(.aviso-simulador) {
 .simulador-cuerpo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "terminal" "zonas" "ramas" "editor" "reinicio";
+  grid-template-areas: "terminal" "zonas" "ramas" "editor" "github" "companero" "reinicio";
   gap: 1.5rem;
 }
 
@@ -1257,6 +1333,8 @@ html:has(.aviso-simulador) {
 .simulador-ramas { grid-area: ramas; }
 .simulador-editor { grid-area: editor; }
 .simulador-reinicio { grid-area: reinicio; }
+.simulador-github { grid-area: github; }
+.simulador-companero { grid-area: companero; }
 
 /* La terminal es oscura en los dos temas, como la de Git Bash */
 .terminal {
@@ -1400,6 +1478,7 @@ html:has(.aviso-simulador) {
 
 .estado-nuevo { border-left-color: var(--reto); }
 .estado-preparado { border-left-color: var(--principal); }
+.estado-conflicto { border-left-color: var(--error-texto); color: var(--error-texto); font-weight: bold; }
 
 /* El dibujo y la lista van lado a lado, con filas de la misma altura
    (ALTO_FILA en simulador-git.js) */
@@ -1470,6 +1549,13 @@ html:has(.aviso-simulador) {
   color: var(--sobre-principal);
 }
 
+/* origin/main: dónde estaba GitHub la última vez */
+.rama-remota {
+  border-style: dashed;
+  border-color: var(--texto-suave);
+  color: var(--texto-suave);
+}
+
 /* Editor del simulador */
 .simulador-editor label {
   display: block;
@@ -1496,6 +1582,388 @@ html:has(.aviso-simulador) {
 
 .campo-archivo {
   margin-bottom: 0.75rem;
+}
+
+.aviso-marcadores {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 5px solid var(--error-texto);
+  background-color: var(--error-fondo);
+  color: var(--error-texto);
+}
+
+/* GitHub simulado y compañero simulado */
+.simulador-github,
+.simulador-companero {
+  padding: 1rem;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+}
+
+/* El compañero se distingue a simple vista: no es una persona */
+.simulador-companero {
+  border-style: dashed;
+  border-color: var(--reto);
+  background-color: var(--fondo-suave);
+}
+
+.simulador-github button,
+.simulador-companero button {
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--principal);
+  border-radius: 6px;
+  background-color: var(--principal);
+  color: var(--sobre-principal);
+  cursor: pointer;
+}
+
+.simulador-github button:hover,
+.simulador-companero button:hover {
+  border-color: var(--principal-hover);
+  background-color: var(--principal-hover);
+}
+
+.simulador-github .boton-secundario,
+.simulador-companero .boton-secundario {
+  background-color: var(--fondo);
+  color: var(--principal);
+}
+
+.simulador-github .boton-secundario:hover,
+.simulador-companero .boton-secundario:hover {
+  background-color: var(--fondo-suave);
+  color: var(--principal-hover);
+}
+
+/* Un botón que se ve como enlace: abre un repositorio, un archivo o un pull request */
+.simulador-github .enlace-boton {
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--principal);
+  text-align: left;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.simulador-github .enlace-boton:hover {
+  background: none;
+  color: var(--principal-hover);
+}
+
+.simulador-github .enlace-boton[aria-current] {
+  font-weight: bold;
+}
+
+.github-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.github-etiqueta {
+  margin: 0;
+  font-weight: bold;
+}
+
+.github-repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.github-vista h3 {
+  margin: 1rem 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.github-vista h4 {
+  margin: 1rem 0 0.5rem;
+}
+
+.github-invitacion,
+.github-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--reto);
+  border-radius: 6px;
+  background-color: var(--fondo-suave);
+}
+
+.github-invitacion p,
+.github-banner p {
+  margin: 0;
+}
+
+.github-direccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.github-direccion code {
+  overflow-wrap: anywhere;
+}
+
+.github-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1rem 0 0.75rem;
+  border-bottom: 2px solid var(--linea);
+}
+
+.simulador-github .boton-pestana {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--texto);
+}
+
+.simulador-github .boton-pestana:hover {
+  background-color: var(--fondo-suave);
+  color: var(--texto);
+}
+
+.simulador-github .boton-pestana[aria-pressed="true"] {
+  border-bottom-color: var(--principal);
+  font-weight: bold;
+}
+
+.campo-github {
+  margin-bottom: 0.75rem;
+}
+
+.campo-github label {
+  display: block;
+  font-weight: bold;
+}
+
+.campo-github .nota {
+  margin: 0.1rem 0 0.25rem;
+}
+
+.campo-github input,
+.campo-github select,
+.campo-github textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.github-opciones {
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.github-opciones label {
+  display: block;
+  padding: 0.2rem 0;
+}
+
+.github-archivos,
+.github-commits,
+.github-ramas,
+.github-prs,
+.github-conversacion {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.github-archivos li,
+.github-commits li,
+.github-ramas li,
+.github-prs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--linea);
+}
+
+.github-commits li {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.github-codigo,
+.github-linea {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background-color: var(--fondo-suave);
+  font-size: 0.85rem;
+}
+
+.github-codigo:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.github-conversacion > li {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.github-conversacion > .github-evento {
+  border-style: dashed;
+  color: var(--texto-suave);
+}
+
+.github-autor {
+  margin: 0;
+  font-weight: bold;
+}
+
+.github-texto {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.github-responder summary {
+  margin-top: 0.4rem;
+  cursor: pointer;
+  color: var(--principal);
+  text-decoration: underline;
+}
+
+.github-revision,
+.github-merge {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--linea);
+  border-radius: 8px;
+}
+
+.github-revision h4 {
+  margin-top: 0;
+}
+
+.github-merge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: var(--principal);
+}
+
+.github-merge p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.github-merge-conflicto {
+  border-color: var(--error-texto);
+}
+
+.github-merge-conflicto .github-autor {
+  color: var(--error-texto);
+}
+
+/* Files changed: una fila por línea */
+.github-diff {
+  overflow-x: auto;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+/* El botón + va primero, para que se vea siempre, aunque la línea sea larga */
+.github-diff-fila {
+  display: grid;
+  grid-template-columns: 2.2rem 2.5rem 1.2rem minmax(max-content, 1fr);
+  align-items: center;
+  min-width: max-content;
+}
+
+.github-diff-fila > .diff-numero { grid-column: 2; grid-row: 1; }
+.github-diff-fila > .diff-signo { grid-column: 3; grid-row: 1; }
+.github-diff-fila > .diff-codigo { grid-column: 4; grid-row: 1; }
+.github-diff-fila > .diff-comentar { grid-column: 1; grid-row: 1; justify-self: center; }
+
+.diff-numero {
+  padding-right: 0.4rem;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+.diff-codigo {
+  padding: 0.1rem 0.25rem;
+  background: none;
+  white-space: pre;
+}
+
+.diff-agregada { background-color: rgba(46, 160, 67, 0.15); }
+.diff-quitada { background-color: rgba(248, 81, 73, 0.15); }
+
+.simulador-github .diff-comentar {
+  padding: 0 0.4rem;
+  line-height: 1.4;
+}
+
+.diff-nota,
+.diff-formulario {
+  margin: 0.25rem 0.5rem 0.5rem 5.9rem;
+  padding: 0.4rem 0.6rem;
+  border-left: 4px solid var(--principal);
+  background-color: var(--fondo-suave);
+  font-family: Arial, sans-serif;
+  white-space: pre-wrap;
+}
+
+.acciones-companero {
+  margin: 0;
+}
+
+.acciones-companero dt {
+  margin-top: 0.75rem;
+}
+
+.acciones-companero dd {
+  margin: 0.25rem 0 0;
+  color: var(--texto-suave);
+}
+
+.estado-ok,
+.estado-problema {
+  padding-left: 0.5rem;
+  border-left: 4px solid var(--principal);
+  color: var(--texto);
+}
+
+.estado-problema {
+  border-left-color: var(--error-texto);
+}
+
+.estado-ok:empty,
+.estado-problema:empty {
+  border: 0;
 }
 
 select:focus-visible,
@@ -1612,7 +2080,7 @@ select:focus-visible,
   /* Simulador: la terminal y el editor a la izquierda, el esquema a la derecha */
   .simulador-cuerpo {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "terminal zonas" "editor ramas" "reinicio reinicio";
+    grid-template-areas: "terminal zonas" "editor ramas" "github github" "companero reinicio";
   }
 }
 

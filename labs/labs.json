@@ -153,6 +153,30 @@
       "duracion": "75 minutos",
       "nivel": "Básico",
       "carpeta": "19-ramas-e-ignorar"
+    },
+    {
+      "id": "20-cuenta-token-push",
+      "titulo": "Cuenta, token y primer push",
+      "descripcion": "Crea tu cuenta de GitHub y un token, conecta tu repositorio con uno remoto y sube tus commits. Trae un simulador por si no quieres crear cuenta.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "20-cuenta-token-push"
+    },
+    {
+      "id": "21-colaborar-pull-request",
+      "titulo": "Colaborador, pull request y revisión",
+      "descripcion": "En pareja: invita a un colaborador, propón un cambio en una rama y revísalo con criterios antes de integrarlo.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "21-colaborar-pull-request"
+    },
+    {
+      "id": "22-conflictos",
+      "titulo": "Conflicto entre compañeros",
+      "descripcion": "En pareja: provoca un conflicto, lee sus marcadores, acuerden una solución y terminen el pull request.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "22-conflictos"
     }
   ]
 }

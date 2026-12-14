@@ -42,8 +42,31 @@
           <dd id="nivel-lab"></dd>
         </dl>
 
-        <!-- Solo en laboratorios con "recuadro" en lab.json (lab 18) -->
-        <p class="recuadro-inicio" id="recuadro-lab" hidden></p>
+        <!-- Solo en laboratorios con "recuadro" en lab.json (labs 18 y 20 a 22) -->
+        <div class="recuadro-inicio" id="recuadro-lab" hidden></div>
+
+        <!-- Solo en laboratorios en pareja (labs 21 y 22): quién hace cada tarea.
+             laboratorio.js crea una fila por tarea, según su "papel" en lab.json. -->
+        <section class="turnos" id="seccion-turnos" aria-labelledby="titulo-turnos" hidden>
+          <h2 id="titulo-turnos">Quién hace qué</h2>
+          <p>
+            Sigan los turnos en orden. Quien espera, mira la pantalla de su pareja.
+            Si son tres, cada persona es dueña de su repositorio y colaboradora
+            en el de la siguiente, en círculo.
+          </p>
+          <div class="tabla-turnos" tabindex="0" role="region" aria-labelledby="titulo-turnos">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Turno</th>
+                  <th scope="col">Como dueño</th>
+                  <th scope="col">Como colaborador</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-turnos"></tbody>
+            </table>
+          </div>
+        </section>
 
         <p class="nota" id="nota-editor">
           Escribe en el editor y mira el resultado: se actualiza solo,
@@ -152,7 +175,7 @@
               </p>
             </section>
 
-            <!-- Solo en laboratorios con "simulador" en lab.json (labs 17 a 19) -->
+            <!-- Solo en laboratorios con "simulador" en lab.json (labs 17 a 22) -->
             <section class="pagina-errores" id="seccion-simulador" aria-labelledby="titulo-simulador" hidden>
               <h2 id="titulo-simulador">¿No puedes instalar Git?</h2>
               <p id="instrucciones-simulador"></p>
@@ -296,7 +319,7 @@
           </p>
         </section>
 
-        <!-- Solo en laboratorios con "evidencia" en lab.json (labs 17 a 19).
+        <!-- Solo en laboratorios con "evidencia" en lab.json (labs 17 a 22).
              laboratorio.js crea un cuadro por cada dato que se pide. -->
         <section class="bitacora" id="seccion-evidencia" aria-labelledby="titulo-evidencia" hidden>
           <h2 id="titulo-evidencia">Evidencia</h2>
