@@ -1,0 +1,245 @@
+{
+  "id": "25-local-frente-a-publicado",
+  "titulo": "Local frente a publicado",
+  "objetivo": "Encontrar dos errores que en tu computador no se notan igual que en el sitio publicado, explicarlos con Network y corregirlos.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "recuadro": [
+    "<strong>Hoy vas a publicar dos errores a propósito.</strong> Sigue las rutas tal como aparecen en las tareas, aunque veas el problema. Las corriges en la tarea 8.",
+    "Hay dos esperas de hasta 10 minutos, mientras GitHub publica. Aprovéchalas: en la primera empieza la bitácora; en la segunda, haz la prueba de la tarea 10.",
+    "Si no pudiste publicar en el lab 24, haz los cambios en tu repositorio y mira los errores en el sitio de tu pareja."
+  ],
+  "turnos": "Cada persona trabaja en su propio repositorio, como dueña, y revisa el de su pareja, como colaboradora. Las dos avanzan a la vez. Si son tres, cada persona revisa a la siguiente, en círculo.",
+  "archivos": [],
+  "tareas": [
+    {
+      "id": "rama",
+      "papel": "dueno",
+      "resumen": "Crea la rama portada",
+      "texto": "Actualiza <code>main</code> y crea la rama <code>portada</code>.",
+      "pista": "Igual que en los labs anteriores: primero <code>main</code> al día, después la rama.",
+      "terminal": [
+        "$ git switch main",
+        "$ git pull",
+        "Already up to date.",
+        "$ git branch portada",
+        "$ git switch portada",
+        "Switched to branch 'portada'"
+      ],
+      "reto": false
+    },
+    {
+      "id": "imagen",
+      "papel": "dueno",
+      "resumen": "Agrega la imagen",
+      "texto": "Descarga <a href=\"labs/25-local-frente-a-publicado/extras/Portada.png\" download>Portada.png</a>, guárdala en una carpeta <code>img</code> sin cambiarle el nombre, y agrégala en <code>index.html</code>, debajo del <code>&lt;h1&gt;</code>, con <code>src=\"img/portada.png\"</code>, en minúsculas.",
+      "pista": "Copia la línea de abajo tal cual. La imagen se hizo para este curso: puedes usarla y publicarla. <code>alt</code> describe la imagen para quien no la ve, y aparece en su lugar si no carga. Si ya tienes la carpeta <code>img</code> por el reto del lab 23, no la crees otra vez. Comprueba el nombre con <code>ls img</code>: debe decir <code>Portada.png</code>, con P mayúscula. Si dice <code>Portada (1).png</code>, la descargaste dos veces: usa la primera.",
+      "terminal": [
+        "Línea nueva en index.html:",
+        "<img src=\"img/portada.png\" alt=\"Estante con libros de colores\" width=\"320\" height=\"180\">",
+        "",
+        "$ mkdir img",
+        "(mueve Portada.png a la carpeta img)",
+        "$ ls img",
+        "Portada.png"
+      ],
+      "reto": false
+    },
+    {
+      "id": "ruta-absoluta",
+      "papel": "dueno",
+      "resumen": "Cambia la ruta de los estilos",
+      "texto": "En <code>index.html</code>, cambia el enlace de la hoja de estilos a <code>href=\"/css/estilos.css\"</code>, con una barra al comienzo, como si lo hubieras copiado de un ejemplo de internet.",
+      "pista": "Solo cambia el <code>href</code> de los estilos. El <code>src</code> de <code>js/app.js</code> se queda como está. Una ruta que empieza con <code>/</code> es una <strong>ruta absoluta</strong>: no se lee desde tu carpeta, sino desde la raíz.",
+      "reto": false
+    },
+    {
+      "id": "local",
+      "papel": "dueno",
+      "resumen": "Abre con doble clic y observa",
+      "texto": "Abre <code>index.html</code> con doble clic. Observa qué carga y qué no. Explícalo con la pista. <strong>No corrijas nada todavía.</strong>",
+      "pista": "<strong>Los estilos no cargan en ningún sistema.</strong> Con doble clic, <code>/</code> es la raíz del disco. El navegador busca <code>css/estilos.css</code> ahí, fuera de tu proyecto: en Windows, <code>file:///C:/css/estilos.css</code>. Míralo en Console o en Network, con F12 y recargando. Sin un servidor no hay 404: Network dice <code>(failed)</code>.<br><br><strong>La imagen depende del sistema.</strong> Windows y macOS, como vienen de fábrica, no distinguen <code>portada.png</code> de <code>Portada.png</code>. Linux sí. Los servidores de GitHub también las distinguen. Ver algo en tu computador no demuestra que funcione publicado. Anota lo que ves: sirve para la bitácora.",
+      "tabla": {
+        "titulo": "Qué se ve al abrir con doble clic",
+        "columnas": [
+          "Sistema",
+          "<code>/css/estilos.css</code>",
+          "<code>img/portada.png</code>"
+        ],
+        "filas": [
+          [
+            "Windows",
+            "No carga",
+            "Sí se ve"
+          ],
+          [
+            "macOS",
+            "No carga",
+            "Sí se ve"
+          ],
+          [
+            "Linux",
+            "No carga",
+            "No se ve: sale el texto de <code>alt</code>"
+          ]
+        ]
+      },
+      "reto": false
+    },
+    {
+      "id": "publicar-error",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Sube la rama, abre el pull request e integra",
+        "colaborador": "Responde: ¿esto se verá igual publicado?"
+      },
+      "texto": "Dueño: registra, sube la rama y abre el pull request. Colaborador: revísalo y responde en un comentario «¿esto se verá igual publicado?». Dueño: integra <strong>aunque la respuesta sea no</strong> y espera la publicación.",
+      "pista": "Colaborador: escribe tu predicción para los estilos y para la imagen, y por qué. En <strong>Files changed</strong>, compara el <code>src</code> con el nombre del archivo. En un proyecto real, aquí pedirías un cambio. Hoy se integra para ver el error publicado.<br><br>La publicación tarda hasta 10 minutos. Sigue su avance en la pestaña <strong>Actions</strong>. Mientras tanto, escribe en la bitácora qué esperabas y qué viste con doble clic.",
+      "terminal": [
+        "$ git add img/Portada.png index.html",
+        "$ git commit -m \"Agrega una portada\"",
+        "[portada d9015c3] Agrega una portada",
+        " 2 files changed, 2 insertions(+), 1 deletion(-)",
+        " create mode 100644 img/Portada.png",
+        "$ git push -u origin portada",
+        "(líneas de avance: Enumerating objects, Writing objects…)",
+        "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+        " * [new branch]      portada -> portada",
+        "branch 'portada' set up to track 'origin/portada'."
+      ],
+      "reto": false
+    },
+    {
+      "id": "ver-404",
+      "papel": "dueno",
+      "resumen": "Encuentra los dos 404 en Network",
+      "texto": "Abre tu sitio publicado: no tiene estilos ni imagen. En <strong>Network</strong>, recarga, encuentra los dos estados 404 y copia las direcciones pedidas.",
+      "pista": "Haz clic en cada fila roja. En <strong>Headers</strong>, copia <strong>Request URL</strong>. Deben ser:<br><br><code>https://TU-USUARIO.github.io/css/estilos.css</code><br><code>https://TU-USUARIO.github.io/lista-de-lectura/img/portada.png</code><br><br>Compara la primera con la dirección de tu sitio: <strong>le falta <code>/lista-de-lectura/</code></strong>. En internet, <code>/</code> es la raíz del dominio, <code>TU-USUARIO.github.io</code>, y tu proyecto vive en una carpeta de adentro. El navegador pidió los estilos fuera de tu sitio.<br><br>La segunda sí está dentro del sitio, pero ahí el archivo se llama <code>Portada.png</code>. Para el servidor son dos nombres distintos. Los libros siguen apareciendo, porque <code>js/app.js</code> es una ruta relativa y coincide. Si todavía ves la versión anterior, espera. Recarga sin caché: Ctrl + F5 en Windows y Linux, Cmd + Mayús + R en macOS.",
+      "reto": false
+    },
+    {
+      "id": "bitacora",
+      "papel": "dueno",
+      "resumen": "Registra los dos hallazgos",
+      "texto": "Registra los dos hallazgos en la bitácora de abajo, la misma del lab 13: síntoma, evidencia, hipótesis, cambio y comprobación.",
+      "pista": "Una entrada por hallazgo. En «Mensaje o evidencia antes» pega la dirección con 404. En «Hipótesis» explica por qué en tu computador se veía distinto. Deja «Cambio realizado», «Evidencia después» y «Caso que confirma la corrección» para la tarea 9. Se guarda sola en este navegador.",
+      "reto": false
+    },
+    {
+      "id": "corregir",
+      "papel": "dueno",
+      "resumen": "Corrige las dos rutas",
+      "texto": "En una rama nueva, <code>corrige-rutas</code>, cambia el <code>href</code> a <code>css/estilos.css</code> y el <code>src</code> a <code>img/Portada.png</code>. Comprueba con doble clic y registra el cambio.",
+      "pista": "Trae primero el <code>main</code> integrado. La ruta de los estilos vuelve a ser relativa. La de la imagen ahora coincide, letra por letra, con el nombre del archivo. Con doble clic, la página debe tener estilos e imagen en todos los sistemas.<br><br><strong>Para el futuro:</strong> nombra tus archivos en minúsculas, sin espacios ni tildes, desde el primer día. Así no tienes que recordar mayúsculas.<br><br><strong>Dato, no lo hagas hoy:</strong> cambiar solo las mayúsculas de un archivo necesita cuidado. En Windows y macOS, si lo renombras en el explorador, Git puede creer que es el mismo archivo y no registrar el cambio. Se hace con Git: <code>git mv img/Portada.png img/portada.png</code>. La documentación lo explica en <a href=\"https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreignoreCase\" target=\"_blank\" rel=\"noopener\">core.ignoreCase<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>, en inglés.",
+      "terminal": [
+        "$ git switch main",
+        "$ git pull",
+        "...",
+        "$ git branch corrige-rutas",
+        "$ git switch corrige-rutas",
+        "Switched to branch 'corrige-rutas'",
+        "(cambia index.html)",
+        "$ git diff",
+        "...",
+        "-  <link rel=\"stylesheet\" href=\"/css/estilos.css\">",
+        "+  <link rel=\"stylesheet\" href=\"css/estilos.css\">",
+        "...",
+        "-    <img src=\"img/portada.png\" alt=\"Estante con libros de colores\" width=\"320\" height=\"180\">",
+        "+    <img src=\"img/Portada.png\" alt=\"Estante con libros de colores\" width=\"320\" height=\"180\">",
+        "...",
+        "$ git add index.html",
+        "$ git commit -m \"Corrige las rutas de la portada y los estilos\"",
+        "[corrige-rutas 42cf52e] Corrige las rutas de la portada y los estilos",
+        " 1 file changed, 2 insertions(+), 2 deletions(-)"
+      ],
+      "reto": false
+    },
+    {
+      "id": "comprobar",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Publica la corrección y comprueba",
+        "colaborador": "Revisa las dos rutas y aprueba"
+      },
+      "texto": "Dueño: sube la rama y abre el pull request. Colaborador: revisa las dos rutas y aprueba. Dueño: integra, espera la publicación y comprueba que el sitio se ve igual que el local, sin ningún 404. Completa la bitácora.",
+      "pista": "Sube con <code>git push -u origin corrige-rutas</code>. Mientras se publica, empiecen la tarea 10. Después abre el sitio y mira Network: <code>estilos.css</code> y <code>Portada.png</code> deben tener estado <code>200</code>. Recarga sin caché: Ctrl + F5 en Windows y Linux, Cmd + Mayús + R en macOS. En «Caso que confirma la corrección», anota también en qué otro equipo o celular lo probaste.",
+      "reto": false
+    },
+    {
+      "id": "ojos-ajenos",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Mira en silencio y corrige una cosa del README",
+        "colaborador": "Sigue el README y anota dónde te detuviste"
+      },
+      "texto": "Prueba con ojos ajenos. Colaborador: abre el repositorio y el sitio de tu pareja, sigue el README <strong>sin preguntar nada</strong> y anota dónde te detuviste. Dueño: con esa nota, corrige una cosa del README.",
+      "pista": "Colaborador: empieza en la página del repositorio. Baja los archivos como dice el README, en una carpeta nueva. Anota la frase exacta donde dudaste y qué esperabas encontrar. Si no te detuviste, anota qué parte leíste dos veces.<br><br>Dueño: no expliques nada en voz alta. Si hace falta explicarlo, falta en el README. Corrige una sola cosa en una rama, por ejemplo <code>mejora-readme</code>, con su commit, pull request y merge. Escribe la nota y la corrección en la evidencia.",
+      "reto": false
+    }
+  ],
+  "bitacora": {
+    "instrucciones": "Es la misma bitácora del lab 13. Llena una entrada por cada hallazgo. Copia las direcciones tal como aparecen en Network.",
+    "entradas": [
+      {
+        "id": "estilos",
+        "titulo": "Hallazgo 1 · El sitio publicado no tiene estilos"
+      },
+      {
+        "id": "imagen",
+        "titulo": "Hallazgo 2 · La imagen no aparece en el sitio publicado"
+      }
+    ]
+  },
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: avanza con la bitácora y avisa en el parqueadero de Mural.",
+    "problemas": [
+      {
+        "titulo": "Integré y el sitio sigue como antes",
+        "texto": "La publicación puede tardar hasta 10 minutos. Mira en <strong>Actions</strong> si ya tiene la marca verde. Recarga sin caché: Ctrl + F5 en Windows y Linux, Cmd + Mayús + R en macOS."
+      },
+      {
+        "titulo": "En mi computador los estilos sí cargan con <code>/css/estilos.css</code>",
+        "texto": "Revisa la barra de direcciones: debe empezar con <code>file:///</code>. Si empieza con <code>http://</code>, la abriste con una extensión de tu editor. Ciérrala y usa doble clic. Revisa también que guardaste <code>index.html</code>."
+      },
+      {
+        "titulo": "La imagen sí se ve en el sitio publicado",
+        "texto": "Seguramente el nombre del archivo y el <code>src</code> ya coinciden. Mira el nombre en GitHub, en la carpeta <code>img</code>: debe ser <code>Portada.png</code>, y el <code>src</code>, <code>img/portada.png</code>. Si ya los habías igualado, perfecto: mira el error en el sitio de tu pareja."
+      },
+      {
+        "titulo": "Solo encuentro un 404",
+        "texto": "Network anota desde que lo abres: recarga con Network abierto. Comprueba también que el filtro está en <strong>All</strong>."
+      },
+      {
+        "titulo": "Después de corregir, la imagen no aparece en el sitio",
+        "texto": "Compara letra por letra el <code>src</code> con el nombre que muestra GitHub, también la terminación: <code>.png</code> no es igual a <code>.PNG</code>."
+      },
+      {
+        "titulo": "Git responde <code>pathspec ... did not match any files</code>",
+        "texto": "El nombre no coincide o estás en otra carpeta. Mira con <code>ls img</code> y copia el nombre con sus mayúsculas."
+      },
+      {
+        "titulo": "No pude publicar mi sitio",
+        "texto": "No te detengas. En tu README, en la sección del enlace, escribe tres cosas: qué pasos seguiste, dónde se detuvo (copia el mensaje) y qué falta por hacer. Ejemplo: «Pendiente: activé Pages en Settings, pero la publicación no termina. Falta revisar la pestaña Actions». Un pendiente escrito es información útil. Mientras tanto, mira el sitio de tu pareja."
+      },
+      {
+        "titulo": "Git responde <code>Authentication failed</code>",
+        "texto": "Tu token venció: en el lab 20 le pusiste 7 días. Crea otro como en la <a href=\"laboratorio.html?lab=20-cuenta-token-push\">tarea 3 del lab 20</a>. Si Git no te pide el nuevo, quita el viejo como explica «Si algo falla» en ese laboratorio. Nunca pegues un token en un archivo ni en el chat."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "La evidencia es la bitácora de arriba con los dos hallazgos, más estas dos respuestas. «Descargar mi trabajo» incluye todo en un solo archivo.",
+    "campos": [
+      {
+        "id": "nota-pareja",
+        "etiqueta": "Nota de mi pareja: dónde se detuvo al seguir mi README",
+        "ayuda": "Copia la frase donde dudó y qué esperaba encontrar."
+      },
+      {
+        "id": "correccion",
+        "etiqueta": "Qué corregí en el README a partir de esa nota",
+        "ayuda": "Cómo estaba antes y cómo quedó."
+      }
+    ]
+  }
+}

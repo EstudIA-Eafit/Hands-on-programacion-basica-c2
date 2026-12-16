@@ -145,10 +145,12 @@ function mostrarDatos() {
 }
 
 
-// ---------- Turnos (labs 21 y 22) ----------
+// ---------- Turnos (labs 21 a 25) ----------
 // En los labs en pareja, cada tarea dice quién la hace con "papel":
 // "dueno", "colaborador" o "ambos". La tabla muestra el orden de los
 // turnos en dos columnas, con un resumen corto de cada tarea.
+// Con "turnos" en lab.json cambia el texto de arriba: lo usan los labs 23
+// a 25, donde cada persona avanza en su propio repositorio y nadie espera.
 
 const PAPELES = { dueno: "Dueño", colaborador: "Colaborador", ambos: "Los dos" };
 
@@ -166,7 +168,7 @@ function celdaTurno(tarea, papel, numero) {
     enlace.innerHTML = resumen || ("Tarea " + numero);
     celda.appendChild(enlace);
   } else {
-    celda.textContent = "Espera";
+    celda.textContent = laboratorio.turnos ? "—" : "Espera";
     celda.className = "turno-espera";
   }
   return celda;
@@ -175,6 +177,10 @@ function celdaTurno(tarea, papel, numero) {
 function mostrarTurnos() {
   if (!tieneTurnos()) {
     return;
+  }
+  if (laboratorio.turnos) {
+    document.getElementById("texto-turnos").innerHTML = laboratorio.turnos;
+    document.getElementById("cabecera-turno").textContent = "Tarea";
   }
   const cuerpo = document.getElementById("cuerpo-turnos");
   let numero = 1;
@@ -297,6 +303,9 @@ function crearTarea(tarea, numero, hechas) {
       bloque.appendChild(codigo);
       pista.appendChild(bloque);
     }
+    if (tarea.tabla) {
+      pista.appendChild(crearTablaPista(tarea.tabla));
+    }
     elemento.appendChild(pista);
   }
 
@@ -333,6 +342,38 @@ function crearTarea(tarea, numero, hechas) {
   }
 
   return elemento;
+}
+
+// Lab 25: una tabla corta dentro de la pista. La primera celda de cada
+// fila es su encabezado. Las celdas pueden llevar etiquetas como <code>.
+function crearTablaPista(datos) {
+  const marco = document.createElement("div");
+  marco.className = "tabla-turnos tabla-pista";
+  marco.tabIndex = 0;
+  marco.setAttribute("role", "region");
+  marco.setAttribute("aria-label", datos.titulo);
+  const tabla = document.createElement("table");
+  const cabeza = tabla.createTHead().insertRow();
+  for (const texto of datos.columnas) {
+    const celda = document.createElement("th");
+    celda.scope = "col";
+    celda.innerHTML = texto;
+    cabeza.appendChild(celda);
+  }
+  const cuerpo = tabla.createTBody();
+  for (const fila of datos.filas) {
+    const renglon = cuerpo.insertRow();
+    fila.forEach(function (texto, posicion) {
+      const celda = document.createElement(posicion === 0 ? "th" : "td");
+      if (posicion === 0) {
+        celda.scope = "row";
+      }
+      celda.innerHTML = texto;
+      renglon.appendChild(celda);
+    });
+  }
+  marco.appendChild(tabla);
+  return marco;
 }
 
 function mostrarTareas() {
@@ -442,7 +483,7 @@ function mostrarAyuda() {
 
 
 // ---------- Evidencia ----------
-// Solo para laboratorios con "evidencia" en lab.json (labs 17 a 22). Son
+// Solo para laboratorios con "evidencia" en lab.json (labs 17 a 25). Son
 // cuadros para pegar lo que respondió la terminal. Estos laboratorios no
 // tienen editor: «Descargar mi trabajo» baja un solo archivo con las
 // tareas marcadas y la evidencia.
@@ -477,12 +518,18 @@ function revisarToken(cuadro) {
   return true;
 }
 
-// Labs 20 a 22: si un enlace no es de GitHub, un aviso suave. Sí se guarda.
+// Labs 20 a 25: si un enlace no tiene la forma esperada, un aviso suave. Sí
+// se guarda. Con tipo "sitio" se espera la dirección de un sitio de GitHub
+// Pages; con "enlace", la de una página de github.com.
 function revisarEnlace(cuadro) {
   const aviso = document.getElementById(cuadro.id + "-alerta");
   const valor = cuadro.value.trim();
-  if (valor && !valor.startsWith("https://github.com/")) {
-    aviso.textContent = "Revisa el enlace: debería empezar con https://github.com/. Cópialo de la barra de direcciones del navegador.";
+  const esSitio = cuadro.dataset.tipo === "sitio";
+  const bien = esSitio ? /^https:\/\/[a-z0-9-]+\.github\.io\//i.test(valor) : valor.startsWith("https://github.com/");
+  if (valor && !bien) {
+    aviso.textContent = "Revisa el enlace: debería empezar con " +
+      (esSitio ? "https://TU-USUARIO.github.io/" : "https://github.com/") +
+      ". Cópialo de la barra de direcciones del navegador.";
     aviso.hidden = false;
   } else {
     aviso.hidden = true;
@@ -557,6 +604,10 @@ function armarArchivoEvidencia() {
     const texto = guardada[campo.id];
     cuerpo += "  <h3>" + campo.etiqueta + "</h3>\n" +
       (texto ? "  <pre>" + escaparHTML(texto) + "</pre>\n" : "  <p><em>(sin escribir)</em></p>\n");
+  }
+  // Lab 25: la bitácora es parte de la evidencia.
+  if (tieneBitacora()) {
+    cuerpo += "  <h2>Bitácora de depuración</h2>\n" + armarEntradasBitacora("h3");
   }
   return armarPaginaDescarga("Mi trabajo",
     "    pre { padding: 12px; border: 1px solid #767676; white-space: pre-wrap; overflow-wrap: anywhere; }\n" +
@@ -866,8 +917,14 @@ function leerBitacora() {
 
 function guardarBitacora() {
   const bitacora = { entradas: {}, reto: "" };
+  let habiaToken = false;
   for (const cuadro of document.querySelectorAll("#entradas-bitacora textarea")) {
     const entrada = cuadro.dataset.entrada;
+    // Un token nunca se guarda (ver PARECE_TOKEN, en la evidencia).
+    if (PARECE_TOKEN.test(cuadro.value)) {
+      cuadro.value = "";
+      habiaToken = true;
+    }
     if (!entrada) {
       bitacora.reto = cuadro.value;
       continue;
@@ -882,6 +939,9 @@ function guardarBitacora() {
     estado.textContent = "La bitácora se guarda en este navegador. Descárgala para entregarla o guardarla.";
   } else {
     estado.textContent = "No se pudo guardar la bitácora en este navegador. Descárgala para no perderla.";
+  }
+  if (habiaToken) {
+    estado.textContent = "Eso parece un token y no se guardó. Un token es como una contraseña: no lo pegues aquí.";
   }
 }
 
@@ -900,11 +960,12 @@ function crearCampoTexto(idCuadro, etiqueta, ayuda, valor, alCambiar, tipo) {
   if (tipo === "linea") {
     cuadro = document.createElement("input");
     cuadro.type = "text";
-  } else if (tipo === "enlace") {
-    // Labs 20 a 22: la dirección de una página de GitHub.
+  } else if (tipo === "enlace" || tipo === "sitio") {
+    // Labs 20 a 25: la dirección de una página de GitHub o de un sitio publicado.
     cuadro = document.createElement("input");
     cuadro.type = "url";
-    cuadro.placeholder = "https://github.com/...";
+    cuadro.dataset.tipo = tipo;
+    cuadro.placeholder = tipo === "sitio" ? "https://TU-USUARIO.github.io/..." : "https://github.com/...";
     cuadro.autocomplete = "off";
     cuadro.spellcheck = false;
   } else {
@@ -989,7 +1050,9 @@ function nombreBitacora() {
 // Arma el archivo de la bitácora para la descarga. Lo que escribió la
 // persona se escapa con escaparHTML (de resaltado.js): se muestra como
 // texto, aunque tenga etiquetas.
-function armarArchivoBitacora() {
+// "titulo" es la etiqueta del título de cada entrada: h2 en el archivo de
+// la bitácora, h3 dentro de «Mi trabajo».
+function armarEntradasBitacora(titulo) {
   const guardada = leerBitacora();
   const parrafo = function (texto) {
     return texto ? escaparHTML(texto).replaceAll("\n", "<br>") : "<em>(sin escribir)</em>";
@@ -997,16 +1060,21 @@ function armarArchivoBitacora() {
   let cuerpo = "";
   for (const entrada of laboratorio.bitacora.entradas) {
     const datos = guardada.entradas[entrada.id] || {};
-    cuerpo += "  <section>\n    <h2>" + entrada.titulo + "</h2>\n    <dl>\n";
+    cuerpo += "  <section>\n    <" + titulo + ">" + entrada.titulo + "</" + titulo + ">\n    <dl>\n";
     for (const campo of CAMPOS_BITACORA) {
       cuerpo += "      <dt>" + campo.etiqueta + "</dt>\n      <dd>" + parrafo(datos[campo.id]) + "</dd>\n";
     }
     cuerpo += "    </dl>\n  </section>\n";
   }
   if (laboratorio.bitacora.reto) {
-    cuerpo += "  <section>\n    <h2>Reto</h2>\n    <p><strong>" + laboratorio.bitacora.reto + "</strong></p>\n" +
+    cuerpo += "  <section>\n    <" + titulo + ">Reto</" + titulo + ">\n    <p><strong>" + laboratorio.bitacora.reto + "</strong></p>\n" +
       "    <p>" + parrafo(guardada.reto) + "</p>\n  </section>\n";
   }
+  return cuerpo;
+}
+
+function armarArchivoBitacora() {
+  const cuerpo = armarEntradasBitacora("h2");
   const subtitulo = escaparHTML(laboratorio.titulo) +
     (proyecto ? " · Proyecto: " + escaparHTML(proyecto.titulo) : "");
   return "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n" +

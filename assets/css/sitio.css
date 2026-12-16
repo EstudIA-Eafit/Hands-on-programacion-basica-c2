@@ -266,7 +266,7 @@ iframe:focus-visible {
   margin-top: 0.5rem;
 }
 
-/* Labs 21 y 22: quién hace cada tarea */
+/* Labs 21 a 25: quién hace cada tarea */
 .turnos {
   max-width: 45rem;
   margin-bottom: 1.5rem;
@@ -305,6 +305,16 @@ iframe:focus-visible {
 .turno-espera {
   color: var(--texto-suave);
   font-style: italic;
+}
+
+.tabla-pista {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.tabla-pista th[scope="row"] {
+  width: auto;
+  text-align: left;
 }
 
 /* El papel de cada tarea: dueño, colaborador o los dos */

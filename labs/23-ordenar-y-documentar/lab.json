@@ -1,0 +1,218 @@
+{
+  "id": "23-ordenar-y-documentar",
+  "titulo": "Ordenar y documentar",
+  "objetivo": "Ordenar tu proyecto en carpetas sin romperlo y escribir un README para que otra persona pueda abrirlo sin preguntarte.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "recuadro": [
+    "<strong>Trabajas en tu propio repositorio</strong>, <code>lista-de-lectura</code>, con los cambios de los labs anteriores. Tu pareja del lab 21 revisa tu pull request, y tú revisas el suyo.",
+    "Todo se hace en tu computador, en una rama. A <code>main</code> solo llega lo que tu pareja ya revisó."
+  ],
+  "turnos": "Cada persona trabaja en su propio repositorio, como dueña, y revisa el de su pareja, como colaboradora. Las dos avanzan a la vez. Si son tres, cada persona revisa a la siguiente, en círculo.",
+  "archivos": [],
+  "tareas": [
+    {
+      "id": "rama",
+      "papel": "dueno",
+      "resumen": "Actualiza main y crea la rama",
+      "texto": "Comprueba que la persona que te revisa es colaboradora de tu repositorio. Después, en tu carpeta <code>lista-de-lectura</code>, actualiza <code>main</code> con <code>git pull</code> y crea la rama <code>orden-y-readme</code>.",
+      "pista": "Mira los colaboradores en GitHub: en tu repositorio, <strong>Settings</strong>, <strong>Collaborators</strong>. Si en el lab 21 solo una de las dos personas invitó, falta la otra: invítala con <strong>Add people</strong>.<br><br>Empieza siempre desde un <code>main</code> actualizado: así tu rama parte de lo último que hay en GitHub. Si <code>git status</code> muestra cambios sin registrar, regístralos o descártalos antes. Tus códigos de commit serán otros.",
+      "terminal": [
+        "$ git switch main",
+        "$ git pull",
+        "Already up to date.",
+        "$ git branch orden-y-readme",
+        "$ git switch orden-y-readme",
+        "Switched to branch 'orden-y-readme'"
+      ],
+      "reto": false
+    },
+    {
+      "id": "carpetas",
+      "papel": "dueno",
+      "resumen": "Mueve los archivos y cambia las rutas",
+      "texto": "Crea las carpetas <code>css</code> y <code>js</code>. Mueve <code>estilos.css</code> y <code>app.js</code> con <code>git mv</code>. Después actualiza en <code>index.html</code> el <code>href</code> y el <code>src</code> con las rutas nuevas.",
+      "pista": "Primero las carpetas: <code>git mv</code> no las crea. <code>git mv</code> mueve el archivo y prepara el cambio para el commit. Git lo anota como «renamed» y conserva su historia.<br><br>En <code>index.html</code> quedan así: <code>href=\"css/estilos.css\"</code> y <code>src=\"js/app.js\"</code>. Son <strong>rutas relativas</strong>: se leen desde la carpeta donde está <code>index.html</code>. No empiezan con <code>/</code>. Guarda el archivo: <code>git status</code> lo muestra aparte, porque falta prepararlo con <code>git add</code>.",
+      "terminal": [
+        "$ mkdir css js",
+        "$ git mv estilos.css css/",
+        "$ git mv app.js js/",
+        "(cambia las dos rutas en index.html)",
+        "$ git status",
+        "On branch orden-y-readme",
+        "Changes to be committed:",
+        "  (use \"git restore --staged <file>...\" to unstage)",
+        "\trenamed:    estilos.css -> css/estilos.css",
+        "\trenamed:    app.js -> js/app.js",
+        "",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   index.html"
+      ],
+      "reto": false
+    },
+    {
+      "id": "probar",
+      "papel": "dueno",
+      "resumen": "Prueba la página y registra el orden",
+      "texto": "Abre <code>index.html</code> con doble clic y comprueba que todo sigue funcionando. Cuando funcione, registra el cambio.",
+      "pista": "Revisa tres cosas: el título y el botón tienen color (CSS), aparecen los libros (JavaScript) y «Contar libros» responde. Abre también Console con F12: no debe haber errores. Si falta algo, compara la ruta de <code>index.html</code> con el nombre real de la carpeta y del archivo, letra por letra.",
+      "terminal": [
+        "$ git add index.html",
+        "$ git commit -m \"Ordena los archivos en carpetas\"",
+        "[orden-y-readme 9aad242] Ordena los archivos en carpetas",
+        " 3 files changed, 2 insertions(+), 2 deletions(-)",
+        " rename estilos.css => css/estilos.css (100%)",
+        " rename app.js => js/app.js (100%)"
+      ],
+      "reto": false
+    },
+    {
+      "id": "readme",
+      "papel": "dueno",
+      "resumen": "Escribe el README",
+      "texto": "Crea <code>README.md</code> junto a <code>index.html</code> y escríbelo desde cero, con tus palabras. Debe tener cinco secciones: qué es y para quién; cómo abrirlo en el computador; enlace al sitio publicado; estructura de carpetas; limitaciones.",
+      "pista": "El README es lo primero que ve quien llega a tu repositorio: GitHub lo muestra debajo de la lista de archivos. Responde estas preguntas:<br><br><strong>Qué es y para quién.</strong> ¿Qué ve una persona al abrir la página? ¿A quién le sirve?<br><strong>Cómo abrirlo.</strong> ¿Cómo baja los archivos alguien que no conoce Git? En GitHub: botón <strong>Code</strong>, <strong>Download ZIP</strong>. ¿Qué hace después, paso a paso, y qué debería ver?<br><strong>Enlace al sitio publicado.</strong> Escribe «pendiente». Lo completas en el lab 24.<br><strong>Estructura de carpetas.</strong> ¿Qué hay en la carpeta principal, en <code>css</code> y en <code>js</code>?<br><strong>Limitaciones.</strong> ¿Los datos son reales? ¿Es un producto o una práctica? ¿Dónde están escritos los libros? ¿La página guarda o envía algo?<br><br>Escribe solo lo que el proyecto hace hoy. No pongas tu teléfono, tu dirección ni claves: el README es público. Si usas el Bloc de notas, al guardar elige «Todos los archivos», para que no quede <code>README.md.txt</code>.",
+      "reto": false
+    },
+    {
+      "id": "markdown",
+      "papel": "dueno",
+      "resumen": "Dale formato con Markdown",
+      "texto": "Da formato al README con Markdown: un título, un subtítulo por sección, al menos una lista y algo en negrita.",
+      "pista": "Markdown es texto con unas pocas marcas. Abajo está lo básico:<br><br><code>#</code> y un espacio: título. <code>##</code> es un subtítulo.<br><code>-</code> y un espacio: un elemento de una lista.<br><code>[texto](url)</code>: un enlace. Primero lo que se lee, después la dirección.<br><code>**negrita**</code>: texto en negrita.<br><br>Deja una línea vacía entre un párrafo y otro. En tu editor verás las marcas; GitHub muestra el resultado. El ejemplo es de otro proyecto: cópiate la forma, no el texto.",
+      "terminal": [
+        "# Recetas de la abuela",
+        "",
+        "Una página con **tres recetas** de sopa.",
+        "",
+        "## Qué necesitas",
+        "",
+        "- Un navegador",
+        "- Cinco minutos",
+        "",
+        "Más sobre Markdown: [guía de GitHub](https://docs.github.com/es/get-started/writing-on-github)"
+      ],
+      "reto": false
+    },
+    {
+      "id": "pull-request",
+      "papel": "dueno",
+      "resumen": "Sube la rama y abre el pull request",
+      "texto": "Registra el README, sube la rama y abre un pull request hacia <code>main</code>. En la descripción, escribe qué cambió, por qué y cómo lo probaste.",
+      "pista": "Es igual que en el lab 21: después del push, en GitHub, pulsa <strong>Compare &amp; pull request</strong>. Cuenta los dos cambios: el orden en carpetas y el README. Antes de avisar a tu pareja, mira tu README en GitHub: elige tu rama en el selector que dice <code>main</code> y baja hasta verlo. ¿Los títulos y las listas se ven bien?",
+      "terminal": [
+        "$ git add README.md",
+        "$ git commit -m \"Agrega el README\"",
+        "[orden-y-readme 2a693c9] Agrega el README",
+        " 1 file changed, 31 insertions(+)",
+        " create mode 100644 README.md",
+        "$ git push -u origin orden-y-readme",
+        "(líneas de avance: Enumerating objects, Writing objects…)",
+        "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+        " * [new branch]      orden-y-readme -> orden-y-readme",
+        "branch 'orden-y-readme' set up to track 'origin/orden-y-readme'."
+      ],
+      "reto": false
+    },
+    {
+      "id": "revisar",
+      "papel": "colaborador",
+      "resumen": "Revisa el pull request de tu pareja",
+      "texto": "Revisa el pull request de tu pareja con los criterios de la pista. Sigue su README al pie de la letra y comenta al menos una línea.",
+      "pista": "<strong>Criterios de revisión:</strong><br>1. Con el README puedo abrir el proyecto sin preguntar.<br>2. Las rutas funcionan: la página carga con estilos, libros y botón.<br>3. El README no promete algo que el proyecto no hace.<br><br>Para probar, entra en tu clon del repositorio de tu pareja y cámbiate a su rama. Si no tienes ese clon, hazlo como en la tarea 2 del lab 21. Después lee el README como si no conocieras el proyecto.<br><br>Para comentar: <strong>Files changed</strong>, el <strong>+</strong> de una línea del README y una petición concreta. Ejemplo: «Aquí no sé qué archivo debo abrir. ¿Puedes decir su nombre?».",
+      "terminal": [
+        "$ cd ../lista-de-mi-pareja",
+        "$ git switch main",
+        "$ git pull",
+        "...",
+        " * [new branch]      orden-y-readme -> origin/orden-y-readme",
+        "...",
+        "$ git switch orden-y-readme",
+        "Switched to a new branch 'orden-y-readme'",
+        "branch 'orden-y-readme' set up to track 'origin/orden-y-readme'.",
+        "(abre index.html con doble clic)"
+      ],
+      "reto": false
+    },
+    {
+      "id": "integrar",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Responde, integra y trae los cambios",
+        "colaborador": "Aprueba el pull request"
+      },
+      "texto": "Dueño: responde al comentario, con un commit nuevo si hace falta. Colaborador: aprueba. Dueño: integra con <strong>Merge pull request</strong> y trae el resultado con <code>git switch main</code> y <code>git pull</code>.",
+      "pista": "Si cambias algo, hazlo en la misma rama y súbelo con <code>git push</code>: aparece solo en el pull request. Si no estás de acuerdo con el comentario, responde por qué. Antes de trabajar, vuelve a tu carpeta con <code>cd ../lista-de-lectura</code>. Al final, comprueba que tu <code>main</code> tiene <code>README.md</code>, <code>css</code> y <code>js</code>.",
+      "terminal": [
+        "$ git switch main",
+        "$ git pull",
+        "From https://github.com/TU-USUARIO/lista-de-lectura",
+        "   37af8b4..84abaa9  main       -> origin/main",
+        "Updating 37af8b4..84abaa9",
+        "Fast-forward",
+        " README.md                      | 31 +++++++++++++++++++++++++++++++",
+        " estilos.css => css/estilos.css |  0",
+        " index.html                     |  4 ++--",
+        " app.js => js/app.js            |  0",
+        " 4 files changed, 33 insertions(+), 2 deletions(-)",
+        " create mode 100644 README.md",
+        " rename estilos.css => css/estilos.css (100%)",
+        " rename app.js => js/app.js (100%)"
+      ],
+      "reto": false
+    },
+    {
+      "id": "reto-captura",
+      "papel": "dueno",
+      "texto": "Agrega al README una captura de pantalla de tu página. Guárdala en <code>img/</code> y enlázala con Markdown.",
+      "pista": "Para tomarla: Windows + Mayús + S en Windows, Cmd + Mayús + 4 en macOS, o la tecla Impr Pant en Linux. Recorta solo la página: que no se vean tu correo, otras pestañas ni notificaciones. Usa un nombre en minúsculas y sin espacios, como <code>img/captura.png</code>.<br><br>En Markdown: <code>![Lista de libros con el botón Contar libros](img/captura.png)</code>. El texto entre corchetes describe la imagen para quien no puede verla. Hazlo en una rama nueva, con su pull request.",
+      "reto": true
+    }
+  ],
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: pide ayuda a tu pareja y avisa en el parqueadero de Mural.",
+    "problemas": [
+      {
+        "titulo": "Git responde <code>destination directory does not exist</code>",
+        "texto": "Falta crear la carpeta. Escribe <code>mkdir css js</code> y repite el <code>git mv</code>."
+      },
+      {
+        "titulo": "Git responde <code>bad source</code> o <code>not under version control</code>",
+        "texto": "Git no encuentra ese archivo: ya lo moviste, el nombre no coincide o nunca se registró. Mira dónde está con <code>ls</code> y con <code>git status</code>."
+      },
+      {
+        "titulo": "Moví los archivos con el explorador, sin <code>git mv</code>",
+        "texto": "No pasa nada. Git verá un archivo borrado y otro nuevo. Prepara todo con <code>git add css js estilos.css app.js</code> y mira <code>git status</code>: dirá «renamed», igual que con <code>git mv</code>."
+      },
+      {
+        "titulo": "La página perdió los estilos o los libros",
+        "texto": "La ruta no coincide. En Console (F12) sale el nombre del archivo que no cargó. Revisa que sea <code>css/estilos.css</code> y <code>js/app.js</code>, sin <code>/</code> al comienzo, y que guardaste <code>index.html</code>."
+      },
+      {
+        "titulo": "GitHub muestra el README sin formato",
+        "texto": "Revisa que el archivo se llame <code>README.md</code>, no <code>README.md.txt</code>, y que haya un espacio después de <code>#</code> y de <code>-</code>."
+      },
+      {
+        "titulo": "Git responde <code>Authentication failed</code>",
+        "texto": "Tu token venció: en el lab 20 le pusiste 7 días. Crea otro como en la <a href=\"laboratorio.html?lab=20-cuenta-token-push\">tarea 3 del lab 20</a>. Si Git no te pide el nuevo, quita el viejo como explica «Si algo falla» en ese laboratorio. Nunca pegues un token en un archivo ni en el chat."
+      },
+      {
+        "titulo": "Se abrió una pantalla extraña al hacer pull o commit",
+        "texto": "Es un editor de texto: Git pide un mensaje. Deja el que propone. En Vim, escribe <code>:wq</code> y pulsa Enter. En nano, pulsa Ctrl + O, Enter y Ctrl + X. Si es el Bloc de notas, guarda y ciérralo."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "Pega la dirección de tu pull request, el de tu repositorio. <strong>Nunca el token.</strong>",
+    "campos": [
+      {
+        "id": "pr",
+        "etiqueta": "Dirección de mi pull request",
+        "ayuda": "Por ejemplo: https://github.com/TU-USUARIO/lista-de-lectura/pull/3.",
+        "tipo": "enlace"
+      }
+    ]
+  }
+}
