@@ -29,11 +29,12 @@ previa que se actualiza mientras la persona escribe.
 15. [Para el profesor: los errores puestos a propósito](#para-el-profesor-los-errores-puestos-a-propósito)
 16. [Laboratorios de Git (labs 17 a 19)](#laboratorios-de-git-labs-17-a-19)
 17. [Laboratorios de GitHub (labs 20 a 22)](#laboratorios-de-github-labs-20-a-22)
-18. [Simulador de Git y GitHub](#simulador-de-git-y-github)
-19. [Trabajo final](#trabajo-final)
-20. [Formato de labs/labs.json](#formato-de-labslabsjson)
-21. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
-22. [Límites conocidos](#límites-conocidos)
+18. [Laboratorios de publicación (labs 23 a 25)](#laboratorios-de-publicación-labs-23-a-25)
+19. [Simulador de Git y GitHub](#simulador-de-git-y-github)
+20. [Trabajo final](#trabajo-final)
+21. [Formato de labs/labs.json](#formato-de-labslabsjson)
+22. [Editor con colores y tema claro u oscuro](#editor-con-colores-y-tema-claro-u-oscuro)
+23. [Límites conocidos](#límites-conocidos)
 
 ---
 
@@ -101,7 +102,11 @@ previa que se actualiza mientras la persona escribe.
 │   ├── 19-ramas-e-ignorar/          Los mismos archivos, como quedan tras el 18
 │   ├── 20-cuenta-token-push/        Encuentro 8: GitHub. Solo lab.json, sin archivos
 │   ├── 21-colaborar-pull-request/   En pareja: tabla de turnos
-│   └── 22-conflictos/               En pareja: el conflicto y el fork
+│   ├── 22-conflictos/               En pareja: el conflicto y el fork
+│   ├── 23-ordenar-y-documentar/     Encuentro 9: carpetas, rutas y README
+│   ├── 24-publicar-github-pages/    Solo lab.json, como el 23
+│   └── 25-local-frente-a-publicado/ Con bitácora y extras/Portada.png, la imagen
+│                                    que se descarga (con P mayúscula a propósito)
 └── material/               Plantillas originales de clase
 ```
 
@@ -204,12 +209,15 @@ un programa pequeño que sirve las páginas como lo haría internet.
 - En el lab 17: al elegir Windows, macOS o Linux cambian los pasos, y la
   elección sigue ahí al recargar.
 - En los labs 18 y 19: el `.zip` trae la carpeta con cinco archivos.
-- En los labs 17 a 22: la evidencia se guarda y **Descargar mi trabajo** baja
-  un archivo con las tareas y la evidencia. **Abrir el simulador** funciona, y
-  el simulador vuelve al laboratorio.
+- En los labs 17 a 25: la evidencia se guarda y **Descargar mi trabajo** baja
+  un archivo con las tareas y la evidencia. En los labs 17 a 22, **Abrir el
+  simulador** funciona, y el simulador vuelve al laboratorio. Los labs 23 a 25
+  no tienen simulador.
 - En los labs 20 a 22: si pegas en la evidencia algo que empieza con `ghp_`
   seguido de muchas letras, el cuadro se borra y sale un aviso. En los labs 21
-  y 22, la tabla «Quién hace qué» lleva a cada tarea.
+  a 25, la tabla «Quién hace qué» lleva a cada tarea.
+- En el lab 25: **Portada.png** se descarga con la P mayúscula, la bitácora
+  tiene dos hallazgos y **Descargar mi trabajo** la incluye.
 - En la portada, el recuadro **Trabajo final** abre `trabajo-final/index.html`.
   Ahí el índice lleva a cada sección, el pie muestra el nombre del curso y
   las cuatro plantillas se descargan.
@@ -506,7 +514,8 @@ JSON no admite comentarios. Por eso el ejemplo de abajo está comentado con
   // OPCIONALES, para los labs de Git: "recuadro", "sistemas", "simulador",
   // "ayuda" y "evidencia", y en cada tarea "terminal", "simulador",
   // "sistemas", "papel" y "resumen". Ver "Laboratorios de Git" y
-  // "Laboratorios de GitHub".
+  // "Laboratorios de GitHub". También "turnos" y, en cada tarea, "tabla":
+  // ver "Laboratorios de publicación".
 
   // OPCIONAL. Una bitácora de depuración, con una entrada por error.
   // Ver "Bitácora de depuración".
@@ -1081,7 +1090,7 @@ página publicada no se puede corregir, y con el error de sintaxis del lab 13
 ## Bitácora de depuración
 
 Un laboratorio puede mostrar, debajo de las tareas, una bitácora con una
-entrada por cada error. La usan los labs 11 a 13. Se activa con el bloque
+entrada por cada error. La usan los labs 11 a 13 y 25. Se activa con el bloque
 opcional `"bitacora"` en su `lab.json`:
 
 ```jsonc
@@ -1123,8 +1132,10 @@ opcional `"bitacora"` en su `lab.json`:
 - **Descarga:** **Descargar mi bitácora** baja `<id del lab>-bitacora.html`
   (en el lab 13, `13-depurar-el-proyecto-<proyecto>-bitacora.html`). Es una
   página que se puede abrir e imprimir. Lo que escribió la persona va
-  escapado. En un laboratorio con editor, **Descargar mi trabajo** también
-  la incluye.
+  escapado. En un laboratorio con editor o con evidencia, **Descargar mi
+  trabajo** también la incluye.
+- **Tokens:** si un texto parece un token de GitHub, se borra y sale un
+  aviso, igual que en la evidencia.
 - **Sin capturas ni archivos subidos:** solo texto.
 - **Revisión:** `revisar_labs.py` revisa que cada entrada tenga `id` y
   `titulo`, y que los `id` no se repitan.
@@ -1341,7 +1352,7 @@ Todos son opcionales. Los labs que no los tienen no cambian.
 "archivos": [],
 
 // Un aviso corto al inicio. Un texto o una lista de párrafos; puede llevar
-// etiquetas como <strong>. Lo usan los labs 18 y 20 a 22.
+// etiquetas como <strong>. Lo usan los labs 18 y 20 a 25.
 "recuadro": "Todo lo que haces hoy queda en tu repositorio local...",
 
 // Opciones al inicio. La elección se guarda en el navegador.
@@ -1378,7 +1389,8 @@ Todos son opcionales. Los labs que no los tienen no cambian.
 
 // Cuadros para pegar la salida de la terminal. "tipo": "codigo" usa letra
 // de código; "linea", una sola línea; "enlace", una dirección (avisa si no
-// empieza con https://github.com/). Solo para laboratorios sin editor.
+// empieza con https://github.com/); "sitio", la dirección de un sitio
+// publicado (https://….github.io/…). Solo para laboratorios sin editor.
 "evidencia": {
   "instrucciones": "Copia lo que respondió la terminal.",
   "campos": [ { "id": "log", "etiqueta": "Salida de <code>git log</code>", "ayuda": "", "tipo": "codigo" } ]
@@ -1502,6 +1514,82 @@ Los tres tienen `"archivos": []`: no traen editor ni `.zip`.
 - **Lo que depende de github.com** (menús, botones, plazos de la verificación
   en dos pasos, edad mínima) se revisó con la documentación oficial en
   diciembre de 2026. Si GitHub cambia sus pantallas, revisa las pistas.
+
+---
+
+## Laboratorios de publicación (labs 23 a 25)
+
+Los labs del Encuentro 9 ordenan, documentan y publican el repositorio
+`lista-de-lectura` del Encuentro 8. Se hacen con Git real y una cuenta de
+GitHub: **no tienen simulador**. Las parejas son las del lab 21.
+
+| Lab | Qué se hace | Evidencia |
+|---|---|---|
+| 23 · Ordenar y documentar | Carpetas `css/` y `js/` con `git mv`, rutas relativas, README y pull request revisado | Enlace al pull request |
+| 24 · Publicar en GitHub Pages | Settings > Pages, comparación con la versión local y enlace en el README | Dirección del sitio |
+| 25 · Local frente a publicado | Dos errores publicados a propósito, su diagnóstico con Network y su corrección | Bitácora, nota de la pareja y corrección del README |
+
+Cada persona trabaja en su repositorio, como dueña, y revisa el de su pareja,
+como colaboradora. Las dos avanzan a la vez. Todos los cambios se hacen en el
+computador, en una rama, y se integran con un pull request.
+
+### Bloques nuevos de lab.json
+
+```jsonc
+// Cambia el texto de «Quién hace qué» cuando nadie espera turno. La primera
+// columna dice «Tarea» y las celdas vacías muestran «—» en vez de «Espera».
+"turnos": "Cada persona trabaja en su propio repositorio...",
+
+"tareas": [
+  {
+    "id": "observar",
+    // Una tabla corta dentro de la pista. Cada fila tiene tantas celdas como
+    // columnas. "titulo" la describe. Las celdas pueden llevar <code>.
+    "tabla": {
+      "titulo": "Qué se ve con doble clic",
+      "columnas": ["Sistema", "Estilos", "Imagen"],
+      "filas": [["Windows", "No carga", "Sí se ve"]]
+    }
+  }
+]
+```
+
+- **Archivos para descargar.** Un archivo suelto va en `extras/` y la tarea lo
+  enlaza con `<a href="labs/.../extras/Portada.png" download>`.
+  `revisar_labs.py` comprueba que exista con el nombre exacto, letra por
+  letra, aunque la revisión se haga en Windows.
+
+### Para el profesor
+
+- **Los dos errores del lab 25 son a propósito.** Se publican en la tarea 5 y
+  se corrigen en la tarea 8:
+
+  | Ruta con error | Pedido en el sitio publicado | Por qué da 404 | Corrección |
+  |---|---|---|---|
+  | `/css/estilos.css` | `https://TU-USUARIO.github.io/css/estilos.css` | La barra inicial lleva a la raíz del dominio, fuera del proyecto | `css/estilos.css` |
+  | `img/portada.png` | `https://TU-USUARIO.github.io/lista-de-lectura/img/portada.png` | El archivo se llama `Portada.png` | `img/Portada.png` |
+
+- **No cambies el nombre de `extras/Portada.png`.** Sin la P mayúscula, el
+  segundo error desaparece. La imagen se hizo para este curso.
+- **Con doble clic**, los estilos no cargan en ningún sistema. La imagen sí se
+  ve en Windows y macOS, y no en Linux.
+- **Las esperas.** Publicar puede tardar hasta 10 minutos. En el lab 25 hay dos
+  esperas, y se usan para la bitácora y para la prueba de la pareja.
+- **El token del lab 20 dura 7 días.** Puede estar vencido en este encuentro:
+  «Si algo falla» explica cómo crear otro.
+- **Quien no pudo publicar** deja en su README el procedimiento y el pendiente
+  (lo explica «Si algo falla»), y mira los errores en el sitio de su pareja.
+- **`ejemplo-secreto.txt` queda publicado** y cualquiera puede leerlo. El lab 24
+  lo usa para mostrar que publicar es hacer público. Solo tiene texto inventado.
+- **Qué se comprobó.** Los tres labs, con Git real y un remoto local en lugar
+  de GitHub. El doble clic, en Chrome para Windows. Los dos 404 y su
+  corrección, con un servidor local que sirve el proyecto dentro de
+  `/lista-de-lectura/` y distingue mayúsculas. En Linux, solo qué archivos
+  existen, sin navegador.
+- **Qué no se comprobó.** macOS y todo lo que depende de github.com: las
+  pantallas de Pages y Actions, y los tiempos. Eso se revisó con la
+  documentación oficial en diciembre de 2026. Haz el lab 24 con una cuenta
+  real antes de la clase.
 
 ---
 
@@ -1724,6 +1812,7 @@ menos 4.5 a 1; si cambias un color, revisa que siga así.
 - **El registro de IA del lab 16 es el del lab 15.** Vive en el mismo
   navegador. Si la persona hizo el lab 15 en otro computador, el lab 16
   empieza con el registro vacío. Lo mismo pasa con la referencia del lab 10.
+- **Los labs 23 a 25 necesitan una cuenta de GitHub.** No tienen simulador.
 - **El simulador no es Git ni GitHub.** Solo reconoce algunos comandos (ver
   «Simulador de Git y GitHub»). Lo que se hace ahí vive en un solo
   navegador y no pasa al computador.

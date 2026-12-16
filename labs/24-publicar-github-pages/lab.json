@@ -1,0 +1,170 @@
+{
+  "id": "24-publicar-github-pages",
+  "titulo": "Publicar en GitHub Pages",
+  "objetivo": "Publicar tu proyecto en una dirección que cualquier persona pueda abrir, comprobar que funciona y saber qué queda a la vista.",
+  "duracion": "75 minutos",
+  "nivel": "Básico",
+  "recuadro": [
+    "<strong>Hoy tu página tendrá una dirección en internet.</strong> GitHub Pages toma los archivos de tu rama <code>main</code> y los muestra como un sitio.",
+    "<strong>Todo lo publicado es público.</strong> Cualquier persona puede verlo, sin cuenta. Usa solo datos inventados.",
+    "¿No puedes publicar? Mira «No pude publicar mi sitio», en «Si algo falla». El laboratorio se puede entregar con el pendiente bien explicado."
+  ],
+  "turnos": "Cada persona trabaja en su propio repositorio, como dueña, y revisa el de su pareja, como colaboradora. Las dos avanzan a la vez. Si son tres, cada persona revisa a la siguiente, en círculo.",
+  "archivos": [],
+  "tareas": [
+    {
+      "id": "activar",
+      "papel": "dueno",
+      "resumen": "Activa GitHub Pages",
+      "texto": "En tu repositorio de GitHub, entra en <strong>Settings</strong>, <strong>Pages</strong>. En «Source» elige <strong>Deploy from a branch</strong>. Elige la rama <strong>main</strong> y la carpeta <strong>/ (root)</strong>, y pulsa <strong>Save</strong>.",
+      "pista": "1. Abre tu repositorio y pulsa <strong>Settings</strong>. Solo lo ve quien es dueño. Si no aparece, búscalo en el menú de los tres puntos.<br>2. En el menú de la izquierda, en «Code, planning, and automation», pulsa <strong>Pages</strong>.<br>3. En «Build and deployment», debajo de «Source», elige <strong>Deploy from a branch</strong>.<br>4. En la lista de ramas, que dice «None», elige <strong>main</strong>. En la de al lado, deja <strong>/ (root)</strong>: es la carpeta principal, donde está <code>index.html</code>.<br>5. Pulsa <strong>Save</strong>.<br><br><strong>Cuánto tarda:</strong> hasta 10 minutos, según GitHub. <strong>Dónde ver que terminó:</strong> recarga esa misma página de Settings, Pages. Cuando el sitio está listo, arriba aparece su dirección con el botón <strong>Visit site</strong>. También puedes mirar la pestaña <strong>Actions</strong> del repositorio: cada publicación es una fila, y una marca verde indica que terminó. Ahí solo miras: no hay que cambiar nada.<br><br>La guía oficial es <a href=\"https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site\" target=\"_blank\" rel=\"noopener\">Configuración de un origen de publicación<span class=\"texto-oculto\"> (se abre en una pestaña nueva)</span></a>.",
+      "reto": false
+    },
+    {
+      "id": "leer",
+      "papel": "ambos",
+      "resumen": "Lee qué hace y qué no hace Pages",
+      "texto": "Mientras se publica, lee en la pista qué hace y qué no hace GitHub Pages. Explícale a tu pareja una de las filas con tus palabras.",
+      "pista": "<strong>Archivo estático</strong> quiere decir que se entrega tal como está guardado. El JavaScript de tu página sí funciona, porque lo ejecuta el navegador de cada visitante, no GitHub.",
+      "tabla": {
+        "titulo": "Qué hace y qué no hace GitHub Pages",
+        "columnas": [
+          "Sí",
+          "No"
+        ],
+        "filas": [
+          [
+            "Entrega archivos: HTML, CSS, JavaScript e imágenes",
+            "No ejecuta programas en el servidor, como PHP o Python"
+          ],
+          [
+            "Muestra un formulario",
+            "No guarda lo que alguien escribe en él"
+          ],
+          [
+            "Publica otra vez cada vez que cambia <code>main</code>",
+            "No publica lo que está en otra rama"
+          ],
+          [
+            "Deja el sitio abierto a todo el mundo",
+            "No pide clave ni esconde archivos"
+          ]
+        ]
+      },
+      "reto": false
+    },
+    {
+      "id": "abrir",
+      "papel": "dueno",
+      "resumen": "Abre el sitio y compáralo",
+      "texto": "Abre <code>https://TU-USUARIO.github.io/lista-de-lectura/</code> y compara el sitio con tu versión local, abierta con doble clic.",
+      "pista": "Lo más seguro es pulsar <strong>Visit site</strong> en Settings, Pages. Pon las dos ventanas lado a lado. Deben verse iguales: título, colores, libros y botón. Mira la barra de direcciones: la local empieza con <code>file:///</code>, porque es un archivo de tu computador; la publicada, con <code>https://</code>. La dirección termina con el nombre del repositorio: tu sitio vive <strong>dentro</strong> de <code>/lista-de-lectura/</code>. Guarda ese dato para el lab 25. Pide a tu pareja que abra tu dirección en su celular o en su computador.",
+      "reto": false
+    },
+    {
+      "id": "devtools",
+      "papel": "dueno",
+      "resumen": "Revisa Console y Network",
+      "texto": "En el sitio publicado, abre <strong>Console</strong> y <strong>Network</strong> con F12. Recarga y comprueba que no hay errores ni estados 404.",
+      "pista": "Network solo anota lo que pasa mientras está abierto: ábrelo y después recarga. Debes ver tres filas: la página, <code>estilos.css</code> y <code>app.js</code>. El estado <code>200</code> quiere decir «aquí está». <code>304</code> también está bien: el navegador ya lo tenía. <code>404</code> quiere decir que ese archivo no existe en esa dirección.",
+      "reto": false
+    },
+    {
+      "id": "publico",
+      "papel": "dueno",
+      "resumen": "Comprueba qué archivos son públicos",
+      "texto": "Escribe en el navegador la dirección <code>https://TU-USUARIO.github.io/lista-de-lectura/ejemplo-secreto.txt</code>. Comprueba que se puede leer. Después prueba con <code>config.local.json</code> al final.",
+      "pista": "El primero se abre y muestra la clave de ejemplo, aunque ninguna página lo enlaza. <strong>Todo archivo del repositorio queda público, no solo las páginas.</strong> No tener un enlace no es estar escondido: quien adivine el nombre lo puede leer, y en tu repositorio de GitHub la lista está a la vista.<br><br>El segundo da un error 404. No es porque Pages lo proteja: es porque nunca se subió. <code>.gitignore</code> lo dejó fuera desde el lab 19 y sigue solo en tu computador.<br><br>La clave es inventada, así que puede quedarse. Si fuera real, habría que cambiarla por una nueva, porque la historia la conserva. Si no tienes ese archivo, prueba con <code>js/app.js</code>.",
+      "reto": false
+    },
+    {
+      "id": "enlace-readme",
+      "papel": "dueno",
+      "resumen": "Pon el enlace en el README",
+      "texto": "En una rama nueva, <code>enlace-publicado</code>, cambia el «pendiente» del README por el enlace a tu sitio. Sube la rama y abre un pull request breve.",
+      "pista": "En Markdown: <code>[Ver el sitio publicado](https://TU-USUARIO.github.io/lista-de-lectura/)</code>. Usa tu dirección real. Empieza desde <code>main</code>.",
+      "terminal": [
+        "$ git switch main",
+        "$ git branch enlace-publicado",
+        "$ git switch enlace-publicado",
+        "Switched to branch 'enlace-publicado'",
+        "(cambia README.md)",
+        "$ git add README.md",
+        "$ git commit -m \"Agrega el enlace al sitio publicado\"",
+        "[enlace-publicado 595cd85] Agrega el enlace al sitio publicado",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)",
+        "$ git push -u origin enlace-publicado",
+        "(líneas de avance: Enumerating objects, Writing objects…)",
+        "To https://github.com/TU-USUARIO/lista-de-lectura.git",
+        " * [new branch]      enlace-publicado -> enlace-publicado",
+        "branch 'enlace-publicado' set up to track 'origin/enlace-publicado'."
+      ],
+      "reto": false
+    },
+    {
+      "id": "integrar",
+      "papel": "ambos",
+      "resumen": {
+        "dueno": "Integra y trae los cambios",
+        "colaborador": "Prueba el enlace y aprueba"
+      },
+      "texto": "Colaborador: abre el enlace desde el pull request de tu pareja, comprueba que lleva al sitio correcto y aprueba. Dueño: integra y trae el resultado con <code>git switch main</code> y <code>git pull</code>.",
+      "pista": "Para ver el README con formato, en <strong>Files changed</strong>, abre el menú de los tres puntos del archivo y elige <strong>View file</strong>. Al integrar, GitHub publica otra vez. El sitio se ve igual, porque solo cambió el README.",
+      "terminal": [
+        "$ git switch main",
+        "$ git pull",
+        "From https://github.com/TU-USUARIO/lista-de-lectura",
+        "   84abaa9..8fb4a6b  main       -> origin/main",
+        "Updating 84abaa9..8fb4a6b",
+        "Fast-forward",
+        " README.md | 2 +-",
+        " 1 file changed, 1 insertion(+), 1 deletion(-)"
+      ],
+      "reto": false
+    }
+  ],
+  "ayuda": {
+    "instrucciones": "Si el problema sigue, no te detengas: deja el pendiente escrito en tu README y avisa en el parqueadero de Mural.",
+    "problemas": [
+      {
+        "titulo": "El sitio dice 404",
+        "texto": "Revisa, en este orden: que ya pasaron 10 minutos; que la dirección termina en <code>/lista-de-lectura/</code>, el nombre exacto de tu repositorio; que en Settings, Pages, están <strong>main</strong> y <strong>/ (root)</strong>; y que <code>index.html</code> está en la carpeta principal, en minúsculas."
+      },
+      {
+        "titulo": "No veo Settings o Pages",
+        "texto": "Solo los ve quien es dueño del repositorio. Comprueba que iniciaste sesión con tu cuenta y que abriste tu repositorio, no el de tu pareja."
+      },
+      {
+        "titulo": "Pasaron más de 10 minutos y no se publica",
+        "texto": "Mira la pestaña <strong>Actions</strong>. Una marca roja indica que esa publicación falló: ábrela, pulsa <strong>Re-run jobs</strong> y elige <strong>Re-run all jobs</strong>. Comprueba también que confirmaste el correo de tu cuenta: GitHub lo menciona como requisito cuando un sitio no se publica solo."
+      },
+      {
+        "titulo": "El sitio se ve, pero sin estilos o sin libros",
+        "texto": "Compara en Network la dirección con 404 y el nombre real del archivo. Revisa las rutas de la tarea 2 del lab 23."
+      },
+      {
+        "titulo": "Hice un cambio y el sitio sigue igual",
+        "texto": "Comprueba que integraste el pull request: Pages solo publica <code>main</code>. Después espera hasta 10 minutos. Recarga sin caché: Ctrl + F5 en Windows y Linux, Cmd + Mayús + R en macOS."
+      },
+      {
+        "titulo": "No pude publicar mi sitio",
+        "texto": "No te detengas. En tu README, en la sección del enlace, escribe tres cosas: qué pasos seguiste, dónde se detuvo (copia el mensaje) y qué falta por hacer. Ejemplo: «Pendiente: activé Pages en Settings, pero la publicación no termina. Falta revisar la pestaña Actions». Un pendiente escrito es información útil. Mientras tanto, mira el sitio de tu pareja."
+      },
+      {
+        "titulo": "Git responde <code>Authentication failed</code>",
+        "texto": "Tu token venció: en el lab 20 le pusiste 7 días. Crea otro como en la <a href=\"laboratorio.html?lab=20-cuenta-token-push\">tarea 3 del lab 20</a>. Si Git no te pide el nuevo, quita el viejo como explica «Si algo falla» en ese laboratorio. Nunca pegues un token en un archivo ni en el chat."
+      }
+    ]
+  },
+  "evidencia": {
+    "instrucciones": "Pega la dirección de tu sitio publicado. Si no pudiste publicar, pega la de tu repositorio: ahí se ve el pendiente en el README.",
+    "campos": [
+      {
+        "id": "sitio",
+        "etiqueta": "Dirección de mi sitio publicado",
+        "ayuda": "Por ejemplo: https://TU-USUARIO.github.io/lista-de-lectura/",
+        "tipo": "sitio"
+      }
+    ]
+  }
+}

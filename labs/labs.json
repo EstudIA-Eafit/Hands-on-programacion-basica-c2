@@ -177,6 +177,30 @@
       "duracion": "75 minutos",
       "nivel": "Básico",
       "carpeta": "22-conflictos"
+    },
+    {
+      "id": "23-ordenar-y-documentar",
+      "titulo": "Ordenar y documentar",
+      "descripcion": "Mueve los archivos a carpetas sin romper las rutas y escribe un README que otra persona pueda seguir.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "23-ordenar-y-documentar"
+    },
+    {
+      "id": "24-publicar-github-pages",
+      "titulo": "Publicar en GitHub Pages",
+      "descripcion": "Publica tu proyecto con una dirección propia, comprueba que funciona y descubre qué archivos quedan a la vista.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "24-publicar-github-pages"
+    },
+    {
+      "id": "25-local-frente-a-publicado",
+      "titulo": "Local frente a publicado",
+      "descripcion": "Publica dos errores de rutas a propósito, encuéntralos con Network, corrígelos y prueba tu README con otra persona.",
+      "duracion": "75 minutos",
+      "nivel": "Básico",
+      "carpeta": "25-local-frente-a-publicado"
     }
   ]
 }

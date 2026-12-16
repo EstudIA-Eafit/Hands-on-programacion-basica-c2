@@ -42,14 +42,14 @@
           <dd id="nivel-lab"></dd>
         </dl>
 
-        <!-- Solo en laboratorios con "recuadro" en lab.json (labs 18 y 20 a 22) -->
+        <!-- Solo en laboratorios con "recuadro" en lab.json (labs 18 y 20 a 25) -->
         <div class="recuadro-inicio" id="recuadro-lab" hidden></div>
 
-        <!-- Solo en laboratorios en pareja (labs 21 y 22): quién hace cada tarea.
-             laboratorio.js crea una fila por tarea, según su "papel" en lab.json. -->
+        <!-- Solo en laboratorios en pareja (labs 21 a 25): quién hace cada tarea.
+             laboratorio.js crea una fila por tarea, según su "papel" en lab.json. "turnos" cambia el texto. -->
         <section class="turnos" id="seccion-turnos" aria-labelledby="titulo-turnos" hidden>
           <h2 id="titulo-turnos">Quién hace qué</h2>
-          <p>
+          <p id="texto-turnos">
             Sigan los turnos en orden. Quien espera, mira la pantalla de su pareja.
             Si son tres, cada persona es dueña de su repositorio y colaboradora
             en el de la siguiente, en círculo.
@@ -58,7 +58,7 @@
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Turno</th>
+                  <th scope="col" id="cabecera-turno">Turno</th>
                   <th scope="col">Como dueño</th>
                   <th scope="col">Como colaborador</th>
                 </tr>
@@ -319,7 +319,7 @@
           </p>
         </section>
 
-        <!-- Solo en laboratorios con "evidencia" en lab.json (labs 17 a 22).
+        <!-- Solo en laboratorios con "evidencia" en lab.json (labs 17 a 25).
              laboratorio.js crea un cuadro por cada dato que se pide. -->
         <section class="bitacora" id="seccion-evidencia" aria-labelledby="titulo-evidencia" hidden>
           <h2 id="titulo-evidencia">Evidencia</h2>

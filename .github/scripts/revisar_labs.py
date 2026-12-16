@@ -19,7 +19,7 @@
 # - un laboratorio de referencia o compartido que no existe;
 # - una sugerencia preparada sin código;
 # - una página o una plantilla del trabajo final que falta;
-# - los bloques de los labs de Git y GitHub (17 a 22) mal escritos, y un
+# - los bloques de los labs de Git y GitHub (17 a 25) mal escritos, y un
 #   archivo del simulador que falta.
 # No revisa los <link href="..."> a propósito: los labs 12 y 13
 # tienen un href roto como parte de la práctica. Tampoco valida el
@@ -166,7 +166,7 @@ PARECE_TOKEN = re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{10,}|github_pat_
 
 
 def revisar_bloques_git(ruta, lab):
-    """Los labs 17 a 22: sistemas, simulador, ayuda, evidencia, recuadro y turnos."""
+    """Los labs 17 a 25: sistemas, simulador, ayuda, evidencia, recuadro y turnos."""
     sistemas = []
     if "sistemas" in lab:
         sistemas = [str(opcion.get("id")) for opcion in lab["sistemas"].get("opciones", [])]
@@ -193,14 +193,25 @@ def revisar_bloques_git(ruta, lab):
     if "recuadro" in lab and not isinstance(lab["recuadro"], (str, list)):
         errores.append(f'{ruta}: "recuadro" debe ser un texto o una lista de textos.')
     for campo in lab.get("evidencia", {}).get("campos", []):
-        if campo.get("tipo", "texto") not in ("texto", "linea", "codigo", "enlace"):
-            errores.append(f'{ruta}: el campo "{campo.get("id")}" de "evidencia" tiene un tipo que no es linea, codigo ni enlace.')
+        if campo.get("tipo", "texto") not in ("texto", "linea", "codigo", "enlace", "sitio"):
+            errores.append(f'{ruta}: el campo "{campo.get("id")}" de "evidencia" tiene un tipo que no es linea, codigo, enlace ni sitio.')
     # Ningún ejemplo puede mostrar algo parecido a un token de GitHub.
     if PARECE_TOKEN.search(json.dumps(lab, ensure_ascii=False)):
         errores.append(f'{ruta}: hay un texto que parece un token de GitHub. Usa TU-TOKEN-AQUI.')
+    # Archivos que un texto ofrece para descargar. Se comparan con los nombres
+    # reales, letra por letra: en GitHub Pages, Portada.png no es portada.png.
+    for enlace in re.findall(r'href=\\"(labs/[^"\\]+)', json.dumps(lab, ensure_ascii=False)):
+        archivo = Path(enlace)
+        if not archivo.parent.is_dir() or archivo.name not in [uno.name for uno in archivo.parent.iterdir()]:
+            errores.append(f'{ruta}: enlaza {enlace}, pero ese archivo no existe con ese nombre exacto.')
     for tarea in lab.get("tareas", []):
         nombre = f'la tarea "{tarea.get("id")}"'
-        # Labs 21 y 22: quién hace cada tarea.
+        if "tabla" in tarea:
+            revisar_campos(ruta, tarea["tabla"], ["titulo", "columnas", "filas"])
+            columnas = tarea["tabla"].get("columnas", [])
+            if any(len(fila) != len(columnas) for fila in tarea["tabla"].get("filas", [])):
+                errores.append(f'{ruta}: en la "tabla" de {nombre}, una fila no tiene {len(columnas)} celdas.')
+        # Labs 21 a 25: quién hace cada tarea.
         if "papel" in tarea and tarea["papel"] not in ("dueno", "colaborador", "ambos"):
             errores.append(f'{ruta}: {nombre} tiene un "papel" que no es dueno, colaborador ni ambos.')
         if isinstance(tarea.get("resumen"), dict) and tarea.get("papel") != "ambos":
